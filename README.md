@@ -1,55 +1,152 @@
-# NexOS
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-oscuro.webp">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/banner-claro.webp">
+    <img alt="NexOS" src="docs/assets/banner-oscuro.webp" width="800">
+  </picture>
+</p>
 
-**The operating system you run by asking.** AI-native Linux, built on NixOS. You ask your computer for what you want,
-by text, voice or hand gestures, and a team of agents does it: opens, installs, configures and searches, with Undo for
-every request. An open project by [AgentesNexo](https://agentesnexo.com), under the Apache License 2.0.
+<h3 align="center">The operating system you run by asking.</h3>
+<p align="center">A team of AI agents runs your PC, by text, voice or gestures. Even offline.</p>
 
-Website: [nexos.agentesnexo.com](https://nexos.agentesnexo.com) · [Español](README.es.md)
+<p align="center">
+  <a href="https://sourceforge.net/projects/nexos-os/files/preview/"><img alt="Download the ISO" src="https://img.shields.io/badge/Download-F97316?style=for-the-badge&labelColor=0B1320"></a>
+  <a href="https://nexos.agentesnexo.com"><img alt="Website" src="https://img.shields.io/badge/Website-1E3350?style=for-the-badge&labelColor=0B1320"></a>
+  <a href="LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/Apache_2.0-1E3350?style=for-the-badge&labelColor=0B1320"></a>
+  <a href="README.es.md"><img alt="Leer en español" src="https://img.shields.io/badge/Espa%C3%B1ol-1E3350?style=for-the-badge&labelColor=0B1320"></a>
+</p>
 
-> NexOS speaks Spanish today: the island, the agents and the voice. The installer also offers English (United States)
-> as the system language.
+<p align="center">
+  <img alt="The Agentes app on NexOS: Nexo coordinates the researcher, the programmer and the operator around the shared brain" src="docs/assets/agentes-grande.webp" width="820">
+</p>
+<p align="center"><sub>Real screenshots from a test machine. NexOS speaks Spanish today; the installer also offers English (US) as the system language.</sub></p>
 
-## Download
-
-| | |
-|---|---|
-| File | `nexos-instalador-4bb0c99.iso` |
-| Size | 7,145,994,240 bytes (7.1 GB) |
-| Download | https://sourceforge.net/projects/nexos-os/files/preview/ |
-| SHA-256 | `5f7bc9802e7baa6ee7781318151ae198eb0157708555653ee0a938d1fb813673` |
-
-**Requirements:** a 64-bit PC (x86_64) with 8 GB of RAM, UEFI or BIOS boot and a 32 GB disk (or 40 GB free to install
-it next to Windows, with UEFI). A 16 GB USB stick.
-
-## Install
-
-No commands to type:
-
-1. Download the ISO.
-2. Write it to a 16 GB USB stick with [balenaEtcher](https://etcher.balena.io) or the tool you use (Rufus, GNOME
-   Disks).
-3. Boot the computer from the stick. The installer opens full screen.
-4. Answer four questions: language and country, your name, a password and where NexOS goes (a whole disk, or the free
-   space next to Windows). If there is no network it asks for the WiFi; it also installs offline: the ISO carries the
-   system and the local AI.
-5. It takes 20 to 30 minutes. When it is done, remove the stick and restart.
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <img src="docs/assets/isla.webp" width="260" alt="The island"><br>
+      <b>The island</b><br>
+      <sub>Type or speak and watch every step. Super+Space.</sub>
+    </td>
+    <td width="33%" valign="top">
+      <img src="docs/assets/agentes.webp" width="260" alt="A team of agents"><br>
+      <b>A team of agents</b><br>
+      <sub>Nexo coordinates; each agent has its own skills, apps and permissions.</sub>
+    </td>
+    <td width="33%" valign="top">
+      <img src="docs/assets/vigia.webp" width="260" alt="Nexo knows the machine"><br>
+      <b>Nexo knows the machine</b><br>
+      <sub>The watcher records what happens, on the computer. You see it and erase it.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <img src="docs/assets/motores.webp" width="260" alt="Engines and models"><br>
+      <b>Engines and models</b><br>
+      <sub>Local, Claude Code, Codex or your company's server.</sub>
+    </td>
+    <td width="33%" valign="top">
+      <img src="docs/assets/local.webp" width="260" alt="Local AI, offline"><br>
+      <b>Local AI, offline</b><br>
+      <sub>qwen3.5:4b ships in the ISO and answers with no network.</sub>
+    </td>
+    <td width="33%" valign="top">
+      <img src="docs/assets/memoria.webp" width="260" alt="Memory and brain"><br>
+      <b>Memory and brain</b><br>
+      <sub>One memory across engines; your notes in ~/Cerebro.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <img src="docs/assets/control.webp" width="260" alt="Control of the computer"><br>
+      <b>Control of the computer</b><br>
+      <sub>Apps, files, browser and windows, by the most direct path.</sub>
+    </td>
+    <td width="33%" valign="top">
+      <img src="docs/assets/voz.webp" width="260" alt="Voice"><br>
+      <b>Voice</b><br>
+      <sub>whisper.cpp and Piper on the machine. "Hola Nexo" is optional.</sub>
+    </td>
+    <td width="33%" valign="top">
+      <img src="docs/assets/gestos.webp" width="260" alt="Camera gestures"><br>
+      <b>Camera gestures</b><br>
+      <sub>Windows, music, volume and close, by hand. Off by default.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <img src="docs/assets/capacidades.webp" width="260" alt="Capabilities on request"><br>
+      <b>Capabilities on request</b><br>
+      <sub>Skills, connectors and apps from the built-in catalog.</sub>
+    </td>
+    <td width="33%" valign="top">
+      <img src="docs/assets/seguridad.webp" width="260" alt="Sandbox and brakes"><br>
+      <b>Sandbox and brakes</b><br>
+      <sub>Engines run in bubblewrap; sensitive steps ask you first.</sub>
+    </td>
+    <td width="33%" valign="top">
+      <img src="docs/assets/deshacer.webp" width="260" alt="Checked and undoable"><br>
+      <b>Checked and undoable</b><br>
+      <sub>Done only when a tool confirms it. Every request can be undone.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <img src="docs/assets/instalador.webp" width="260" alt="Installs offline"><br>
+      <b>Installs offline</b><br>
+      <sub>Four questions, no commands, next to Windows if you want.</sub>
+    </td>
+    <td width="33%" valign="top">
+      <img src="docs/assets/escritorio.webp" width="260" alt="The desktop"><br>
+      <b>The desktop</b><br>
+      <sub>XFCE in matte black, the island on top, the dock below.</sub>
+    </td>
+    <td width="33%" valign="top">
+      <img src="docs/assets/codigo.webp" width="260" alt="Open source"><br>
+      <b>Open source</b><br>
+      <sub>Apache 2.0, on NixOS. The NexOS mark stays reserved.</sub>
+    </td>
+  </tr>
+</table>
 
 <details>
-<summary>Optional: verify the download</summary>
+<summary><b>Install in 3 steps</b> · requirements · SHA-256</summary>
+<br>
 
-The result must match the SHA-256 above.
+<ol>
+  <li>Download the ISO (7.1 GB) from <a href="https://sourceforge.net/projects/nexos-os/files/preview/">SourceForge</a>.</li>
+  <li>Write it to a 16 GB USB stick with <a href="https://etcher.balena.io">balenaEtcher</a> (or Rufus, GNOME Disks).</li>
+  <li>Boot from the stick and answer four questions: language, name, password and disk. 20 to 30 minutes, no commands, with or without internet.</li>
+</ol>
 
-- Linux: `sha256sum nexos-instalador-4bb0c99.iso`
-- macOS: `shasum -a 256 nexos-instalador-4bb0c99.iso`
-- Windows (PowerShell): `Get-FileHash nexos-instalador-4bb0c99.iso -Algorithm SHA256`
+<table>
+  <tr><th align="left">Requirements</th><th></th></tr>
+  <tr><td>Computer</td><td>64-bit PC (x86_64)</td></tr>
+  <tr><td>Memory</td><td>8 GB of RAM</td></tr>
+  <tr><td>Boot</td><td>UEFI or BIOS</td></tr>
+  <tr><td>Disk</td><td>32 GB, or 40 GB free next to Windows (UEFI)</td></tr>
+  <tr><td>USB stick</td><td>16 GB</td></tr>
+  <tr><td>File</td><td><code>nexos-instalador-4bb0c99.iso</code> · 7,145,994,240 bytes</td></tr>
+  <tr><td>SHA-256</td><td><code>5f7bc9802e7baa6ee7781318151ae198eb0157708555653ee0a938d1fb813673</code></td></tr>
+</table>
+
+Optional: verify the download (the result must match the SHA-256):
+
+```
+sha256sum nexos-instalador-4bb0c99.iso                          # Linux
+shasum -a 256 nexos-instalador-4bb0c99.iso                     # macOS
+Get-FileHash nexos-instalador-4bb0c99.iso -Algorithm SHA256    # Windows (PowerShell)
+```
 
 </details>
 
-## What it does
+<details>
+<summary><b>Everything NexOS does</b>, in detail</summary>
+<br>
 
 Management lives in the **Agentes app**; the **island** is the quick part, one tap away.
 
-### The island
+#### The island
 - Top center. Super+Space opens or shrinks it, Super+Shift+Space opens it listening, Esc goes back.
 - You type or speak, then see the steps and a **Checked** line the system builds from each tool's result, not from
   what the model says.
@@ -60,7 +157,7 @@ Management lives in the **Agentes app**; the **island** is the quick part, one t
 - The last 5 conversations, with "See all" leading to the app.
 - The engine and model selector.
 
-### Agents: a team, each with its own reach
+#### Agents: a team, each with its own reach
 - Four factory agents: **Nexo**, who coordinates, plus a researcher, a programmer and an operator who work on request.
   You can create, edit and duplicate agents.
 - Each agent has its own capabilities: skills, connectors and apps. Install, remove, turn on and off, with progress;
@@ -69,7 +166,7 @@ Management lives in the **Agentes app**; the **island** is the quick part, one t
 - On Nexo's card, "What it knows about the computer": the machine's log, its switch and a button to erase it.
 - Memory, accounts and the full history.
 
-### Engines and models
+#### Engines and models
 - **Local:** Ollama with `qwen3.5:4b`, shipped in the ISO. Works offline from the first minute.
 - **Claude Code and Codex:** with the account of whoever uses them. They download when you pick them, and you sign in
   without a terminal.
@@ -78,7 +175,7 @@ Management lives in the **Agentes app**; the **island** is the quick part, one t
 - Pick the model inside each engine; in Local, download and delete models, with a disk cap.
 - Every engine shares the same tools and the same memory; when you switch engines, the context carries over.
 
-### Control of the computer
+#### Control of the computer
 - **Direct orders:** short, common requests are handled without any engine.
 - **The ladder:** first its own tools (open an app, volume, music, open a site); then the file (Word, spreadsheets,
   presentations and PDF; photos with ImageMagick; Blender without a window); then the window's controls, through the
@@ -95,13 +192,13 @@ Management lives in the **Agentes app**; the **island** is the quick part, one t
   GIMP, Inkscape, Firefox with its connector and skills, Obsidian with its skills, and mpv. Nothing installs without
   your yes.
 
-### Voice, on the computer
+#### Voice, on the computer
 - What you say is transcribed by whisper.cpp, on the machine.
 - Optional spoken replies with Piper (Mexican Spanish voice).
 - "Hola Nexo" listening, optional and off by default: Vosk detects the phrase on the computer and whisper confirms it.
   With echo cancellation (PipeWire) it hears you even while NexOS is speaking. Super+Shift+M pauses it.
 
-### Camera gestures
+#### Camera gestures
 - Off by default: no process and no camera.
 - Turned on: the palm switches windows, two fingers drive the music, the thumb the volume, and a fist closes the
   window.
@@ -111,18 +208,18 @@ Management lives in the **Agentes app**; the **island** is the quick part, one t
   their own on battery, on lock or when the lid closes.
 - The gesture engine (MediaPipe) runs without network access and cannot write to disk.
 
-### Memory and brain
+#### Memory and brain
 - Shared memory with the `eco-nucleo` core (Apache-2.0): each agent's memory, a local search engine and your notes in
   `~/Cerebro`, which open in any editor or Obsidian. It starts empty: it carries nobody's data.
 - Before each request the context is assembled; afterwards the turn is recorded, whatever the engine.
 
-### The watcher: Nexo knows what happens on the computer
+#### The watcher: Nexo knows what happens on the computer
 - It listens to the system log, devices, network, windows (the class, never the title) and installs, and records it on
   the computer (30 days, 50 MB).
 - On by default; the switch and "Erase what was recorded" are in the Agentes app.
 - Only Nexo sees the activity; the other agents only get the problems that affect them.
 
-### Safety
+#### Safety
 - **Sandbox:** Claude, Codex and the Local terminal run inside bubblewrap. They see your folders, the brain and the
   system read-only, and nothing else.
 - **Brakes:** before every tool; sensitive actions (uploading data, credentials, sudo, mass deletion) ask you on the
@@ -135,9 +232,11 @@ Management lives in the **Agentes app**; the **island** is the quick part, one t
   keeps the ones Undo needs.
 - The system flake belongs to root; development changes only get in signed.
 
-### Desktop
+#### Desktop
 - XFCE, matte black background with the mark, a 32 px top bar and a dock at the bottom. Optional glass (picom) and a
   suggestion if the computer slows down.
+
+</details>
 
 ## Build it (for developers)
 
@@ -148,12 +247,8 @@ sudo nixos-rebuild switch --flake ./flake#ejemplo-vm    # on a NixOS machine, st
 ```
 For your own system, import `nixosModules.default` from the flake.
 
-## Before publishing a change
-
-`nix flake check` runs the public-content control (`publicar/control.py`): it fails if it finds keys, addresses,
-personal paths, emails or SSH keys. Exceptions go in `publicar/excepciones.txt`, each with its reason.
+`nix flake check` runs the public-content control (`publicar/control.py`): it fails if it finds keys, addresses, personal paths, emails or SSH keys. Exceptions go in `publicar/excepciones.txt`, each with its reason.
 
 ## License
 
-Apache 2.0 (see `LICENSE` and `NOTICE`). The AgentesNexo and NexOS marks are not granted: a derivative may say it is
-based on NexOS, but may not present itself as NexOS.
+Apache 2.0 (see `LICENSE` and `NOTICE`). The AgentesNexo and NexOS marks are not granted: a derivative may say it is based on NexOS, but may not present itself as NexOS. An open project by [AgentesNexo](https://agentesnexo.com).

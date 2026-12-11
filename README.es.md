@@ -1,55 +1,152 @@
-# NexOS
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-oscuro.webp">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/banner-claro.webp">
+    <img alt="NexOS" src="docs/assets/banner-oscuro.webp" width="800">
+  </picture>
+</p>
 
-**El sistema operativo que se maneja pidiendo.** Linux nativo de IA, sobre NixOS. Le pedís al equipo lo que querés, por
-texto, por voz o con gestos, y un equipo de agentes lo hace: abre, instala, configura y busca, con Deshacer para cada
-pedido. Proyecto abierto de [AgentesNexo](https://agentesnexo.com), bajo la Licencia Apache 2.0.
+<h3 align="center">El sistema operativo que se maneja pidiendo.</h3>
+<p align="center">Un equipo de agentes de IA maneja tu PC, por texto, voz o gestos. También sin internet.</p>
 
-Página: [nexos.agentesnexo.com](https://nexos.agentesnexo.com) · [English](README.md)
+<p align="center">
+  <a href="https://sourceforge.net/projects/nexos-os/files/preview/"><img alt="Descargar la ISO" src="https://img.shields.io/badge/Descargar-F97316?style=for-the-badge&labelColor=0B1320"></a>
+  <a href="https://nexos.agentesnexo.com"><img alt="Web" src="https://img.shields.io/badge/Web-1E3350?style=for-the-badge&labelColor=0B1320"></a>
+  <a href="LICENSE"><img alt="Licencia: Apache 2.0" src="https://img.shields.io/badge/Apache_2.0-1E3350?style=for-the-badge&labelColor=0B1320"></a>
+  <a href="README.md"><img alt="Read in English" src="https://img.shields.io/badge/English-1E3350?style=for-the-badge&labelColor=0B1320"></a>
+</p>
 
-> Hoy NexOS habla castellano: la isla, los agentes y la voz. El instalador también ofrece inglés (Estados Unidos) como
-> idioma del sistema.
+<p align="center">
+  <img alt="La app Agentes en NexOS: Nexo coordina al investigador, al programador y al operador alrededor del cerebro común" src="docs/assets/agentes-grande.webp" width="820">
+</p>
+<p align="center"><sub>Capturas reales de un equipo de prueba. Hoy NexOS habla castellano; el instalador también ofrece inglés (Estados Unidos) como idioma del sistema.</sub></p>
 
-## Descargar
-
-| | |
-|---|---|
-| Archivo | `nexos-instalador-4bb0c99.iso` |
-| Tamaño | 7.145.994.240 bytes (7,1 GB) |
-| Descarga | https://sourceforge.net/projects/nexos-os/files/preview/ |
-| SHA-256 | `5f7bc9802e7baa6ee7781318151ae198eb0157708555653ee0a938d1fb813673` |
-
-**Requisitos:** una PC de 64 bits (x86_64) con 8 GB de RAM, arranque UEFI o BIOS y un disco de 32 GB (o 40 GB libres
-para instalarlo al lado de Windows, con UEFI). Un pendrive de 16 GB.
-
-## Cómo se instala
-
-Sin escribir ningún comando:
-
-1. Bajá la ISO.
-2. Grabala en un pendrive de 16 GB con [balenaEtcher](https://etcher.balena.io) o la herramienta que uses (Rufus,
-   "Discos").
-3. Arrancá el equipo desde el pendrive. Se abre el instalador, a pantalla completa.
-4. Contestá cuatro preguntas: idioma y país, tu nombre, una contraseña y dónde va NexOS (todo un disco, o el espacio
-   libre al lado de Windows). Si no hay red, te pide el WiFi; sin internet también instala: la ISO trae el sistema y la
-   IA local.
-5. Tarda entre 20 y 30 minutos. Al terminar, sacá el pendrive y reiniciá.
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <img src="docs/assets/isla.webp" width="260" alt="La isla"><br>
+      <b>La isla</b><br>
+      <sub>Escribí o hablá y mirá cada paso. Super+Espacio.</sub>
+    </td>
+    <td width="33%" valign="top">
+      <img src="docs/assets/agentes.webp" width="260" alt="Un equipo de agentes"><br>
+      <b>Un equipo de agentes</b><br>
+      <sub>Nexo coordina; cada agente con sus skills, apps y permisos.</sub>
+    </td>
+    <td width="33%" valign="top">
+      <img src="docs/assets/vigia.webp" width="260" alt="Nexo sabe lo que pasa"><br>
+      <b>Nexo sabe lo que pasa</b><br>
+      <sub>El vigía anota la máquina, en el equipo. Lo ves y lo borrás.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <img src="docs/assets/motores.webp" width="260" alt="Motores y modelos"><br>
+      <b>Motores y modelos</b><br>
+      <sub>Local, Claude Code, Codex o el servidor de tu empresa.</sub>
+    </td>
+    <td width="33%" valign="top">
+      <img src="docs/assets/local.webp" width="260" alt="IA local sin internet"><br>
+      <b>IA local sin internet</b><br>
+      <sub>qwen3.5:4b viene en la ISO y contesta sin red.</sub>
+    </td>
+    <td width="33%" valign="top">
+      <img src="docs/assets/memoria.webp" width="260" alt="Memoria y cerebro"><br>
+      <b>Memoria y cerebro</b><br>
+      <sub>Una memoria para todos los motores; tus notas en ~/Cerebro.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <img src="docs/assets/control.webp" width="260" alt="Control del equipo"><br>
+      <b>Control del equipo</b><br>
+      <sub>Apps, archivos, navegador y ventanas, por la vía más directa.</sub>
+    </td>
+    <td width="33%" valign="top">
+      <img src="docs/assets/voz.webp" width="260" alt="Voz"><br>
+      <b>Voz</b><br>
+      <sub>whisper.cpp y Piper en el equipo. "Hola Nexo" es opcional.</sub>
+    </td>
+    <td width="33%" valign="top">
+      <img src="docs/assets/gestos.webp" width="260" alt="Gestos con la cámara"><br>
+      <b>Gestos con la cámara</b><br>
+      <sub>Ventanas, música, volumen y cerrar, con la mano. Apagados de fábrica.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <img src="docs/assets/capacidades.webp" width="260" alt="Capacidades a pedido"><br>
+      <b>Capacidades a pedido</b><br>
+      <sub>Skills, conectores y apps del catálogo de la imagen.</sub>
+    </td>
+    <td width="33%" valign="top">
+      <img src="docs/assets/seguridad.webp" width="260" alt="Jaula y frenos"><br>
+      <b>Jaula y frenos</b><br>
+      <sub>Los motores corren en bubblewrap; lo delicado te pregunta antes.</sub>
+    </td>
+    <td width="33%" valign="top">
+      <img src="docs/assets/deshacer.webp" width="260" alt="Comprobado y con Deshacer"><br>
+      <b>Comprobado y con Deshacer</b><br>
+      <sub>Hecho solo si una herramienta lo confirma. Cada pedido se deshace.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <img src="docs/assets/instalador.webp" width="260" alt="Instala sin internet"><br>
+      <b>Instala sin internet</b><br>
+      <sub>Cuatro preguntas, sin comandos, al lado de Windows si querés.</sub>
+    </td>
+    <td width="33%" valign="top">
+      <img src="docs/assets/escritorio.webp" width="260" alt="El escritorio"><br>
+      <b>El escritorio</b><br>
+      <sub>XFCE negro mate, la isla arriba y el dock abajo.</sub>
+    </td>
+    <td width="33%" valign="top">
+      <img src="docs/assets/codigo.webp" width="260" alt="Código abierto"><br>
+      <b>Código abierto</b><br>
+      <sub>Apache 2.0, sobre NixOS. La marca NexOS queda reservada.</sub>
+    </td>
+  </tr>
+</table>
 
 <details>
-<summary>Opcional: comprobar la descarga</summary>
+<summary><b>Instalar en 3 pasos</b> · requisitos · SHA-256</summary>
+<br>
 
-El resultado tiene que ser igual al SHA-256 de arriba.
+<ol>
+  <li>Bajá la ISO (7,1 GB) de <a href="https://sourceforge.net/projects/nexos-os/files/preview/">SourceForge</a>.</li>
+  <li>Grabala en un pendrive de 16 GB con <a href="https://etcher.balena.io">balenaEtcher</a> (o Rufus, "Discos").</li>
+  <li>Arrancá desde el pendrive y contestá cuatro preguntas: idioma, nombre, contraseña y disco. 20 a 30 minutos, sin comandos, con o sin internet.</li>
+</ol>
 
-- Linux: `sha256sum nexos-instalador-4bb0c99.iso`
-- macOS: `shasum -a 256 nexos-instalador-4bb0c99.iso`
-- Windows (PowerShell): `Get-FileHash nexos-instalador-4bb0c99.iso -Algorithm SHA256`
+<table>
+  <tr><th align="left">Requisitos</th><th></th></tr>
+  <tr><td>Equipo</td><td>PC de 64 bits (x86_64)</td></tr>
+  <tr><td>Memoria</td><td>8 GB de RAM</td></tr>
+  <tr><td>Arranque</td><td>UEFI o BIOS</td></tr>
+  <tr><td>Disco</td><td>32 GB, o 40 GB libres al lado de Windows (UEFI)</td></tr>
+  <tr><td>Pendrive</td><td>16 GB</td></tr>
+  <tr><td>Archivo</td><td><code>nexos-instalador-4bb0c99.iso</code> · 7.145.994.240 bytes</td></tr>
+  <tr><td>SHA-256</td><td><code>5f7bc9802e7baa6ee7781318151ae198eb0157708555653ee0a938d1fb813673</code></td></tr>
+</table>
+
+Opcional: comprobar la descarga (el resultado tiene que ser igual al SHA-256):
+
+```
+sha256sum nexos-instalador-4bb0c99.iso                          # Linux
+shasum -a 256 nexos-instalador-4bb0c99.iso                     # macOS
+Get-FileHash nexos-instalador-4bb0c99.iso -Algorithm SHA256    # Windows (PowerShell)
+```
 
 </details>
 
-## Qué trae
+<details>
+<summary><b>Todo lo que hace NexOS</b>, en detalle</summary>
+<br>
 
 La gestión vive en la **app Agentes**; la **isla** es lo rápido, a un toque.
 
-### La isla
+#### La isla
 - Arriba al centro. Super+Espacio la abre o la achica, Super+Mayús+Espacio la abre escuchando y Esc vuelve.
 - Escribís o hablás, y ves los pasos y una línea de **Comprobado** que arma el sistema con el resultado de cada
   herramienta, no con lo que dice el modelo.
@@ -60,7 +157,7 @@ La gestión vive en la **app Agentes**; la **isla** es lo rápido, a un toque.
 - Las últimas 5 conversaciones, con "Ver todo" hacia la app.
 - El selector de motor y de modelo.
 
-### Agentes: un equipo, cada uno con lo suyo
+#### Agentes: un equipo, cada uno con lo suyo
 - Cuatro agentes de fábrica: **Nexo**, que coordina, y un investigador, un programador y un operador que trabajan a
   pedido. Se pueden crear, editar y duplicar agentes.
 - Cada agente tiene sus capacidades: skills, conectores y apps. Instalar, quitar, prender y apagar, con su avance; lo
@@ -69,7 +166,7 @@ La gestión vive en la **app Agentes**; la **isla** es lo rápido, a un toque.
 - En la ficha de Nexo, "Lo que sabe del equipo": la bitácora de la máquina, su interruptor y borrar lo anotado.
 - La memoria, las cuentas y el historial completo.
 
-### Motores y modelos
+#### Motores y modelos
 - **Local:** Ollama con `qwen3.5:4b`, que viene en la ISO. Funciona sin internet desde el primer minuto.
 - **Claude Code y Codex:** con la cuenta de quien los usa. Se bajan cuando los elegís y se inicia sesión sin terminal.
 - **El servidor de tu empresa:** Ollama o compatible con OpenAI. La clave queda cifrada con systemd-creds, atada a este
@@ -78,7 +175,7 @@ La gestión vive en la **app Agentes**; la **isla** es lo rápido, a un toque.
 - Todos los motores comparten las mismas herramientas y la misma memoria; al cambiar de motor, el contexto pasa al
   siguiente.
 
-### Control del equipo
+#### Control del equipo
 - **Órdenes directas:** lo común y corto se resuelve sin pasar por ningún motor.
 - **La escalera:** primero las herramientas propias (abrir una app, volumen, música, abrir un sitio); después el archivo
   (Word, planillas, presentaciones y PDF; fotos con ImageMagick; Blender sin ventana); después los controles de la
@@ -94,13 +191,13 @@ La gestión vive en la **app Agentes**; la **isla** es lo rápido, a un toque.
 - **Capacidades a pedido**, de un catálogo que viene en la imagen: LibreOffice, Blender y su conector oficial, GIMP,
   Inkscape, Firefox con su conector y sus skills, Obsidian con sus skills y mpv. Nada se instala sin tu sí.
 
-### Voz, en el equipo
+#### Voz, en el equipo
 - Lo que decís se transcribe con whisper.cpp, en la máquina.
 - Respuesta hablada opcional, con Piper (voz en castellano de México).
 - Escucha "Hola Nexo", opcional y apagada de fábrica: Vosk detecta la frase en el equipo y whisper confirma. Con
   cancelación de eco (PipeWire), te escucha aunque NexOS esté hablando. Super+Mayús+M la pausa.
 
-### Gestos con la cámara
+#### Gestos con la cámara
 - Apagados de fábrica: sin proceso y sin cámara.
 - Prendidos: la palma cambia de ventana, dos dedos manejan la música, el pulgar el volumen y el puño cierra la ventana.
 - Familias opcionales: mover la ventana con la pinza, desplazar con dos dedos y atajos contando dedos (uno, tres o
@@ -109,19 +206,19 @@ La gestión vive en la **app Agentes**; la **isla** es lo rápido, a un toque.
   batería, al bloquear o al cerrar la tapa.
 - El motor de gestos (MediaPipe) corre sin red y sin poder escribir en el disco.
 
-### Memoria y cerebro
+#### Memoria y cerebro
 - Memoria común con el núcleo `eco-nucleo` (Apache-2.0): la memoria de cada agente, un
   buscador local y tus notas en `~/Cerebro`, que se abren con cualquier editor u Obsidian. Arranca vacía: no trae datos
   de nadie.
 - Antes de cada pedido se arma el contexto; después, el turno queda anotado, sea cual sea el motor.
 
-### El vigía: Nexo sabe lo que pasa en la máquina
+#### El vigía: Nexo sabe lo que pasa en la máquina
 - Escucha el registro del sistema, los dispositivos, la red, las ventanas (la clase, nunca el título) y las
   instalaciones, y lo anota en el equipo (30 días, 50 MB).
 - Prendido de fábrica; el interruptor y "Borrar lo anotado" están en la app Agentes.
 - La actividad la ve solo Nexo; los otros agentes reciben solo los problemas que los afectan.
 
-### Seguridad
+#### Seguridad
 - **Jaula:** Claude, Codex y la terminal del Local corren dentro de bubblewrap. Ven tus carpetas, el cerebro y el
   sistema de solo lectura, y nada más.
 - **Frenos:** antes de cada herramienta; lo delicado (subir datos, credenciales, sudo, borrar en masa) te pregunta en la
@@ -135,9 +232,11 @@ La gestión vive en la **app Agentes**; la **isla** es lo rápido, a un toque.
   semanal no borra los que sirven para deshacer.
 - El flake del sistema es de root; los cambios de desarrollo entran solo firmados.
 
-### Escritorio
+#### Escritorio
 - XFCE, fondo negro mate con la marca, barra de arriba de 32 px y dock abajo. Vidrio opcional (picom) y una sugerencia
   si el equipo se pone lento.
+
+</details>
 
 ## Cómo se arma (para quien desarrolla)
 
@@ -148,12 +247,8 @@ sudo nixos-rebuild switch --flake ./flake#ejemplo-vm    # en un equipo con NixOS
 ```
 Para tu propio sistema, importá `nixosModules.default` del flake.
 
-## Antes de publicar un cambio
-
-`nix flake check` corre el control de lo público (`publicar/control.py`): falla si encuentra claves, direcciones,
-rutas personales, correos o llaves. Las excepciones van en `publicar/excepciones.txt`, cada una con su motivo.
+`nix flake check` corre el control de lo público (`publicar/control.py`): falla si encuentra claves, direcciones, rutas personales, correos o llaves. Las excepciones van en `publicar/excepciones.txt`, cada una con su motivo.
 
 ## Licencia
 
-Apache 2.0 (ver `LICENSE` y `NOTICE`). Las marcas AgentesNexo y NexOS no se ceden: un derivado puede decir que se basa
-en NexOS, pero no presentarse como NexOS.
+Apache 2.0 (ver `LICENSE` y `NOTICE`). Las marcas AgentesNexo y NexOS no se ceden: un derivado puede decir que se basa en NexOS, pero no presentarse como NexOS. Proyecto abierto de [AgentesNexo](https://agentesnexo.com).
