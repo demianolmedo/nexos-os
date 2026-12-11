@@ -228,19 +228,18 @@ html { scrollbar-color: var(--acero-claro) var(--fondo-hondo); }
 .captura { border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 1px var(--borde-fuerte), 0 24px 60px rgb(0 0 0 / 0.45); background: var(--fondo-hondo); }
 .captura img { width: 100%; height: auto; }
 
-/* Agentes: los haces (técnica de Animated Beam, propia) */
-.equipo-mini { position: relative; aspect-ratio: 5 / 3; border-radius: 12px; background: radial-gradient(120% 90% at 50% 20%, #12203A 0%, var(--fondo-hondo) 70%);
-  box-shadow: 0 0 0 1px var(--borde-fuerte); overflow: hidden; }
-.haces { position: absolute; inset: 0; width: 100%; height: 100%; }
-.haz { fill: none; stroke: rgb(247 243 236 / 0.16); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
-.haz + .haz, .haz { stroke-dasharray: 3 5; animation: flujo 3.6s linear infinite; }
-@keyframes flujo { to { stroke-dashoffset: -64; } }
-.nodo { position: absolute; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 14px; border-radius: 11px;
-  background: var(--fondo); border: 1px solid var(--borde-fuerte); font-size: 13px; transform: translate(-50%, -50%); white-space: nowrap; }
-.nodo b { font-weight: 600; }
-.nodo span { color: var(--texto-suave); font-size: 11.5px; }
-.centro-nodo { left: 50%; top: 29%; border-color: rgb(249 115 22 / 0.55); }
-.n1 { left: 20.5%; top: 74%; } .n2 { left: 79.5%; top: 74%; } .n3 { left: 50%; top: 82%; }
+/* Agentes: la regla de fábrica de capacidades (asignadas.ts) */
+.matriz { border-radius: 12px; background: var(--fondo-hondo); box-shadow: 0 0 0 1px var(--borde-fuerte); padding: 8px 18px 16px; }
+.matriz table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.matriz th, .matriz td { padding: 14px 8px; border-bottom: 1px solid var(--borde); text-align: center; }
+.matriz thead th { font-weight: 500; font-size: 12.5px; color: var(--texto-suave); }
+.matriz tbody th { text-align: left; font-weight: 600; }
+.matriz thead th:first-child { text-align: left; }
+.matriz .rol { display: block; font-weight: 400; font-size: 12px; color: var(--texto-suave); }
+.matriz .si, .matriz .no { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: middle; }
+.matriz .si { background: var(--acento); }
+.matriz .no { box-shadow: inset 0 0 0 1.5px var(--borde-fuerte); }
+.matriz figcaption { margin-top: 14px; font-size: 13px; color: var(--texto-suave); text-wrap: pretty; }
 
 /* Sin internet: la terminal */
 .terminal { border-radius: 12px; background: #05080E; box-shadow: 0 0 0 1px var(--borde-fuerte), 0 24px 60px rgb(0 0 0 / 0.45); padding: 22px 22px 16px; }
@@ -360,11 +359,18 @@ html { scrollbar-color: var(--acero-claro) var(--fondo-hondo); }
   .gestos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fila-sha dd { flex-direction: column; }
   .equipo, .ficha { padding-top: 88px; }
-  .nodo { padding: 7px 10px; font-size: 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition-duration: 0ms !important; }
   .js .revelar { opacity: 1; transform: none; filter: none; }
+}
+
+/* Pantallas táctiles: blancos de 44 px */
+@media (pointer: coarse) {
+  .idioma button { min-width: 44px; min-height: 34px; }
+  .idioma-pastilla { height: 34px; }
+  .pedido-chip, .indice a { min-height: 44px; }
+  .copiar { min-height: 44px; }
 }
