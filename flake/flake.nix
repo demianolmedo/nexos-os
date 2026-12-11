@@ -14,7 +14,9 @@
       # Las herramientas de IA de nixos-unstable, igual que en los equipos que deja el instalador (unstable.nix).
       ia = { nixpkgs.overlays = [ (final: prev: {
         unstable = import ./unstable.nix { inherit nixpkgs-unstable system; };
-      }) ]; _module.args.ecoNucleo = eco-nucleo; };
+      }) ]; _module.args.ecoNucleo = eco-nucleo;
+        # El código de este flake: con él, nexos-flake-sistema arma /etc/nexos/flake si falta.
+        nexos.flakeFuente = ./.; };
       # Instalador gráfico: la ISO lleva el sistema base ya armado y las fuentes de nixpkgs. Sin motores: Claude Code (que
       # no se puede redistribuir en una imagen) y Codex se bajan cuando la persona elige uno en la app Agentes.
       iaLibre = { nixpkgs.overlays = [ (final: prev: {
@@ -27,8 +29,21 @@
         # El commit del que sale la ISO (va en el nombre del archivo: nexos-instalador-<commit>.iso).
         rev = self.shortRev or self.dirtyShortRev or "sin-commit";
         paquete = import ./instalador/grafico/paquete.nix { inherit pkgs; inherit (nixpkgs) lib; ecoNucleo = nucleoPublico; lock = ./flake.lock; };
-        base = [ baseIso.config.system.build.toplevel nixpkgs.outPath nixpkgs-unstable.outPath ];
+        # La IA local y la voz de fábrica (modelos-de-fabrica.nix): van en la tienda de la ISO, no en el sistema armado.
+        modelos = import ./instalador/grafico/modelos-de-fabrica.nix { inherit pkgs; inherit (nixpkgs) lib; };
+        base = [ baseIso.config.system.build.toplevel nixpkgs.outPath nixpkgs-unstable.outPath instalador.modelos ] ++ entradasSinRed;
       };
+      # Instalar sin internet. Cada equipo arma al instalar unas pocas piezas propias (etc, initrd, módulos del núcleo,
+      # unidades, udev, system-path y la raíz del sistema) con las mismas entradas que esas piezas de la base; pero esas
+      # entradas no quedan en el sistema armado y sin red no hay de dónde sacarlas. Acá viajan en la ISO.
+      entradasSinRed = let
+        c = baseIso.config;
+        de = d: pkgs.writeText "nexos-entradas-${d.name}" (builtins.toJSON d.drvAttrs);
+      in map de [
+        c.system.build.toplevel c.system.path c.system.build.etc c.system.build.bootStage1 c.system.build.initialRamdisk
+        c.system.build.modulesClosure c.environment.etc."systemd/system".source c.environment.etc."udev/rules.d".source
+        c.environment.etc."udev/hwdb.bin".source
+      ] ++ c.systemd.tmpfiles.packages ++ (with baseIso.pkgs; [ ckbcomp kbd.dev xkbvalidate ]);
     in {
       # Para armar tu propio sistema con NexOS: imports = [ nexos.nixosModules.default ./mi-host.nix ];
       nixosModules.default = { imports = [ ia ./nexos.nix ]; };
