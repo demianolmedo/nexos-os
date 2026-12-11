@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <img alt="El escritorio de NexOS con la isla abierta: Nexo ordena Descargas, les escribe al operador y al investigador y comprueba el resultado" src="docs/assets/escritorio-isla.webp" width="820">
+  <img alt="El escritorio de NexOS con la isla abierta: Nexo ordena Descargas, les escribe al operador y al investigador y comprueba el resultado" src="docs/assets/portada.webp" width="820">
 </p>
 <p align="center"><sub>Interfaz real de NexOS; pedido de ejemplo. Hoy NexOS habla castellano; el instalador también ofrece inglés (Estados Unidos) como idioma del sistema.</sub></p>
 
