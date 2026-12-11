@@ -1,0 +1,6 @@
+Animaciones de la guía de gestos de NexOS (12 WebM de 240 x 240 y 12 imágenes fijas WebP; las 4 últimas, de los gestos v2).
+
+Origen: renders propios de una mano 3D armada con metaesferas en Blender por el script
+flake/gestos/animaciones/mano.py (y codificados con flake/gestos/animaciones/hacer.sh).
+No usan ningún modelo, textura ni filmación de terceros ni de una persona real.
+Licencia: Apache-2.0, la misma que NexOS.

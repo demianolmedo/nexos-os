@@ -2,11 +2,15 @@
 <html lang="es" data-lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NexOS: el sistema operativo que se maneja pidiendo</title>
-  <meta name="description" content="NexOS es Linux nativo de IA, sobre NixOS: un equipo de agentes hace lo que le pedís, por texto, voz o gestos. Código abierto, Apache 2.0.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NexOS · El sistema operativo que se maneja pidiendo</title>
+  <meta name="description" content="NexOS es Linux nativo de IA, sobre NixOS: un equipo de agentes hace lo que pedís, por texto, voz o gestos, también sin internet. Código abierto, Apache 2.0.">
   <meta property="og:title" content="NexOS">
-  <meta property="og:description" content="The operating system you run by asking. El sistema operativo que se maneja pidiendo.">
+  <meta property="og:description" content="El sistema operativo que se maneja pidiendo. The operating system you run by asking.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nexos.agentesnexo.com/">
+  <meta property="og:image" content="https://nexos.agentesnexo.com/assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0B1320">
   <link rel="icon" href="icono.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,52 +20,408 @@
   <script src="app.js" defer></script>
 </head>
 <body>
-  <header class="barra">
-    <div class="isla" aria-hidden="true">
-      <svg class="marca" viewBox="220 175 600 350"><path fill="#F7F3EC" d="M439.001 185.216C455.93 183.667 474.384 187.74 489.656 194.972C518.038 208.489 534.907 237.374 551.538 262.758C560.012 275.692 570.218 289.943 578.018 303.236C518.879 328.379 459.973 353.649 414.081 400.496C403.878 410.911 396.187 421.215 387.138 432.464C371.819 451.507 361.027 475.668 344.532 493.353C332.823 504.546 318.881 511.885 302.822 513.222C265.945 516.292 230.745 492.28 227.521 454.073C225.026 424.505 241.409 407.388 256.676 384.799L292.796 330.839L334.869 267.855C353.087 240.232 368.745 211.329 399.62 196.179C412.735 189.744 424.463 186.422 439.001 185.216Z"/><path fill="#007AFE" d="M769.353 182.685C774.023 182.009 780.698 182.214 785.345 182.831C819.178 187.318 814.07 217.276 800.059 238.963C791.438 252.307 782.11 266.1 773.146 279.414L715.738 364.026L668.356 434.501C658.665 449.029 647.441 466.902 636.926 480.47C631.912 486.96 625.984 492.691 619.329 497.484C587.612 520.602 535.938 518.556 505.755 493.483C494.968 484.522 484.62 468.452 476.309 456.838L443.921 411.472C440.38 406.539 436.306 401.129 433.161 395.998C441.91 391.362 451.23 387.644 460.113 383.223C509.989 358.396 560.721 334.982 608.921 306.952C629.302 295.099 649.297 282.793 667.965 268.343C675.999 262.123 686.158 254.787 691.617 246.155C693.39 243.353 694.946 239.669 693.983 236.308C693.243 233.723 691.401 231.945 689.017 230.82C670.331 221.999 603.512 242.826 582.619 249.778L582.201 249.489C584.194 247.684 597.524 242.173 600.649 240.816C623.506 231 646.556 221.638 669.785 212.736C689.801 205.013 711.471 196.809 732.055 190.615C744.234 186.895 756.714 184.241 769.353 182.685Z"/></svg>
-      <span class="punto"></span>
-      <span class="isla-texto"><span class="es">Listo</span><span class="en">Ready</span></span>
-    </div>
-    <div class="idioma" role="group" aria-label="Idioma / Language">
-      <button type="button" data-idioma="es" aria-pressed="true">ES</button>
-      <button type="button" data-idioma="en" aria-pressed="false">EN</button>
-    </div>
-  </header>
+<svg class="oculto" aria-hidden="true">
+  <defs>
+    <symbol id="marca" viewBox="220 175 600 350">
+      <path fill="#F7F3EC" d="M439.001 185.216C455.93 183.667 474.384 187.74 489.656 194.972C518.038 208.489 534.907 237.374 551.538 262.758C560.012 275.692 570.218 289.943 578.018 303.236C518.879 328.379 459.973 353.649 414.081 400.496C403.878 410.911 396.187 421.215 387.138 432.464C371.819 451.507 361.027 475.668 344.532 493.353C332.823 504.546 318.881 511.885 302.822 513.222C265.945 516.292 230.745 492.28 227.521 454.073C225.026 424.505 241.409 407.388 256.676 384.799L292.796 330.839L334.869 267.855C353.087 240.232 368.745 211.329 399.62 196.179C412.735 189.744 424.463 186.422 439.001 185.216Z"/>
+      <path fill="#007AFE" d="M769.353 182.685C774.023 182.009 780.698 182.214 785.345 182.831C819.178 187.318 814.07 217.276 800.059 238.963C791.438 252.307 782.11 266.1 773.146 279.414L715.738 364.026L668.356 434.501C658.665 449.029 647.441 466.902 636.926 480.47C631.912 486.96 625.984 492.691 619.329 497.484C587.612 520.602 535.938 518.556 505.755 493.483C494.968 484.522 484.62 468.452 476.309 456.838L443.921 411.472C440.38 406.539 436.306 401.129 433.161 395.998C441.91 391.362 451.23 387.644 460.113 383.223C509.989 358.396 560.721 334.982 608.921 306.952C629.302 295.099 649.297 282.793 667.965 268.343C675.999 262.123 686.158 254.787 691.617 246.155C693.39 243.353 694.946 239.669 693.983 236.308C693.243 233.723 691.401 231.945 689.017 230.82C670.331 221.999 603.512 242.826 582.619 249.778L582.201 249.489C584.194 247.684 597.524 242.173 600.649 240.816C623.506 231 646.556 221.638 669.785 212.736C689.801 205.013 711.471 196.809 732.055 190.615C744.234 186.895 756.714 184.241 769.353 182.685Z"/>
+    </symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M12 3.5a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0v-5a3 3 0 0 1 3-3Zm-6 8a6 6 0 0 0 12 0M12 17.5v3"/></symbol>
+    <symbol id="i-mas" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></g></symbol>
+    <symbol id="i-ok" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="m5.3 8.2 1.8 1.8 3.6-3.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copiar" viewBox="0 0 16 16"><rect x="5" y="5" width="8.5" height="8.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 3.2A1.7 1.7 0 0 0 9 2.5H4.2a1.7 1.7 0 0 0-1.7 1.7V9a1.7 1.7 0 0 0 .7 1.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+    <symbol id="i-flecha" viewBox="0 0 16 16"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
 
-  <main>
-    <h1 class="marca-nombre">NexOS</h1>
+<a class="saltar" href="#contenido"><span class="es">Ir al contenido</span><span class="en">Skip to content</span></a>
+
+<!-- La isla de la página: es la navegación, arriba al centro, como en NexOS -->
+<header class="cabecera">
+  <a class="isla-nav" href="#inicio" aria-label="NexOS">
+    <svg class="marca" aria-hidden="true"><use href="#marca"/></svg>
+    <span class="punto" aria-hidden="true"></span>
+    <span class="isla-nav-texto" id="isla-nav-texto" aria-live="polite">NexOS</span>
+  </a>
+  <div class="idioma" role="group" aria-label="Idioma / Language">
+    <span class="idioma-pastilla" aria-hidden="true"></span>
+    <button type="button" data-idioma="es" aria-pressed="true">ES</button>
+    <button type="button" data-idioma="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <!-- ============ Inicio ============ -->
+  <section class="inicio" id="inicio" data-es="NexOS" data-en="NexOS">
+    <div class="fantasma" aria-hidden="true">OS</div>
+    <h1 class="wordmark">Nex<span>OS</span></h1>
     <p class="titular">
       <span class="es">El sistema operativo que se maneja pidiendo.</span>
       <span class="en">The operating system you run by asking.</span>
     </p>
     <p class="bajada">
-      <span class="es">Linux nativo de IA. Un equipo de agentes hace lo que pedís, por texto, voz o gestos. Funciona sin internet.</span>
-      <span class="en">AI-native Linux. A team of agents does what you ask, by text, voice or gestures. Works offline.</span>
+      <span class="es">Un equipo de agentes de IA hace lo que pedís, por texto, voz o gestos. También sin internet.</span>
+      <span class="en">A team of AI agents does what you ask, by text, voice or gestures. Even offline.</span>
     </p>
-
     <div class="acciones">
       <a class="boton primario" href="https://sourceforge.net/projects/nexos-os/files/preview/">
         <span class="es">Descargar</span><span class="en">Download</span>
+        <svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg>
       </a>
-      <a class="boton" id="enlace-codigo"
+      <a class="boton"
          href="https://github.com/demianolmedo/nexos-os">
         <span class="es">Código</span><span class="en">Source</span>
       </a>
     </div>
+    <p class="datos-iso mono">
+      nexos-instalador-4bb0c99.iso · <span class="es">7,1 GB</span><span class="en">7.1 GB</span> · <a href="#descargar">SHA-256</a>
+    </p>
 
-    <section class="ficha" aria-label="Descarga">
-      <dl>
-        <div><dt><span class="es">Archivo</span><span class="en">File</span></dt><dd class="mono">nexos-instalador-4bb0c99.iso · 7,1 GB</dd></div>
-        <div class="fila-sha"><dt>SHA-256</dt><dd><code id="sha">5f7bc9802e7baa6ee7781318151ae198eb0157708555653ee0a938d1fb813673</code><button type="button" class="copiar" id="copiar"><span class="es">Copiar</span><span class="en">Copy</span></button></dd></div>
-        <div><dt><span class="es">Requisitos</span><span class="en">Requirements</span></dt><dd><span class="es">PC de 64 bits, 8 GB de RAM, UEFI o BIOS, disco de 32 GB.</span><span class="en">64-bit PC, 8 GB RAM, UEFI or BIOS, 32 GB disk.</span></dd></div>
-        <div><dt><span class="es">Instalar</span><span class="en">Install</span></dt><dd><span class="es">Grabá la ISO en un pendrive de 16 GB con balenaEtcher, arrancá y contestá cuatro preguntas. 20 a 30 minutos, sin comandos.</span><span class="en">Write the ISO to a 16 GB USB stick with balenaEtcher, boot and answer four questions. 20 to 30 minutes, no commands.</span></dd></div>
+    <figure class="pantalla">
+      <img src="assets/laptop.webp" width="2056" height="1219" decoding="async" fetchpriority="high"
+           data-alt-es="El escritorio de NexOS con la isla abierta: Nexo ordena Descargas, les escribe al operador y al investigador y comprueba el resultado"
+           data-alt-en="The NexOS desktop with the island open: Nexo sorts the Downloads folder, writes to the operator and the researcher, and checks the result"
+           alt="El escritorio de NexOS con la isla abierta: Nexo ordena Descargas, les escribe al operador y al investigador y comprueba el resultado">
+      <figcaption><span class="es">Interfaz real de NexOS; pedido de ejemplo.</span><span class="en">Real NexOS interface; sample request.</span></figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ Pedir: la isla de demostración ============ -->
+  <section class="pedir" id="pedir" data-es="La isla" data-en="The island">
+    <h2 class="titulo-seccion">
+      <span class="es">Pedí. Mirá cada paso.</span>
+      <span class="en">Ask. Watch every step.</span>
+    </h2>
+    <!-- La isla de demostración: el mismo dibujo que la isla real (flake/panel/ui/estilo.css) -->
+    <figure class="demo revelar" id="demo">
+      <div class="isla-demo" id="isla-demo" data-estado="listo">
+        <div class="isla-fila-estado">
+          <svg class="marca" aria-hidden="true"><use href="#marca"/></svg>
+          <span class="punto" aria-hidden="true"></span>
+          <span class="estado t-think" id="demo-estado"><span class="t-think-sizer" aria-hidden="true">Ejecutando…</span><span class="t-think-text" data-text="Listo">Listo</span></span>
+        </div>
+        <div class="isla-fila-caja">
+          <div class="caja">
+            <span class="caja-texto" id="demo-pedido">Bajá el volumen a 30</span>
+            <span class="motor-chip"><span class="motor-punto" aria-hidden="true"></span>Local · qwen3.5:4b</span>
+          </div>
+          <span class="boton-icono" aria-hidden="true"><svg><use href="#i-mic"/></svg></span>
+          <span class="boton-icono" aria-hidden="true"><svg><use href="#i-mas"/></svg></span>
+        </div>
+        <div class="respuesta-demo" id="demo-respuesta">
+          <ol class="pasos" id="demo-pasos">
+            <li class="paso" data-estado="hecho"><svg class="ico-ok" aria-hidden="true"><use href="#i-ok"/></svg><span>Volumen al 30 %</span><span class="est">hecho 0,3 s</span></li>
+          </ol>
+          <div class="tarjeta-demo" id="demo-tarjeta" hidden>
+            <span class="tarjeta-titulo" id="demo-tarjeta-titulo">Instalar GIMP</span>
+            <span class="tarjeta-botones"><span class="chico">No</span><span class="chico primario" id="demo-si">Sí</span></span>
+          </div>
+          <p class="respuesta-texto" id="demo-texto">Listo: el volumen quedó en 30 %.</p>
+          <p class="comprobado" id="demo-comprobado"><span id="demo-comprobado-texto">Comprobado: El volumen quedó en 30 %.</span></p>
+          <div class="pie-respuesta"><span class="chico" id="demo-deshacer">Deshacer este pedido</span></div>
+        </div>
+      </div>
+      <div class="pedidos" role="group" aria-label="Pedidos de ejemplo / Sample requests">
+        <button type="button" class="pedido-chip" data-pedido="0" aria-pressed="true">Bajá el volumen a 30</button>
+        <button type="button" class="pedido-chip" data-pedido="1" aria-pressed="false">Abrí el gestor de archivos</button>
+        <button type="button" class="pedido-chip" data-pedido="2" aria-pressed="false">Instalá GIMP</button>
+        <button type="button" class="pedido-chip" data-pedido="3" aria-pressed="false">Poné música en YouTube</button>
+      </div>
+      <figcaption>
+        <span class="es">Demostración de la isla, dibujada con su propio estilo. En NexOS, cada pedido corre de verdad en el equipo.</span>
+        <span class="en">A demo of the island, drawn with its own styles. Its interface is in Spanish; on NexOS every request really runs on the computer.</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ La app Agentes ============ -->
+  <section class="equipo" id="equipo" data-es="Agentes" data-en="Agents">
+    <h2 class="titulo-seccion">
+      <span class="es">Un equipo de agentes, no un menú.</span>
+      <span class="en">A team of agents, not a menu.</span>
+    </h2>
+    <p class="linea-seccion">
+      <span class="es">Nexo coordina. El investigador, el programador y el operador trabajan a pedido, cada uno con lo suyo.</span>
+      <span class="en">Nexo coordinates. The researcher, the programmer and the operator work on request, each with its own reach.</span>
+    </p>
+    <figure class="ventana">
+      <div class="ventana-barra" aria-hidden="true"><i></i><i></i><i></i><span>AgentesNexo</span></div>
+      <img src="assets/web/hero-agentes.webp" width="1280" height="800" loading="lazy" decoding="async"
+           data-alt-es="La app Agentes en NexOS: Nexo, el investigador, el programador y el operador alrededor del cerebro común"
+           data-alt-en="The Agentes app on NexOS: Nexo, the researcher, the programmer and the operator around the shared brain"
+           alt="La app Agentes en NexOS: Nexo, el investigador, el programador y el operador alrededor del cerebro común">
+    </figure>
+    <p class="nota-captura">
+      <span class="es">Captura real de un equipo de prueba.</span>
+      <span class="en">Real screenshot from a test machine.</span>
+    </p>
+  </section>
+
+  <!-- ============ Ficha técnica ============ -->
+  <section class="ficha" id="ficha" data-es="Ficha técnica" data-en="Spec sheet">
+    <h2 class="titulo-seccion">
+      <span class="es">Todo lo que trae.</span>
+      <span class="en">Everything it ships with.</span>
+    </h2>
+
+    <div class="ficha-cuerpo">
+      <nav class="indice" aria-label="Ficha técnica / Spec sheet">
+        <ol>
+          <li><a href="#f-isla"><span class="es">La isla</span><span class="en">The island</span></a></li>
+          <li><a href="#f-agentes"><span class="es">Agentes</span><span class="en">Agents</span></a></li>
+          <li><a href="#f-motores"><span class="es">Motores</span><span class="en">Engines</span></a></li>
+          <li><a href="#f-sinred"><span class="es">Sin internet</span><span class="en">Offline</span></a></li>
+          <li><a href="#f-control"><span class="es">Control</span><span class="en">Control</span></a></li>
+          <li><a href="#f-voz"><span class="es">Voz</span><span class="en">Voice</span></a></li>
+          <li><a href="#f-gestos"><span class="es">Gestos</span><span class="en">Gestures</span></a></li>
+          <li><a href="#f-memoria"><span class="es">Memoria</span><span class="en">Memory</span></a></li>
+          <li><a href="#f-vigia"><span class="es">Vigía</span><span class="en">Watcher</span></a></li>
+          <li><a href="#f-seguridad"><span class="es">Seguridad</span><span class="en">Safety</span></a></li>
+          <li><a href="#f-escritorio"><span class="es">Escritorio</span><span class="en">Desktop</span></a></li>
+        </ol>
+      </nav>
+
+      <div class="bloques">
+
+        <article class="bloque" id="f-isla" data-es="La isla" data-en="The island">
+          <header>
+            <h3><span class="es">La isla</span><span class="en">The island</span></h3>
+            <p><span class="es">Lo rápido, a un toque. Super+Espacio la abre.</span><span class="en">The quick part, one tap away. Super+Space opens it.</span></p>
+          </header>
+          <figure class="visual captura"><img src="assets/web/isla-mas.webp" width="700" height="437" loading="lazy" decoding="async" data-alt-es="La isla con el menú Más: escucha, responder hablando y gestos" data-alt-en="The island with its More menu: listening, spoken replies and gestures" alt="La isla con el menú Más: escucha, responder hablando y gestos"></figure>
+          <dl class="filas">
+            <div><dt><span class="es">Pedir</span><span class="en">Ask</span></dt><dd><span class="es">Escribís o hablás, y ves cada paso.</span><span class="en">Type or speak, and see every step.</span></dd></div>
+            <div><dt><span class="es">Comprobado</span><span class="en">Checked</span></dt><dd><span class="es">Una línea armada con el resultado de las herramientas, no con lo que dice el modelo.</span><span class="en">A line built from the tools' results, not from what the model says.</span></dd></div>
+            <div><dt><span class="es">Tarjetas</span><span class="en">Cards</span></dt><dd><span class="es">Instalar, quitar o darle algo a un agente se confirma con un botón.</span><span class="en">Installing, removing or giving something to an agent is confirmed with a button.</span></dd></div>
+            <div><dt><span class="es">Más</span><span class="en">More</span></dt><dd><span class="es">Tres interruptores: escucha, responder hablando y gestos.</span><span class="en">Three switches: listening, spoken replies and gestures.</span></dd></div>
+            <div><dt><span class="es">Historial</span><span class="en">History</span></dt><dd><span class="es">Las últimas 5 conversaciones; el resto, en la app Agentes.</span><span class="en">The last 5 conversations; the rest, in the Agentes app.</span></dd></div>
+            <div><dt><span class="es">Atajos</span><span class="en">Shortcuts</span></dt><dd class="mono">Super+Espacio · Super+Mayús+Espacio · Esc</dd></div>
+          </dl>
+        </article>
+
+        <article class="bloque" id="f-agentes" data-es="Agentes" data-en="Agents">
+          <header>
+            <h3><span class="es">Agentes</span><span class="en">Agents</span></h3>
+            <p><span class="es">La gestión vive en la app Agentes.</span><span class="en">Management lives in the Agentes app.</span></p>
+          </header>
+          <div class="visual equipo-mini" aria-hidden="true">
+            <div class="nodo centro-nodo"><b>Nexo</b><span class="es">coordina</span><span class="en">coordinates</span></div>
+            <div class="nodo n1"><b><span class="es">Investigador</span><span class="en">Researcher</span></b></div>
+            <div class="nodo n2"><b><span class="es">Programador</span><span class="en">Programmer</span></b></div>
+            <div class="nodo n3"><b><span class="es">Operador</span><span class="en">Operator</span></b></div>
+            <svg class="haces" viewBox="0 0 400 240" preserveAspectRatio="none"><path class="haz" d="M200 70 C150 110 110 130 82 178"/><path class="haz" d="M200 70 C250 110 290 130 318 178"/><path class="haz" d="M200 70 L200 196"/></svg>
+          </div>
+          <dl class="filas">
+            <div><dt><span class="es">De fábrica</span><span class="en">Built in</span></dt><dd><span class="es">Nexo, que coordina, más un investigador, un programador y un operador.</span><span class="en">Nexo, who coordinates, plus a researcher, a programmer and an operator.</span></dd></div>
+            <div><dt><span class="es">Tuyos</span><span class="en">Yours</span></dt><dd><span class="es">Creás, editás y duplicás agentes.</span><span class="en">Create, edit and duplicate agents.</span></dd></div>
+            <div><dt><span class="es">Capacidades</span><span class="en">Capabilities</span></dt><dd><span class="es">Skills, conectores y apps por agente; quitar vale desde su próximo turno.</span><span class="en">Skills, connectors and apps per agent; removing applies from its next turn.</span></dd></div>
+            <div><dt><span class="es">Permisos</span><span class="en">Permissions</span></dt><dd><span class="es">Cada cambio pasa por tu sí en la isla, verificado.</span><span class="en">Every change goes through your verified yes on the island.</span></dd></div>
+            <div><dt><span class="es">Catálogo</span><span class="en">Catalog</span></dt><dd><span class="es">LibreOffice, Blender, GIMP, Inkscape, Firefox, Obsidian y mpv, más sus conectores y skills.</span><span class="en">LibreOffice, Blender, GIMP, Inkscape, Firefox, Obsidian and mpv, plus their connectors and skills.</span></dd></div>
+            <div><dt>Skills</dt><dd class="mono">archivos · documentos · imagenes · blender · menus-y-dialogos · correo · control-total</dd></div>
+          </dl>
+        </article>
+
+        <article class="bloque" id="f-motores" data-es="Motores" data-en="Engines">
+          <header>
+            <h3><span class="es">Motores y modelos</span><span class="en">Engines and models</span></h3>
+            <p><span class="es">Elegís quién piensa. Las herramientas y la memoria son las mismas.</span><span class="en">Pick who thinks. Tools and memory stay the same.</span></p>
+          </header>
+          <figure class="visual captura"><img src="assets/web/motores.webp" width="1060" height="662" loading="lazy" decoding="async" data-alt-es="Cuentas y modelos en la app Agentes" data-alt-en="Accounts and models in the Agentes app" alt="Cuentas y modelos en la app Agentes"></figure>
+          <dl class="filas">
+            <div><dt>Local</dt><dd><span class="es">Ollama con qwen3.5:4b, que viene en la ISO.</span><span class="en">Ollama with qwen3.5:4b, shipped in the ISO.</span></dd></div>
+            <div><dt>Claude Code · Codex</dt><dd><span class="es">Con tu cuenta. Se bajan al elegirlos y se inicia sesión sin terminal.</span><span class="en">With your account. They download when picked; sign in without a terminal.</span></dd></div>
+            <div><dt><span class="es">Tu empresa</span><span class="en">Your company</span></dt><dd><span class="es">Un servidor Ollama o compatible con OpenAI, con la clave cifrada en el equipo.</span><span class="en">An Ollama or OpenAI-compatible server, with the key encrypted on the computer.</span></dd></div>
+            <div><dt><span class="es">Modelos</span><span class="en">Models</span></dt><dd><span class="es">Elegís el modelo de cada motor; en el Local, bajás y borrás, con tope de disco.</span><span class="en">Pick each engine's model; in Local, download and delete, with a disk cap.</span></dd></div>
+            <div><dt><span class="es">Relevo</span><span class="en">Handover</span></dt><dd><span class="es">Al cambiar de motor, el contexto pasa al siguiente.</span><span class="en">When you switch engines, the context carries over.</span></dd></div>
+          </dl>
+        </article>
+
+        <article class="bloque" id="f-sinred" data-es="Sin internet" data-en="Offline">
+          <header>
+            <h3><span class="es">Sin internet</span><span class="en">Offline</span></h3>
+            <p><span class="es">Se instala y contesta sin red.</span><span class="en">It installs and answers with no network.</span></p>
+          </header>
+          <figure class="visual terminal">
+            <pre class="mono"><span class="prompt">ana@nexos:~$</span> ollama run --think=false qwen3.5:4b \
+  "cuanto es dos mas dos. responde solo el numero"
+<span class="respuesta-term">4</span></pre>
+            <figcaption><span class="es">La prueba real, en una máquina sin placa de red.</span><span class="en">The real test, on a machine with no network card.</span></figcaption>
+          </figure>
+          <dl class="filas">
+            <div><dt><span class="es">IA de fábrica</span><span class="en">Factory AI</span></dt><dd><span class="es">El modelo local y la voz vienen en la ISO.</span><span class="en">The local model and the voice ship in the ISO.</span></dd></div>
+            <div><dt><span class="es">Instalación</span><span class="en">Install</span></dt><dd><span class="es">La ISO trae el sistema y la IA: sin cable te ofrece el WiFi, y sin red también instala.</span><span class="en">The ISO carries the system and the AI: with no cable it offers WiFi, and with no network it still installs.</span></dd></div>
+            <div><dt><span class="es">Órdenes directas</span><span class="en">Direct orders</span></dt><dd><span class="es">Lo común y corto se resuelve sin ningún motor.</span><span class="en">Short, common requests run without any engine.</span></dd></div>
+          </dl>
+        </article>
+
+        <article class="bloque" id="f-control" data-es="Control" data-en="Control">
+          <header>
+            <h3><span class="es">Control del equipo</span><span class="en">Control of the computer</span></h3>
+            <p><span class="es">Siempre por la vía más directa.</span><span class="en">Always by the most direct path.</span></p>
+          </header>
+          <ol class="visual escalera">
+            <li><span class="es">Orden directa o herramienta propia</span><span class="en">Direct order or own tool</span></li>
+            <li><span class="es">El archivo: Word, planillas, PDF, fotos, Blender</span><span class="en">The file: Word, spreadsheets, PDF, photos, Blender</span></li>
+            <li><span class="es">Los controles de la ventana, por accesibilidad</span><span class="en">The window's controls, via accessibility</span></li>
+            <li><span class="es">Atajos de teclado</span><span class="en">Keyboard shortcuts</span></li>
+            <li><span class="es">Captura y mouse, al final</span><span class="en">Screenshot and mouse, last</span></li>
+          </ol>
+          <dl class="filas">
+            <div><dt><span class="es">Navegador</span><span class="en">Browser</span></dt><dd><span class="es">Chromium con perfil propio, manejado sin puertos abiertos.</span><span class="en">Chromium with its own profile, driven with no open ports.</span></dd></div>
+            <div><dt><span class="es">El equipo</span><span class="en">The machine</span></dt><dd><span class="es">Lo que suena, lo abierto, ventanas, volumen y fondo.</span><span class="en">What plays, what is open, windows, volume and wallpaper.</span></dd></div>
+            <div><dt>Apps</dt><dd><span class="es">Instalar y quitar con NixOS, de a una, con opción de cancelar.</span><span class="en">Install and remove with NixOS, one at a time, cancelable.</span></dd></div>
+            <div><dt><span class="es">Correo</span><span class="en">Mail</span></dt><dd><span class="es">Gmail u Outlook en la web; mandar pide confirmación siempre.</span><span class="en">Gmail or Outlook on the web; sending always asks first.</span></dd></div>
+            <div><dt><span class="es">Resultado</span><span class="en">Result</span></dt><dd><span class="es">Cada herramienta contesta HECHO o NO SE PUDO, con el dato.</span><span class="en">Every tool answers HECHO (done) or NO SE PUDO (could not), with the fact.</span></dd></div>
+          </dl>
+        </article>
+
+        <article class="bloque" id="f-voz" data-es="Voz" data-en="Voice">
+          <header>
+            <h3><span class="es">Voz</span><span class="en">Voice</span></h3>
+            <p><span class="es">Se escucha y se habla en el equipo, en castellano.</span><span class="en">Listening and speaking on the computer, in Spanish.</span></p>
+          </header>
+          <div class="visual voz" aria-hidden="true">
+            <div class="isla-escucha"><svg class="marca"><use href="#marca"/></svg><span class="punto rojo"></span><span>Escuchando: hablá</span><span class="chico">Callar</span></div>
+            <div class="onda"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <dl class="filas">
+            <div><dt><span class="es">Escuchar</span><span class="en">Listen</span></dt><dd><span class="es">whisper.cpp transcribe en la máquina.</span><span class="en">whisper.cpp transcribes on the machine.</span></dd></div>
+            <div><dt><span class="es">Hablar</span><span class="en">Speak</span></dt><dd><span class="es">Respuesta hablada opcional, con Piper.</span><span class="en">Optional spoken replies, with Piper.</span></dd></div>
+            <div><dt>"Hola Nexo"</dt><dd><span class="es">Opcional, apagada de fábrica: Vosk detecta, whisper confirma.</span><span class="en">Optional, off by default: Vosk detects, whisper confirms.</span></dd></div>
+            <div><dt><span class="es">Eco</span><span class="en">Echo</span></dt><dd><span class="es">Con cancelación de eco, te escucha aunque NexOS esté hablando.</span><span class="en">With echo cancellation, it hears you even while NexOS speaks.</span></dd></div>
+          </dl>
+        </article>
+
+        <article class="bloque" id="f-gestos" data-es="Gestos" data-en="Gestures">
+          <header>
+            <h3><span class="es">Gestos con la cámara</span><span class="en">Camera gestures</span></h3>
+            <p><span class="es">Apagados de fábrica: sin proceso y sin cámara.</span><span class="en">Off by default: no process, no camera.</span></p>
+          </header>
+          <div class="visual gestos">
+            <figure><video src="assets/gestos/barrido.webm" poster="assets/gestos/barrido.webp" muted loop playsinline preload="none" aria-hidden="true"></video><figcaption><span class="es">Palma: ventanas</span><span class="en">Palm: windows</span></figcaption></figure>
+            <figure><video src="assets/gestos/dos.webm" poster="assets/gestos/dos.webp" muted loop playsinline preload="none" aria-hidden="true"></video><figcaption><span class="es">Dos dedos: pausa</span><span class="en">Two fingers: pause</span></figcaption></figure>
+            <figure><video src="assets/gestos/pulgar.webm" poster="assets/gestos/pulgar.webp" muted loop playsinline preload="none" aria-hidden="true"></video><figcaption><span class="es">Pulgar: volumen</span><span class="en">Thumb: volume</span></figcaption></figure>
+            <figure><video src="assets/gestos/puno.webm" poster="assets/gestos/puno.webp" muted loop playsinline preload="none" aria-hidden="true"></video><figcaption><span class="es">Puño: cerrar</span><span class="en">Fist: close</span></figcaption></figure>
+            <figure><video src="assets/gestos/pinza.webm" poster="assets/gestos/pinza.webp" muted loop playsinline preload="none" aria-hidden="true"></video><figcaption><span class="es">Pinza: mover</span><span class="en">Pinch: move</span></figcaption></figure>
+            <figure><video src="assets/gestos/contar.webm" poster="assets/gestos/contar.webp" muted loop playsinline preload="none" aria-hidden="true"></video><figcaption><span class="es">Contar: atajos</span><span class="en">Count: shortcuts</span></figcaption></figure>
+          </div>
+          <dl class="filas">
+            <div><dt><span class="es">Palma</span><span class="en">Palm</span></dt><dd><span class="es">Quieta arma los gestos; arriba abre NexOS escuchando; abajo minimiza.</span><span class="en">Held still it arms gestures; up opens NexOS listening; down minimizes.</span></dd></div>
+            <div><dt><span class="es">Opcionales</span><span class="en">Optional</span></dt><dd><span class="es">Mover con la pinza, desplazar con dos dedos y atajos contando uno, tres o cuatro.</span><span class="en">Move with a pinch, scroll with two fingers, shortcuts by counting one, three or four.</span></dd></div>
+            <div><dt><span class="es">Guía</span><span class="en">Guide</span></dt><dd><span class="es">Practicás cada gesto antes de prenderlo; hay un mini visor.</span><span class="en">Practice each gesture before turning it on; there is a mini viewer.</span></dd></div>
+            <div><dt><span class="es">Pausa</span><span class="en">Pause</span></dt><dd><span class="es">Super+Mayús+G, y sola con batería, al bloquear o al cerrar la tapa.</span><span class="en">Super+Shift+G, and on its own on battery, on lock or lid close.</span></dd></div>
+            <div><dt><span class="es">Privacidad</span><span class="en">Privacy</span></dt><dd><span class="es">El motor (MediaPipe) corre sin red y sin escribir en el disco.</span><span class="en">The engine (MediaPipe) runs with no network and cannot write to disk.</span></dd></div>
+          </dl>
+        </article>
+
+        <article class="bloque" id="f-memoria" data-es="Memoria" data-en="Memory">
+          <header>
+            <h3><span class="es">Memoria y cerebro</span><span class="en">Memory and brain</span></h3>
+            <p><span class="es">Una memoria para todos los motores. Arranca vacía.</span><span class="en">One memory for every engine. It starts empty.</span></p>
+          </header>
+          <figure class="visual captura"><img src="assets/web/memoria.webp" width="1050" height="656" loading="lazy" decoding="async" data-alt-es="La memoria en la app Agentes" data-alt-en="Memory in the Agentes app" alt="La memoria en la app Agentes"></figure>
+          <dl class="filas">
+            <div><dt><span class="es">Núcleo</span><span class="en">Core</span></dt><dd><span class="es">eco-nucleo: la memoria de cada agente y un buscador local.</span><span class="en">eco-nucleo: each agent's memory and a local search engine.</span></dd></div>
+            <div><dt><span class="es">Tus notas</span><span class="en">Your notes</span></dt><dd><span class="es">En ~/Cerebro, para abrir con cualquier editor u Obsidian.</span><span class="en">In ~/Cerebro, to open with any editor or Obsidian.</span></dd></div>
+            <div><dt><span class="es">Cada turno</span><span class="en">Every turn</span></dt><dd><span class="es">El contexto se arma antes del pedido y el turno queda anotado después.</span><span class="en">Context is built before the request and the turn is recorded after.</span></dd></div>
+          </dl>
+        </article>
+
+        <article class="bloque" id="f-vigia" data-es="Vigía" data-en="Watcher">
+          <header>
+            <h3><span class="es">Nexo sabe lo que pasa</span><span class="en">Nexo knows what happens</span></h3>
+            <p><span class="es">El vigía anota la máquina, en la máquina.</span><span class="en">The watcher records the machine, on the machine.</span></p>
+          </header>
+          <figure class="visual captura"><img src="assets/web/vigia.webp" width="660" height="412" loading="lazy" decoding="async" data-alt-es="La pestaña Este equipo en la ficha de Nexo" data-alt-en="The This computer tab on Nexo's card" alt="La pestaña Este equipo en la ficha de Nexo"></figure>
+          <dl class="filas">
+            <div><dt><span class="es">Qué anota</span><span class="en">What it records</span></dt><dd><span class="es">Registro del sistema, dispositivos, red, instalaciones y ventanas (la clase, nunca el título).</span><span class="en">System log, devices, network, installs and windows (the class, never the title).</span></dd></div>
+            <div><dt><span class="es">Tope</span><span class="en">Limit</span></dt><dd><span class="es">30 días y 50 MB, en el equipo.</span><span class="en">30 days and 50 MB, on the computer.</span></dd></div>
+            <div><dt><span class="es">Quién lo ve</span><span class="en">Who sees it</span></dt><dd><span class="es">Solo Nexo; los demás agentes, solo lo que los afecta.</span><span class="en">Only Nexo; other agents, only what affects them.</span></dd></div>
+            <div><dt><span class="es">Control</span><span class="en">Control</span></dt><dd><span class="es">Interruptor y "Borrar lo anotado" en la app Agentes.</span><span class="en">A switch and "Erase what was recorded" in the Agentes app.</span></dd></div>
+          </dl>
+        </article>
+
+        <article class="bloque" id="f-seguridad" data-es="Seguridad" data-en="Safety">
+          <header>
+            <h3><span class="es">Seguridad</span><span class="en">Safety</span></h3>
+            <p><span class="es">El agente hace; lo delicado te pregunta.</span><span class="en">The agent acts; sensitive steps ask you.</span></p>
+          </header>
+          <div class="visual tarjeta-grande" aria-hidden="true">
+            <div class="tarjeta-confirmar">
+              <span class="tarjeta-titulo">Instalar GIMP</span>
+              <span class="tarjeta-detalle">App · catálogo de NexOS</span>
+              <span class="tarjeta-botones"><span class="chico">No</span><span class="chico primario">Sí</span></span>
+            </div>
+          </div>
+          <dl class="filas">
+            <div><dt><span class="es">Jaula</span><span class="en">Sandbox</span></dt><dd><span class="es">Claude, Codex y la terminal del Local corren en bubblewrap.</span><span class="en">Claude, Codex and the Local terminal run in bubblewrap.</span></dd></div>
+            <div><dt><span class="es">Frenos</span><span class="en">Brakes</span></dt><dd><span class="es">Subir datos, credenciales, sudo o borrar en masa te pregunta en la isla.</span><span class="en">Uploading data, credentials, sudo or mass deletion asks you on the island.</span></dd></div>
+            <div><dt><span class="es">Zonas</span><span class="en">Zones</span></dt><dd><span class="es">Llaves, bitácora, credenciales y sistema no se tocan sin vos.</span><span class="en">Keys, the log, credentials and system code are not touched without you.</span></dd></div>
+            <div><dt><span class="es">Conectores</span><span class="en">Connectors</span></dt><dd><span class="es">Aislados, con versión fija y solo herramientas aprobadas.</span><span class="en">Isolated, pinned, with only approved tools.</span></dd></div>
+            <div><dt><span class="es">Páginas</span><span class="en">Web pages</span></dt><dd><span class="es">Lo que viene de una página es un dato, no una orden.</span><span class="en">What comes from a page is data, not an order.</span></dd></div>
+            <div><dt><span class="es">Deshacer</span><span class="en">Undo</span></dt><dd><span class="es">Cada pedido guarda un punto de restauración del sistema, la casa y la memoria.</span><span class="en">Every request saves a restore point of the system, home and memory.</span></dd></div>
+          </dl>
+        </article>
+
+        <article class="bloque" id="f-escritorio" data-es="Escritorio" data-en="Desktop">
+          <header>
+            <h3><span class="es">Escritorio</span><span class="en">Desktop</span></h3>
+            <p><span class="es">Negro mate, la isla arriba y el dock abajo.</span><span class="en">Matte black, the island on top, the dock below.</span></p>
+          </header>
+          <figure class="visual captura"><img src="assets/web/escritorio.webp" width="1280" height="800" loading="lazy" decoding="async" data-alt-es="El escritorio de NexOS recién instalado" data-alt-en="The NexOS desktop, freshly installed" alt="El escritorio de NexOS recién instalado"></figure>
+          <dl class="filas">
+            <div><dt><span class="es">Base</span><span class="en">Base</span></dt><dd><span class="es">NixOS 25.11 con XFCE.</span><span class="en">NixOS 25.11 with XFCE.</span></dd></div>
+            <div><dt><span class="es">Vidrio</span><span class="en">Glass</span></dt><dd><span class="es">Opcional, y una sugerencia si el equipo se pone lento.</span><span class="en">Optional, with a suggestion if the computer slows down.</span></dd></div>
+            <div><dt><span class="es">Sistema</span><span class="en">System</span></dt><dd><span class="es">El flake del sistema es de root; los cambios de desarrollo entran firmados.</span><span class="en">The system flake belongs to root; development changes get in signed.</span></dd></div>
+          </dl>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Descargar ============ -->
+  <section class="descargar" id="descargar" data-es="Descargar" data-en="Download">
+    <div class="descargar-interior">
+      <h2 class="titulo-seccion">
+        <span class="es">Bajalo y probalo hoy.</span>
+        <span class="en">Download it and try it today.</span>
+      </h2>
+      <ol class="pasos-instalar">
+        <li><b><span class="es">Bajá la ISO</span><span class="en">Download the ISO</span></b><span class="es">7,1 GB, de SourceForge.</span><span class="en">7.1 GB, from SourceForge.</span></li>
+        <li><b><span class="es">Grabá un pendrive</span><span class="en">Write a USB stick</span></b><span class="es">De 16 GB, con balenaEtcher o similar.</span><span class="en">16 GB, with balenaEtcher or similar.</span></li>
+        <li><b><span class="es">Arrancá y contestá</span><span class="en">Boot and answer</span></b><span class="es">Cuatro preguntas. De 20 a 30 minutos, sin comandos.</span><span class="en">Four questions. 20 to 30 minutes, no commands.</span></li>
+      </ol>
+      <a class="boton primario grande" href="https://sourceforge.net/projects/nexos-os/files/preview/">
+        <span class="es">Descargar NexOS</span><span class="en">Download NexOS</span>
+        <svg class="ico" aria-hidden="true"><use href="#i-flecha"/></svg>
+      </a>
+      <dl class="filas filas-claras">
+        <div><dt><span class="es">Archivo</span><span class="en">File</span></dt><dd class="mono">nexos-instalador-4bb0c99.iso</dd></div>
+        <div><dt><span class="es">Tamaño</span><span class="en">Size</span></dt><dd class="mono"><span class="es">7.145.994.240 bytes</span><span class="en">7,145,994,240 bytes</span></dd></div>
+        <div class="fila-sha"><dt>SHA-256</dt><dd><code id="sha">5f7bc9802e7baa6ee7781318151ae198eb0157708555653ee0a938d1fb813673</code><button type="button" class="copiar" id="copiar"><svg aria-hidden="true"><use href="#i-copiar"/></svg><span class="copiar-texto t-swap" id="copiar-texto"><span class="es">Copiar</span><span class="en">Copy</span></span></button></dd></div>
+        <div><dt><span class="es">Equipo</span><span class="en">Computer</span></dt><dd><span class="es">PC de 64 bits, 8 GB de RAM, UEFI o BIOS.</span><span class="en">64-bit PC, 8 GB of RAM, UEFI or BIOS.</span></dd></div>
+        <div><dt><span class="es">Disco</span><span class="en">Disk</span></dt><dd><span class="es">32 GB, o 40 GB libres al lado de Windows (con UEFI).</span><span class="en">32 GB, or 40 GB free next to Windows (with UEFI).</span></dd></div>
+        <div><dt><span class="es">Idioma</span><span class="en">Language</span></dt><dd><span class="es">La isla, los agentes y la voz hablan castellano; el sistema también puede ir en inglés.</span><span class="en">The island, agents and voice speak Spanish; the system language can also be English.</span></dd></div>
       </dl>
-    </section>
-  </main>
+      <details class="verificar">
+        <summary><span class="es">Comprobar la descarga (opcional)</span><span class="en">Verify the download (optional)</span></summary>
+        <pre class="mono">sha256sum nexos-instalador-4bb0c99.iso                         <span class="com"># Linux</span>
+shasum -a 256 nexos-instalador-4bb0c99.iso                    <span class="com"># macOS</span>
+Get-FileHash nexos-instalador-4bb0c99.iso -Algorithm SHA256   <span class="com"># Windows</span></pre>
+      </details>
+    </div>
+  </section>
+</main>
 
-  <footer>
-    <span class="es">Código abierto, Apache 2.0. Un proyecto de</span><span class="en">Open source, Apache 2.0. A project by</span>
+<footer class="pie">
+  <p class="pie-linea">
+    <span class="es">Código abierto, Apache 2.0. La marca NexOS queda reservada. Un proyecto de</span>
+    <span class="en">Open source, Apache 2.0. The NexOS mark is reserved. A project by</span>
     <a href="https://agentesnexo.com">AgentesNexo</a>.
-  </footer>
+  </p>
+  <div class="wordmark-pie" aria-hidden="true">NexOS</div>
+</footer>
 </body>
 </html>
