@@ -1,0 +1,13 @@
+NexOS
+Copyright 2026 AgentesNexo
+
+Este producto incluye software desarrollado por AgentesNexo (https://agentesnexo.com), publicado bajo la Licencia
+Apache 2.0 (ver LICENSE).
+
+"AgentesNexo" y "NexOS" son marcas de AgentesNexo. La licencia permite usar, modificar y redistribuir el código, pero no
+cede las marcas: un derivado puede decir que se basa en NexOS, pero no presentarse como NexOS ni como un producto de
+AgentesNexo.
+
+Paquetes de terceros que NexOS instala aparte, cada uno con su licencia: Papirus (GPL-3.0), el plugin Docklike de XFCE
+(GPL-3.0-or-later), picom (MIT y MPL-2.0), Piper (GPL-3.0), whisper.cpp (MIT), Vosk y su modelo de castellano
+(Apache-2.0), MediaPipe (Apache-2.0) y el modelo local qwen3.5:4b (Apache-2.0).

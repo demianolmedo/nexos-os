@@ -1,0 +1,425 @@
+/* Isla de NexOS v3 (docs/panel-v3-isla-dock-spec.md, secciones 3 y 8; base v2). Paleta: 60 % Noche, 30 % Acero,
+   10 % naranja solo de acento (la marca, el punto de estado y el botón principal); el logo conserva su azul.
+   Movimiento: solo opacity y transform, abrir 250 ms y cerrar 150 ms. */
+:root {
+  color-scheme: dark;
+  --fondo: #0B1320;
+  --superficie: #0B1320;
+  --superficie-2: #1E3350;
+  --acero-claro: #284468;
+  --borde: rgb(247 243 236 / 0.10);
+  --borde-fuerte: rgb(247 243 236 / 0.18);
+  --texto: #F7F3EC;
+  --texto-suave: #D0CDC7;
+  --acento: #F97316;
+  --acento-texto: #0B1320;
+  --azul-marca: #007AFE;
+  /* Estados (sección 8): naranja fijo listo, naranja con pulso trabajando, texto claro esperando,
+     rojo solo para error y para escuchando. */
+  --listo: #F97316;
+  --trabajando: #F97316;
+  --esperando: #F7F3EC;
+  --escuchando: #EF4444;
+  --error: #EF4444;
+  --duracion-abrir: 250ms;
+  --duracion-cerrar: 150ms;
+  --curva: cubic-bezier(0.22, 1, 0.36, 1);
+  --sombra: 0 10px 30px rgb(0 0 0 / 0.45);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, Cantarell, sans-serif;
+  font-size: 14px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--fondo); color: var(--texto); overflow: hidden; -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--texto); outline-offset: 2px; }
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[hidden] { display: none !important; }
+kbd { font: 11px ui-monospace, monospace; color: var(--texto-suave); border: 1px solid var(--borde); border-radius: 4px; padding: 1px 4px; margin-left: auto; }
+
+#app { height: 100%; display: flex; flex-direction: column; position: relative; }
+/* v3: la caja queda arriba (la franja de estado contra el borde de la pantalla) y lo demás crece hacia abajo. */
+.barra { order: -1; }
+
+/* ---------- Qué se ve en cada modo ---------- */
+.fila-aviso, .respuesta, .guia, .barra { display: none; }
+body[data-modo="reposo"] .fila-aviso, body[data-modo="actividad"] .fila-aviso { display: flex; }
+body[data-modo="reposo"] .aviso { display: none; }
+body[data-modo="caja"] .barra, body[data-modo="respuesta"] .barra, body[data-modo="guia"] .barra { display: grid; }
+body[data-modo="guia"] .guia { display: flex; }
+body[data-modo="respuesta"] .respuesta { display: flex; }
+body:not([data-modo="respuesta"]) .cajon,
+body:not([data-modo="respuesta"]) .modal { display: none !important; }
+
+/* El contenido entra con 8 px y opacidad (la ventana cambia de tamaño al instante). */
+.entra { animation: entrar var(--duracion-abrir) var(--curva) both; }
+@keyframes entrar { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Botones ---------- */
+.boton { border: 1px solid var(--borde); background: var(--superficie-2); border-radius: 8px; padding: 6px 11px; cursor: pointer;
+  transition-property: transform, background-color, border-color; transition-duration: var(--duracion-cerrar); transition-timing-function: var(--curva); }
+.boton:hover { border-color: var(--borde-fuerte); background: var(--acero-claro); }
+.boton:active, .burbuja:active, .marca-barra:active, .motor-chip:active, .item:active, .ejemplo:active { transform: scale(0.96); }
+.boton.primario { background: var(--acento); color: var(--acento-texto); border-color: var(--acento); font-weight: 600; }
+.boton.peligro { background: rgb(239 68 68 / 0.16); border-color: rgb(239 68 68 / 0.45); color: var(--texto); font-weight: 600; }
+.boton.fantasma { background: transparent; border-color: transparent; }
+.boton.fantasma:hover { background: var(--superficie-2); }
+.boton.chico { padding: 4px 9px; font-size: 12.5px; }
+.boton.icono { width: 40px; height: 40px; padding: 0; display: inline-grid; place-items: center; flex: none; }
+.boton.icono svg { width: 20px; height: 20px; }
+.enlace { background: none; border: 0; color: var(--texto); cursor: pointer; padding: 2px 0; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Marca y punto de estado ---------- */
+.marca { display: grid; place-items: center; }
+.marca svg { width: 100%; height: auto; display: block; }
+.punto { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--listo); border: 2px solid var(--fondo); right: 6px; bottom: 6px; }
+body[data-estado="pensando"] .punto, body[data-estado="ejecutando"] .punto, body[data-estado="transcribiendo"] .punto, body[data-estado="hablando"] .punto { background: var(--trabajando); animation: latir 1.2s ease-in-out infinite; }
+body[data-estado="escuchando"] .punto { background: var(--escuchando); animation: latir 0.9s ease-in-out infinite; }
+body[data-estado="esperando"] .punto { background: var(--esperando); }
+body[data-estado="error"] .punto { background: var(--error); }
+body[data-novedad="1"] .burbuja .punto { box-shadow: 0 0 0 3px rgb(249 115 22 / 0.35); }
+@keyframes latir { 50% { opacity: 0.4; } }
+
+/* ---------- Isla en reposo (132 x 32) y actividad (380 x 32): la franja ---------- */
+/* Sin vidrio, la isla es una pestaña pegada al borde de arriba: borde a los costados y abajo para que no se pierda
+   sobre la barra (también Noche). Con vidrio, el compositor le pone esquinas y desenfoque (parte c). */
+.fila-aviso { height: 100%; align-items: center; flex-direction: row; background: var(--fondo); border: 1px solid var(--borde-fuerte); border-top: 0; }
+.burbuja { position: relative; order: -1; height: 100%; width: 52px; flex: none; border: 0; background: transparent; cursor: pointer; padding: 0 10px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  transition-property: transform, background-color; transition-duration: var(--duracion-cerrar); transition-timing-function: var(--curva); }
+body[data-modo="reposo"] .burbuja { flex: 1 1 auto; min-width: 0; }
+.burbuja .marca { width: 28px; flex: none; }
+.burbuja .punto { position: static; flex: none; width: 8px; height: 8px; border: 0; }
+.burbuja:hover { background: var(--superficie-2); }
+.aviso { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; padding: 0 4px 0 2px; }
+.aviso-texto { flex: 1; min-width: 0; text-align: left; background: none; border: 0; cursor: pointer; padding: 4px 0; font-size: 13px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.aviso .boton.chico { padding: 2px 9px; }
+
+/* ---------- Escucha "Hola Nexo": el micrófono de la isla (spec v3, 10b) ----------
+   Siempre a la vista con la escucha prendida. Tres aspectos: esperando la frase, grabando (punto rojo) y tachado. */
+.oido { order: 2; position: relative; flex: none; width: 32px; height: 100%; border: 0; padding: 0; background: transparent;
+  color: var(--texto-suave); cursor: pointer; display: grid; place-items: center;
+  transition-property: transform, background-color, color; transition-duration: var(--duracion-cerrar); transition-timing-function: var(--curva); }
+.oido:hover { background: var(--superficie-2); color: var(--texto); }
+.oido:active { transform: scale(0.96); }
+.oido svg { width: 16px; height: 16px; }
+.oido .tachado { display: none; }
+.oido[data-oido="pausa"] .tachado, .oido[data-oido="bateria"] .tachado, .oido[data-oido="bloqueada"] .tachado,
+.oido[data-oido="silenciado"] .tachado, .oido[data-oido="error"] .tachado { display: inline; }
+.oido[data-oido="grabando"] { color: var(--texto); }
+.oido[data-oido="grabando"]::after { content: ""; position: absolute; right: 7px; top: calc(50% - 9px); width: 6px; height: 6px; border-radius: 50%;
+  background: var(--escuchando); }
+.oido[data-oido="error"] { color: var(--error); }
+
+/* ---------- Caja (560 x 86): franja de estado arriba, la fila de la caja debajo ---------- */
+.barra { height: 86px; flex: none; grid-template-columns: 32px minmax(0, 1fr) 40px 40px; grid-template-rows: 24px 1fr;
+  grid-template-areas: "marca estado estado estado" "caja caja mic mas"; column-gap: 6px; row-gap: 4px; align-items: center;
+  padding: 4px 8px 8px; background: var(--fondo); border-bottom: 1px solid var(--borde); }
+body[data-modo="caja"] .barra { height: 100%; border-bottom: 0; }
+.marca-barra { grid-area: marca; position: relative; width: 32px; height: 24px; border: 0; background: transparent; border-radius: 6px; cursor: pointer; padding: 0;
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+  transition-property: transform, background-color; transition-duration: var(--duracion-cerrar); transition-timing-function: var(--curva); }
+.marca-barra:hover { background: var(--superficie-2); }
+.marca-barra .marca { width: 22px; }
+.marca-barra .punto { right: -1px; bottom: 3px; width: 7px; height: 7px; border-width: 1.5px; }
+.estado-linea { grid-area: estado; font-size: 12px; color: var(--texto-suave); line-height: 24px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.caja-envoltura { grid-area: caja; min-width: 0; position: relative; }
+.caja-fila { display: flex; align-items: center; background: var(--superficie-2); border: 1px solid var(--borde); border-radius: 8px; padding-right: 4px; }
+.caja-fila:focus-within { border-color: var(--borde-fuerte); }
+#caja { flex: 1; min-width: 0; resize: none; border: 0; background: transparent; padding: 9px 10px; line-height: 20px; height: 38px; max-height: 64px; overflow-y: auto; }
+#caja:focus { outline: none; }
+#caja::placeholder { color: #AEBCD2; }   /* claro teñido con el azul del fondo Acero (6,7:1), no gris */
+#btn-mic { grid-area: mic; }
+#btn-mas { grid-area: mas; }
+.motor-chip { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 9px; border-radius: 6px; border: 1px solid var(--borde); background: var(--fondo);
+  color: var(--texto); font-size: 12px; cursor: pointer; transition-property: transform, background-color; transition-duration: var(--duracion-cerrar); transition-timing-function: var(--curva); }
+.motor-chip:hover { background: var(--acero-claro); }
+/* Motor y modelo en la etiqueta ("Claude · Sonnet"): cabe en la barra de 560 px sin cortar la caja; con nombres largos,
+   puntos suspensivos y el nombre completo en el título (elegir modelo, criterio 8). */
+#motor-nombre { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.motor-fuera { display: inline-flex; width: 13px; height: 13px; color: var(--texto-suave); }
+.motor-fuera[hidden] { display: none; }
+.motor-fuera svg { width: 13px; height: 13px; }
+/* Motor: listo = punto claro; sin sesión o sin modelo = aro (sin relleno); no instalado o con error = rojo. */
+.punto-motor { width: 7px; height: 7px; border-radius: 50%; background: var(--texto-suave); }
+.motor-chip[data-estado="sin_sesion"] .punto-motor, .motor-chip[data-estado="sin_modelo"] .punto-motor { background: transparent; box-shadow: inset 0 0 0 1.5px var(--texto-suave); }
+.motor-chip[data-estado="no_instalado"] .punto-motor, .motor-chip[data-estado="error"] .punto-motor { background: var(--error); }
+.mic { border-radius: 50%; }
+.mic.grabando { background: var(--escuchando); border-color: var(--escuchando); color: #fff; }
+
+/* ---------- Respuesta: solo el pedido actual o un panel en línea ---------- */
+.respuesta { flex: 1; min-height: 0; flex-direction: column; overflow: auto; padding: 10px 12px 6px; }
+.contenido { display: none; }
+body[data-contenido="tarjeta"] [data-c="tarjeta"], body[data-contenido="motor"] [data-c="motor"], body[data-contenido="mas"] [data-c="mas"],
+body[data-contenido="historial"] [data-c="historial"] { display: block; }
+.ejemplos { display: flex; gap: 6px; flex-wrap: wrap; }
+#tarjeta-actual:not(:empty) + .ejemplos { display: none; }
+.ejemplo { border: 1px dashed var(--borde); background: transparent; border-radius: 8px; padding: 7px 10px; cursor: pointer; color: var(--texto-suave);
+  transition-property: transform, color, border-color; transition-duration: var(--duracion-cerrar); }
+.ejemplo:hover { color: var(--texto); border-color: var(--borde-fuerte); }
+.cabecera-linea { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.cabecera-linea h2, .cabecera-hist h2 { font-size: 13px; margin: 0; color: var(--texto-suave); font-weight: 600; letter-spacing: 0.3px; }
+.lista-motores, .lista-mas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.item { width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; min-height: 40px; padding: 8px 10px; border-radius: 8px; border: 0; background: transparent; cursor: pointer;
+  transition-property: transform, background-color; transition-duration: var(--duracion-cerrar); }
+.item:hover { background: var(--superficie-2); }
+.item[aria-checked="true"] { background: var(--superficie-2); }
+.item .detalle { display: block; color: var(--texto-suave); font-size: 12px; }
+.item .nombre { font-weight: 600; }
+.lista-motores .boton { margin: 0 0 6px 10px; }
+.item-grupo { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; }
+.segmentado { display: flex; gap: 2px; background: var(--superficie); border: 1px solid var(--borde); border-radius: 8px; padding: 2px; }
+.segmentado button { flex: 1; border: 0; background: transparent; border-radius: 6px; padding: 7px 6px; cursor: pointer; color: var(--texto-suave); min-height: 36px;
+  transition-property: background-color, color; transition-duration: var(--duracion-cerrar); }
+.segmentado button[aria-checked="true"] { background: var(--superficie-2); color: var(--texto); }
+.interruptor { cursor: pointer; }
+.nota { color: var(--texto-suave); font-size: 12px; margin: 10px 2px 0; }
+/* "Más" entra en una pantalla (spec del ecosistema, criterio 21): ocho renglones de 34 px; los tres interruptores
+   (lo que se prende y se apaga) separados de los accesos por una línea fina. Los que abren la app Agentes llevan la
+   flecha de "sale" al final. */
+#contenido-mas .lista-mas { gap: 0; }
+#contenido-mas .item { min-height: 34px; padding: 5px 10px; }
+#contenido-mas li:has(> #mas-gestos) { border-bottom: 1px solid var(--borde); margin-bottom: 4px; padding-bottom: 4px; }
+#contenido-mas .nota { margin-top: 6px; }
+.sale { display: inline-flex; margin-left: auto; color: var(--texto-suave); }
+.sale svg { width: 15px; height: 15px; }
+.item-app:hover .sale { color: var(--texto); }
+/* Historial (decisión del 10-dic): las últimas 5 en renglones de una línea; Deshacer al lado, "Ver todo" abre la app. */
+.lista-historial { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.lista-historial li { display: flex; align-items: center; gap: 4px; }
+.lista-historial li + li { border-top: 1px solid var(--borde); }
+.lista-historial .conversacion { min-height: 38px; padding: 6px 10px; gap: 8px; min-width: 0; }
+.lista-historial .texto { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lista-historial .cuando { flex: none; color: var(--texto-suave); font-size: 12px; font-variant-numeric: tabular-nums; }
+.lista-historial .etiqueta { flex: none; }
+.lista-historial .hueco-deshacer { flex: none; width: 84px; display: flex; justify-content: flex-end; }
+.lista-historial:not(.con-deshacer) .hueco-deshacer { display: none; }
+.lista-historial .hueco-deshacer .boton { color: var(--texto-suave); }
+.lista-historial .hueco-deshacer .boton:hover, .lista-historial .hueco-deshacer .boton:focus-visible { color: var(--texto); }
+.lista-historial .esqueleto { padding: 13px 10px; }
+.lista-historial .esqueleto span { display: block; height: 12px; width: 100%; border-radius: 4px; background: var(--superficie-2); animation: latir 1.2s ease-in-out infinite; }
+.ver-todo { margin: 8px 2px 0; display: inline-flex; align-items: center; gap: 6px; }
+.ver-todo .sale { margin-left: 0; color: inherit; }
+.fila-interruptor { justify-content: space-between; }
+.fila-interruptor[aria-checked="true"] { background: transparent; }
+.fila-interruptor:hover, .fila-interruptor[aria-checked="true"]:hover { background: var(--superficie-2); }
+.fila-interruptor .estado-ajuste { margin-left: 6px; }
+.perilla { width: 34px; height: 20px; border-radius: 999px; border: 1px solid var(--borde-fuerte); background: var(--superficie-2); position: relative; flex: none; transition: background-color var(--duracion-cerrar); }
+.perilla::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--texto-suave); transition: transform var(--duracion-cerrar) var(--curva); }
+.fila-interruptor[aria-checked="true"] .perilla { background: var(--acento); border-color: var(--acento); }
+.fila-interruptor[aria-checked="true"] .perilla::after { transform: translateX(14px); background: var(--acento-texto); }
+.fila-botones { display: flex; gap: 6px; }
+
+/* Tarjeta del pedido */
+.tarjeta .pedido { margin: 0 0 6px; font-weight: 600; white-space: pre-wrap; word-break: break-word; }
+.tarjeta .aviso-pedido { color: var(--esperando); font-size: 12.5px; margin: 4px 0; }
+.pasos { list-style: none; margin: 4px 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.paso { width: 100%; display: grid; grid-template-columns: 20px 1fr auto; gap: 8px; align-items: center; text-align: left; background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 6px; cursor: pointer; min-height: 36px;
+  transition-property: background-color, border-color; transition-duration: var(--duracion-cerrar); }
+.paso:hover { background: var(--superficie-2); border-color: var(--borde); }
+.paso svg { width: 16px; height: 16px; color: var(--texto-suave); }
+.paso .titulo { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.paso .progreso { display: block; color: var(--texto-suave); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.paso .est { font-size: 12px; color: var(--texto-suave); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.paso[data-estado="hecho"] .est::before { content: "hecho"; color: var(--texto-suave); margin-right: 5px; }
+.paso[data-estado="fallo"] .est::before { content: "falló"; color: var(--error); margin-right: 5px; }
+.paso[data-estado="en_curso"] .est::before { content: "en curso"; color: var(--texto); font-weight: 600; margin-right: 5px; }
+.respuesta-texto { margin: 8px 0 2px; white-space: pre-wrap; word-break: break-word; line-height: 1.45; text-wrap: pretty; }
+.respuesta-texto.parcial { color: var(--texto-suave); }
+/* La línea que arma el panel con lo comprobado (control total, sección 5): chica y apagada si salió bien; arriba y en
+   rojo si algo no se pudo, para que se vea aunque el modelo diga otra cosa. */
+.comprobado { margin: 6px 0 2px; font-size: 12.5px; line-height: 1.4; color: var(--texto-suave); text-wrap: pretty; }
+.comprobado.fallo { margin: 8px 0 4px; padding: 6px 10px; border-radius: 8px; color: var(--texto); background: rgb(239 68 68 / 0.10); border: 1px solid rgb(239 68 68 / 0.35); font-size: 13px; }
+.error-pedido { margin: 8px 0 2px; padding: 8px 10px; border-radius: 8px; background: rgb(239 68 68 / 0.10); border: 1px solid rgb(239 68 68 / 0.35); color: var(--texto); display: flex; gap: 10px; align-items: center; }
+.error-pedido span { flex: 1; }
+.pie { display: flex; align-items: center; gap: 8px; margin-top: 8px; color: var(--texto-suave); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.pie .boton { margin-left: auto; }
+.etiqueta { display: inline-block; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--borde); font-size: 11.5px; }
+.etiqueta.hecho { color: var(--texto-suave); }
+.etiqueta.error { color: var(--error); border-color: rgb(239 68 68 / 0.35); }
+.etiqueta.parado { color: var(--texto-suave); }
+.etiqueta.en_cola, .etiqueta.pensando, .etiqueta.ejecutando, .etiqueta.preparando, .etiqueta.esperando { color: var(--texto); border-color: var(--borde-fuerte); }
+.etiqueta.deshecho { color: var(--texto-suave); }
+
+/* ---------- Historial ---------- */
+.cabecera-hist { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.cabecera-hist .volver { min-height: 40px; display: inline-flex; align-items: center; gap: 4px; padding-left: 6px; }
+.cabecera-hist .volver svg { width: 18px; height: 18px; flex: none; }
+.estado-lista { color: var(--texto-suave); text-align: center; padding: 14px 6px; }
+.estado-lista:empty { display: none; }
+.contador { font-variant-numeric: tabular-nums; }
+
+/* ---------- Cajón lateral (dentro de la misma ventana) ---------- */
+.cajon { position: absolute; inset: 86px 0 0 auto; width: min(92%, 500px); background: var(--superficie); border-left: 1px solid var(--borde); box-shadow: var(--sombra); display: flex; flex-direction: column; z-index: 20;
+  animation: deslizar var(--duracion-abrir) var(--curva) both; }
+.cajon-cabecera { display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 12px; border-bottom: 1px solid var(--borde); }
+.cajon-cabecera h2 { font-size: 14px; margin: 0; }
+.cajon-cuerpo { padding: 10px 12px; overflow: auto; flex: 1; }
+.cajon-cuerpo h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--texto-suave); margin: 14px 0 6px; }
+.cajon-cuerpo pre { background: var(--fondo); border: 1px solid var(--borde); border-radius: 8px; padding: 9px; white-space: pre-wrap; word-break: break-word; font: 12.5px/1.45 ui-monospace, "DejaVu Sans Mono", monospace; max-height: 300px; overflow: auto; margin: 0; }
+.cajon-cuerpo img { max-width: 100%; border-radius: 8px; outline: 1px solid oklch(1 0 0 / 0.1); outline-offset: -1px; }
+.cajon-cuerpo .meta { color: var(--texto-suave); font-size: 12.5px; }
+@keyframes deslizar { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Confirmación y avisos ---------- */
+/* flex + margin:auto en vez de grid centrado: si la tarjeta no entra, se desplaza sin cortar arriba ni abajo. */
+.modal { position: absolute; inset: 0; background: rgb(5 8 14 / 0.72); display: flex; overflow: auto; z-index: 30; padding: 16px; }
+.modal-caja { margin: auto; background: var(--superficie); border: 1px solid var(--borde-fuerte); border-radius: 14px; padding: 18px 18px 16px; width: 100%; max-width: 460px; box-shadow: var(--sombra); animation: entrar var(--duracion-abrir) var(--curva) both; }
+.modal-caja h2 { margin: 0 0 6px; font-size: 15px; text-wrap: balance; }
+.modal-caja p { margin: 0 0 16px; line-height: 1.5; color: var(--texto-suave); white-space: pre-wrap; word-break: break-word; text-wrap: pretty; }
+.modal-acciones { display: flex; justify-content: flex-end; gap: 8px; }
+.tostada { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); background: var(--superficie-2); border: 1px solid var(--borde); border-radius: 10px; padding: 8px 12px; box-shadow: var(--sombra); z-index: 40; max-width: 92%; display: flex; gap: 8px; align-items: center; }
+body[data-modo="reposo"] .tostada, body[data-modo="actividad"] .tostada, body[data-modo="caja"] .tostada { display: none !important; }
+/* Iniciar sesión en un motor (M3): el código para escribir, grande y legible; la caja para pegar el de la página. */
+.sesion-motor { display: flex; flex-direction: column; gap: 6px; }
+.sesion-motor p { margin: 0; }
+.codigo-sesion { font-family: ui-monospace, monospace; font-size: 1.25em; letter-spacing: 0.08em; user-select: all; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}
+
+/* ---------- Bienvenida (una sola vez) y estado de los ajustes ---------- */
+.bienvenida { border: 1px solid var(--borde-fuerte); border-radius: 10px; padding: 12px; margin-bottom: 10px; background: var(--fondo); }
+.bienvenida h2 { margin: 0 0 8px; font-size: 14px; font-weight: 600; text-wrap: balance; }
+.bienvenida-fila { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; color: var(--texto-suave); line-height: 1.4; text-wrap: pretty; }
+.bienvenida-pie { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.bienvenida .nota, .estado-ajuste { color: var(--texto-suave); font-size: 12px; }
+.estado-ajuste { margin-left: 4px; }
+
+/* ---------- Gestos con la cámara: indicador en la isla y en la franja de la caja ---------- */
+/* Claro mientras la cámara mira (no se puede ocultar; el naranja queda para la marca, el punto y el botón principal);
+   tachado y suave en pausa: la diferencia está en la forma, no solo en el color. Un clic pausa o sigue.
+   Los dos íconos comparten la celda y se cruzan con opacidad, desenfoque y escala (icon swap, 250 ms). */
+.camara-gestos { position: relative; flex: none; display: inline-grid; place-items: center; width: 34px; height: 100%; padding: 0; border: 0;
+  background: transparent; color: var(--texto); cursor: pointer;
+  transition-property: transform, background-color, color; transition-duration: var(--duracion-cerrar); transition-timing-function: var(--curva); }
+.camara-gestos:hover { background: var(--superficie-2); }
+.camara-gestos:active { transform: scale(0.96); }
+.camara-gestos[data-camara="pausa"] { color: var(--texto-suave); }
+.camara-icono { grid-area: 1 / 1; display: grid; place-items: center;
+  transition-property: opacity, filter, transform; transition-duration: var(--duracion-abrir); transition-timing-function: ease-in-out; }
+.camara-icono svg { width: 16px; height: 16px; }
+.camara-gestos[data-camara="mirando"] .camara-icono[data-icono="pausa"],
+.camara-gestos[data-camara="pausa"] .camara-icono[data-icono="mirando"] { opacity: 0; filter: blur(2px); transform: scale(0.25); }
+/* En reposo la marca deja lugar al ícono (la isla sigue de 132 px). */
+body[data-modo="reposo"]:not([data-camara="no"]) .burbuja { width: auto; flex: 1; min-width: 0; }
+.barra { position: relative; }
+.camara-gestos.en-barra { position: absolute; top: 4px; right: 8px; width: 32px; height: 24px; border-radius: 6px; }
+body:not([data-camara="no"]) .estado-linea { padding-right: 36px; }
+/* Cuenta regresiva del puño ("Cerrando Firefox… 2"): cifras de ancho fijo; la nueva entra desde abajo. */
+.cifra-cuenta { display: inline-block; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--texto); }
+.cifra-nueva { animation: cifra var(--duracion-abrir) var(--curva) both; }
+@keyframes cifra { from { opacity: 0; transform: translateY(6px); filter: blur(2px); } to { opacity: 1; transform: none; filter: blur(0); } }
+
+/* Sin aceleración gráfica (render por software): el contenido no se anima; cada cuadro costaría CPU (spec v3, 10d). */
+body[data-sin-animacion="true"] *, body[data-sin-animacion="true"] *::before, body[data-sin-animacion="true"] *::after {
+  animation: none !important; transition: none !important;
+}
+
+/* ---------- Guía de gestos (spec de gestos, sección 12): visor, gesto, lista y ajustes, dentro de la isla ---------- */
+.guia { flex: 1; min-height: 0; flex-direction: column; overflow: auto; padding: 8px 12px 12px; gap: 10px; }
+.guia .cabecera-hist { margin-bottom: 0; }
+/* Qué gestos y sus ajustes están en Ajustes de NexOS (spec del ecosistema, 4b): la guía lleva solo la práctica. */
+.guia-ajustar-boton { margin-left: auto; }
+.guia-practica { display: flex; flex-direction: column; gap: 12px; }
+.guia-arriba { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 12px; align-items: start; }
+
+.visor { position: relative; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.visor canvas { display: block; width: 320px; height: 240px; border-radius: 10px; background: var(--superficie-2);
+  box-shadow: 0 0 0 1px var(--borde), 0 8px 24px rgb(0 0 0 / 0.35); }
+/* Zona útil: donde conviene tener la mano (lejos de los bordes, que cortan los dedos). */
+.visor-marco { position: absolute; left: 12%; right: 12%; top: 10%; height: calc(240px * 0.8); border-radius: 14px; pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgb(247 243 236 / 0.28), 0 0 0 1px rgb(11 19 32 / 0.28); }
+.visor-aviso { position: absolute; left: 50%; top: calc(240px - 38px); transform: translateX(-50%); padding: 4px 10px; border-radius: 999px;
+  background: rgb(11 19 32 / 0.82); border: 1px solid var(--borde-fuerte); font-size: 12.5px; white-space: nowrap; }
+.visor-pausa { position: absolute; inset: 0 0 auto 0; height: 240px; border: 0; border-radius: 10px; cursor: pointer; color: var(--texto);
+  background: rgb(11 19 32 / 0.78); font-size: 13px; }
+.visor figcaption { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; color: var(--texto-suave); }
+.interruptor-chico { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; white-space: nowrap; }
+
+.guia-gesto { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.guia-medio { position: relative; width: 100%; aspect-ratio: 1; max-width: 196px; border-radius: 12px; overflow: hidden; background: #0B1320;
+  box-shadow: 0 0 0 1px var(--borde), 0 8px 24px rgb(0 0 0 / 0.35); }
+.guia-medio video, .guia-medio img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.guia-gesto h3 { margin: 6px 0 0; font-size: 14px; font-weight: 600; text-wrap: balance; }
+.guia-que { margin: 0; font-size: 12.5px; color: var(--texto-suave); line-height: 1.4; text-wrap: pretty; }
+.guia-resultado { margin: 4px 0 0; min-height: 2.8em; font-size: 14px; font-weight: 600; line-height: 1.35; display: flex; gap: 6px; align-items: flex-start; }
+.guia-resultado[data-ok="false"] { color: var(--texto-suave); font-weight: 500; }
+.guia-ok { display: inline-grid; place-items: center; flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--acento); color: var(--acento-texto); }
+.guia-ok svg { width: 13px; height: 13px; stroke-width: 2.6; }
+
+/* El puño se practica con una ventana de mentira: muestra la cuenta y se cierra sin tocar nada real. */
+.guia-ventana { position: absolute; left: 10%; right: 10%; bottom: 8%; height: 34%; border-radius: 8px; background: var(--superficie-2);
+  box-shadow: 0 0 0 1px var(--borde-fuerte), 0 6px 18px rgb(0 0 0 / 0.4); display: grid; grid-template-rows: 14px 1fr; overflow: hidden;
+  transition-property: transform, opacity; transition-duration: var(--duracion-abrir); transition-timing-function: var(--curva); }
+.guia-ventana[hidden] { display: none; }
+.guia-ventana.cerrada { transform: scale(0.6) translateY(12px); opacity: 0; }
+.guia-ventana-barra { background: var(--acero-claro); }
+.guia-ventana-texto { font-size: 11px; color: var(--texto-suave); padding: 4px 8px; }
+.guia-ventana-cuenta { position: absolute; right: 8px; bottom: 6px; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.guia-lista { display: flex; flex-direction: column; gap: 8px; }
+.guia-lista-cabecera { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--texto-suave); line-height: 1.4; }
+.guia-lista-cabecera .contador { flex: none; color: var(--texto); font-weight: 600; }
+.guia-gestos { display: flex; flex-direction: column; gap: 6px; }
+.guia-familia { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.guia-familia-nombre { width: 74px; flex: none; font-size: 12px; color: var(--texto-suave); }
+.guia-chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--borde); background: transparent; color: var(--texto); border-radius: 999px;
+  padding: 5px 11px; min-height: 32px; font-size: 12.5px; cursor: pointer;
+  transition-property: transform, background-color, border-color; transition-duration: var(--duracion-cerrar); transition-timing-function: var(--curva); }
+.guia-chip:hover:not(:disabled) { background: var(--superficie-2); }
+.guia-chip:active:not(:disabled) { transform: scale(0.96); }
+.guia-chip[aria-pressed="true"] { background: var(--superficie-2); border-color: var(--borde-fuerte); }
+.guia-chip:disabled { opacity: 0.45; cursor: default; }
+.guia-chip .guia-ok { width: 16px; height: 16px; }
+.guia-mas-titulo { font-size: 12px; font-weight: 600; color: var(--texto-suave); margin-top: 6px; }
+
+/* Primera vez de los gestos: tres gestos con su imagen fija. Leyenda al armar, en la isla. */
+.gp-lista { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.gp-lista li { display: flex; align-items: center; gap: 10px; color: var(--texto-suave); line-height: 1.35; }
+.gp-lista b { color: var(--texto); font-weight: 600; }
+.gp-lista img { width: 56px; height: 56px; border-radius: 10px; flex: none; background: #0B1320; outline: 1px solid oklch(1 0 0 / 0.1); outline-offset: -1px; }
+.leyenda-item { display: inline-flex; align-items: center; gap: 4px; margin-left: 10px; color: var(--texto-suave); }
+.leyenda-item svg { width: 14px; height: 14px; flex: none; }
+
+/* ---------- Elegir el modelo dentro de cada motor (docs/elegir-modelo-spec.md) ---------- */
+.motor-renglon { display: flex; flex-direction: column; }
+.motor-renglon .item { justify-content: space-between; }
+.motor-renglon .item[aria-current="true"] { background: var(--superficie-2); }
+.motor-renglon .item[aria-current="true"] .nombre::after { content: " · en uso"; font-weight: 400; color: var(--texto-suave); font-size: 12px; }
+.marca-fuera { flex: none; width: 16px; height: 16px; color: var(--texto-suave); }
+.marca-fuera svg { width: 16px; height: 16px; }
+.modelos { margin: 4px 0 8px 10px; padding-left: 10px; border-left: 1px solid var(--borde); display: flex; flex-direction: column; gap: 6px; }
+.opciones { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.opcion-fila { display: flex; align-items: center; gap: 6px; }
+.opcion { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; row-gap: 2px; text-align: left; min-height: 36px; padding: 6px 10px 6px 30px;
+  border-radius: 8px; border: 0; background: transparent; cursor: pointer; position: relative; transition-property: transform, background-color; transition-duration: var(--duracion-cerrar); }
+.opcion.estatica { cursor: default; padding-left: 10px; }
+.opcion:not(.estatica):hover { background: var(--superficie-2); }
+/* Opción de una sola elección: aro, y relleno cuando está elegida (no solo color: también la forma). */
+.opcion:not(.estatica)::before { content: ""; position: absolute; left: 10px; top: 12px; width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--texto-suave); }
+.opcion[aria-checked="true"]::before { box-shadow: inset 0 0 0 1.5px var(--acento), inset 0 0 0 4px var(--fondo); background: var(--acento); }
+.opcion .lee { color: var(--texto); }
+.opcion .tecnico { color: var(--texto-suave); font-size: 11.5px; }
+.aviso-opcion { flex-basis: 100%; color: var(--texto-suave); font-size: 11.5px; }
+.opcion[data-gasta] .aviso-opcion, .aviso-opcion.fuerte { color: var(--acento); }
+.fila-campo { display: flex; gap: 6px; }
+.fila-campo input, .form-servidor input, .form-servidor textarea, .form-servidor select { flex: 1; min-width: 0; padding: 6px 8px; border-radius: 6px; border: 1px solid var(--borde); background: var(--fondo); color: var(--texto); }
+.bajar summary, .form-servidor summary { cursor: pointer; color: var(--texto-suave); font-size: 12.5px; padding: 4px 0; }
+.bajar progress { width: 100%; height: 6px; accent-color: var(--acento); }
+.previa { padding: 8px 10px; border-radius: 8px; background: var(--superficie-2); display: flex; flex-direction: column; gap: 6px; }
+.previa p { margin: 0; }
+.motor-pie { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.form-servidor { width: 100%; display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 8px; border: 1px solid var(--borde); }
+.form-servidor h3 { margin: 0; font-size: 13px; }
+.form-servidor label { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--texto-suave); }
+.form-servidor label select { margin-bottom: 4px; }
+.clave-guardada { margin: 0; font-size: 12.5px; display: flex; align-items: center; gap: 6px; }
+.error-linea { margin: 0; color: var(--texto); font-size: 12.5px; padding: 6px 8px; border-radius: 6px; background: rgb(239 68 68 / 0.12); border: 1px solid rgb(239 68 68 / 0.35); }
+.ok-linea { margin: 0; color: var(--texto); font-size: 12.5px; }
+
+/* Modo de prueba (prueba.ts): una línea fija arriba de la respuesta y un borde ámbar en la isla, también en reposo. */
+.aviso-prueba { margin: 0 0 8px; padding: 6px 10px; border-radius: 8px; border: 1px solid #b7791f; background: rgba(183, 121, 31, .14); color: var(--texto, inherit); font-size: 12px; }
+body[data-prueba="si"] .burbuja { box-shadow: 0 0 0 2px #d69e2e; }

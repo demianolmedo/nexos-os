@@ -1,0 +1,32 @@
+/* Paleta de NexOS v3 para la app de agentes (spec del panel v3, sección 8; ecosistema, sección 10g). El servicio del
+   núcleo la sirve en /tema.css después de la de la app (--tema): solo redefine los tokens de app/src/diseno/tokens.css,
+   así la ventana "Agentes" se ve igual que la isla y el dock. NexOS es oscuro: los mismos valores con cualquier modo.
+   Fondo negro mate #0A0A0A, superficies con el tinte Noche, texto #F7F3EC y #D0CDC7, naranja
+   #F97316 solo de acento. */
+:root,
+:root:not([data-modo="claro"]),
+:root[data-modo="oscuro"],
+:root[data-modo="claro"] {
+  color-scheme: dark;
+  --fondo: #0A0A0A;
+  --superficie: #0B1320;
+  --superficie-2: #1E3350;
+  --borde: rgb(247 243 236 / 0.12);
+  --borde-control: #6A7FA0;
+  --texto: #F7F3EC;
+  --texto-2: #D0CDC7;
+  --azul: #7FB0E6;
+  --acento: #F97316;
+  --acento-texto: #FDBA74;
+  --sobre-acento: #0B1320;
+  --acento-punto: #F97316;
+  --ok: #4CC38A;
+  --aviso: #E3B341;
+  --error: #F0736A;
+  --foco: #F7F3EC;
+  --sombra: 0 16px 40px -8px rgb(0 0 0 / 0.55), 0 2px 8px rgb(0 0 0 / 0.35);
+  --velo: rgb(4 8 15 / 0.55);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-modo="claro"]) { --fondo: #0A0A0A; --superficie: #0B1320; --superficie-2: #1E3350; --texto: #F7F3EC; --texto-2: #D0CDC7; --acento: #F97316; }
+}

@@ -1,0 +1,21 @@
+/* NexOS v3, barras de XFCE (arriba y dock). Lo importa nexos-escritorio desde ~/.config/gtk-3.0/gtk.css.
+   Paleta Noche y naranja (spec v3, sección 8): fondo Noche #0B1320 (lo pone xfconf), texto #F7F3EC,
+   fondo al pasar el puntero Acero #1E3350. El naranja queda solo en la barrita de app abierta (Docklike). */
+.xfce4-panel.background {
+  color: #F7F3EC;
+}
+.xfce4-panel.background button {
+  border-radius: 8px;
+  color: #F7F3EC;
+  transition-property: background-color;
+  transition-duration: 150ms;
+}
+.xfce4-panel.background button:hover,
+.xfce4-panel.background button:checked {
+  background-color: #1E3350;
+  background-image: none;
+}
+.xfce4-panel.background button:focus-visible {
+  outline: 2px solid #F97316;
+  outline-offset: -2px;
+}

@@ -1,0 +1,66 @@
+# Tema de GRUB de NexOS (paleta del diseño v3: negro mate, texto claro, naranja solo de acento).
+# Lo arma el host que lo usa: le agrega logo.png (marca de AgentesNexo) y las fuentes .pf2 (DejaVu Sans).
+# Posiciones en porcentaje: se ve igual con la resolución que elija gfxmode=auto (OVMF 1280x800, el equipo la suya).
+title-text: ""
+desktop-color: "#0A0A0A"
+terminal-font: "DejaVu Sans Regular 16"
+terminal-left: "10%"
+terminal-top: "10%"
+terminal-width: "80%"
+terminal-height: "80%"
+
++ image {
+  left = 50%-80
+  top = 16%
+  width = 160
+  height = 90
+  file = "logo.png"
+}
++ label {
+  left = 0
+  top = 16%+104
+  width = 100%
+  height = 40
+  align = "center"
+  text = "NexOS"
+  font = "DejaVu Sans Bold 28"
+  color = "#F7F3EC"
+}
++ boot_menu {
+  left = 50%-240
+  width = 480
+  top = 16%+170
+  height = 40%
+  item_font = "DejaVu Sans Regular 20"
+  item_color = "#F7F3EC"
+  selected_item_font = "DejaVu Sans Bold 20"
+  selected_item_color = "#F97316"
+  item_height = 38
+  item_padding = 10
+  item_spacing = 6
+  icon_width = 0
+  icon_height = 0
+  item_icon_space = 0
+  scrollbar = false
+}
++ label {
+  id = "__timeout__"
+  left = 0
+  top = 86%
+  width = 100%
+  height = 24
+  align = "center"
+  font = "DejaVu Sans Regular 16"
+  color = "#9A968F"
+  text = "Arranca solo en %d s"
+}
++ label {
+  left = 0
+  top = 86%+28
+  width = 100%
+  height = 24
+  align = "center"
+  font = "DejaVu Sans Regular 16"
+  color = "#5E5B56"
+  text = "Flechas para elegir, Enter para entrar"
+}

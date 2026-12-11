@@ -1,0 +1,14 @@
+# Lo que sí puede aparecer en lo público. Una línea por excepción: "patrón (regex)  # motivo".
+agentesnexo\.com  # la marca: AgentesNexo publica NexOS
+noreply@anthropic\.com  # pie de commits generados con Claude Code, no es un dato personal
+100\.70\.1\.1  # dirección de ejemplo en las pruebas de elegir modelo (espacio compartido 100.64/10), no es un equipo real
+user@\d+\.service  # unidad de systemd de cada usuario (el cgroup del panel en las pruebas de frenos), no es un correo
+"id": "es-BO", "texto": "Español \(Bolivia\)"  # un país en la lista de idiomas del instalador, no un dato de nadie
+c12a7328-f81f-11d2-ba4b-00a0c93ec93b  # tipo GPT estándar de la partición EFI (es el mismo en todos los discos)
+E3C9E316-0B5C-4DB8-817D-F92DF00215AE  # tipo GPT estándar de la partición reservada de Microsoft (disco de mentira del instalador)
+EBD0A0A2-B9E5-4433-87C0-68B6B72699C7  # tipo GPT estándar de datos básicos de Microsoft (disco de mentira del instalador)
+initialHashedPassword = lib\.mkForce null; hashedPassword = lib\.mkForce "!"  # cuentas del medio en vivo bloqueadas ("!" es sin contraseña posible), no una contraseña
+en flake-sistema-vm.nix: /home/persona\b  # la persona de ejemplo de la VM de prueba del flake del sistema (users.users.persona), no una cuenta real
+en flake.nix: github:demianolmedo/eco-nucleo/[0-9a-f]{40}  # el repo público del núcleo (Apache-2.0) vive en esa cuenta de GitHub: es de donde se baja, fijado por commit; no es un dato de ningún equipo
+en test_instalador.py: /home/ana\b  # la usuaria de ejemplo de las pruebas del instalador ("ana", uid 1000 en un passwd de mentira), no una cuenta real
+en index.html: href="https://github\.com/demianolmedo/nexos-os"  # el enlace de la página al código de este mismo repo público: es la dirección donde vive, no un dato de ningún equipo

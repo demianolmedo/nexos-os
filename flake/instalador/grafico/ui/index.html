@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instalar NexOS</title>
+  <link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+  <main class="marco">
+    <header class="cabecera">
+      <img src="/marca.svg" alt="" class="marca" width="72" height="40">
+      <div>
+        <h1>Instalar NexOS</h1>
+        <p id="pasos-texto" class="suave" aria-live="polite">Paso 1 de 4</p>
+      </div>
+    </header>
+
+    <!-- 1. Idioma y país (de ahí salen el teclado y la zona horaria) -->
+    <section id="p-idioma" class="paso" aria-labelledby="t-idioma">
+      <h2 id="t-idioma">¿En qué idioma y desde qué país?</h2>
+      <label class="campo">Idioma y país
+        <select id="idioma"></select>
+      </label>
+      <label class="campo">Teclado
+        <select id="teclado"></select>
+      </label>
+      <p class="suave">La hora se pone según el país. Todo se puede cambiar después.</p>
+      <p id="aviso-memoria" class="aviso" role="status" hidden></p>
+      <div class="acciones"><button type="button" class="primario" data-ir="siguiente">Seguir</button></div>
+    </section>
+
+    <!-- 2. Tu nombre -->
+    <section id="p-nombre" class="paso" aria-labelledby="t-nombre" hidden>
+      <h2 id="t-nombre">¿Cómo te llamás?</h2>
+      <label class="campo">Tu nombre
+        <input id="nombre" type="text" autocomplete="name" maxlength="60" placeholder="María Pérez">
+      </label>
+      <p class="suave" id="usuario-texto" aria-live="polite"></p>
+      <div class="acciones"><button type="button" data-ir="atras">Atrás</button><button type="button" class="primario" data-ir="siguiente">Seguir</button></div>
+    </section>
+
+    <!-- 3. Contraseña -->
+    <section id="p-clave" class="paso" aria-labelledby="t-clave" hidden>
+      <h2 id="t-clave">Elegí una contraseña</h2>
+      <p class="suave">La vas a usar para entrar y para cambios importantes del sistema.</p>
+      <label class="campo">Contraseña
+        <input id="clave" type="password" autocomplete="new-password" minlength="6">
+      </label>
+      <label class="campo">Otra vez, para confirmar
+        <input id="clave2" type="password" autocomplete="new-password" minlength="6">
+      </label>
+      <div class="acciones"><button type="button" data-ir="atras">Atrás</button><button type="button" class="primario" data-ir="siguiente">Seguir</button></div>
+    </section>
+
+    <!-- 4. Disco -->
+    <section id="p-disco" class="paso" aria-labelledby="t-disco" hidden>
+      <h2 id="t-disco">¿Dónde va NexOS?</h2>
+      <ul id="discos" class="lista" role="radiogroup" aria-label="Discos y formas de usarlos"></ul>
+      <label class="confirmar" id="confirmar-borrar" hidden>
+        <input type="checkbox" id="confirmo"> <span id="confirmar-texto">Entiendo que se borra todo lo que hay en ese disco.</span>
+      </label>
+      <div class="acciones"><button type="button" data-ir="atras">Atrás</button><button type="button" class="primario" id="instalar">Instalar</button></div>
+    </section>
+
+    <!-- Instalando -->
+    <section id="p-avance" class="paso" aria-labelledby="t-avance" hidden>
+      <h2 id="t-avance">Instalando NexOS</h2>
+      <p id="fase" aria-live="polite">Preparando el disco</p>
+      <progress id="barra" max="100" value="0" aria-labelledby="fase">0 %</progress>
+      <p id="nota" class="suave" role="status" hidden></p>
+      <p id="linea" class="linea suave"></p>
+      <p id="aviso-quieto" class="aviso" role="status" hidden></p>
+      <p id="error" class="resultado error" role="alert" hidden></p>
+      <div class="acciones" id="acciones-error" hidden><button type="button" data-ir="disco">Volver al disco</button></div>
+    </section>
+
+    <!-- Listo -->
+    <section id="p-listo" class="paso" aria-labelledby="t-listo" hidden>
+      <h2 id="t-listo">Listo: NexOS quedó instalado</h2>
+      <p>Sacá el pendrive y reiniciá. Entrás con tu nombre y tu contraseña.</p>
+      <div class="acciones"><button type="button" class="primario" id="reiniciar">Reiniciar</button></div>
+    </section>
+
+    <p id="errores" class="resultado error" role="alert" hidden></p>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

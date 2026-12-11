@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es" data-lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NexOS: el sistema operativo que se maneja pidiendo</title>
+  <meta name="description" content="NexOS es Linux nativo de IA, sobre NixOS: un equipo de agentes hace lo que le pedís, por texto, voz o gestos. Código abierto, Apache 2.0.">
+  <meta property="og:title" content="NexOS">
+  <meta property="og:description" content="The operating system you run by asking. El sistema operativo que se maneja pidiendo.">
+  <meta name="theme-color" content="#0B1320">
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="estilo.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="barra">
+    <div class="isla" aria-hidden="true">
+      <svg class="marca" viewBox="220 175 600 350"><path fill="#F7F3EC" d="M439.001 185.216C455.93 183.667 474.384 187.74 489.656 194.972C518.038 208.489 534.907 237.374 551.538 262.758C560.012 275.692 570.218 289.943 578.018 303.236C518.879 328.379 459.973 353.649 414.081 400.496C403.878 410.911 396.187 421.215 387.138 432.464C371.819 451.507 361.027 475.668 344.532 493.353C332.823 504.546 318.881 511.885 302.822 513.222C265.945 516.292 230.745 492.28 227.521 454.073C225.026 424.505 241.409 407.388 256.676 384.799L292.796 330.839L334.869 267.855C353.087 240.232 368.745 211.329 399.62 196.179C412.735 189.744 424.463 186.422 439.001 185.216Z"/><path fill="#007AFE" d="M769.353 182.685C774.023 182.009 780.698 182.214 785.345 182.831C819.178 187.318 814.07 217.276 800.059 238.963C791.438 252.307 782.11 266.1 773.146 279.414L715.738 364.026L668.356 434.501C658.665 449.029 647.441 466.902 636.926 480.47C631.912 486.96 625.984 492.691 619.329 497.484C587.612 520.602 535.938 518.556 505.755 493.483C494.968 484.522 484.62 468.452 476.309 456.838L443.921 411.472C440.38 406.539 436.306 401.129 433.161 395.998C441.91 391.362 451.23 387.644 460.113 383.223C509.989 358.396 560.721 334.982 608.921 306.952C629.302 295.099 649.297 282.793 667.965 268.343C675.999 262.123 686.158 254.787 691.617 246.155C693.39 243.353 694.946 239.669 693.983 236.308C693.243 233.723 691.401 231.945 689.017 230.82C670.331 221.999 603.512 242.826 582.619 249.778L582.201 249.489C584.194 247.684 597.524 242.173 600.649 240.816C623.506 231 646.556 221.638 669.785 212.736C689.801 205.013 711.471 196.809 732.055 190.615C744.234 186.895 756.714 184.241 769.353 182.685Z"/></svg>
+      <span class="punto"></span>
+      <span class="isla-texto"><span class="es">Listo</span><span class="en">Ready</span></span>
+    </div>
+    <div class="idioma" role="group" aria-label="Idioma / Language">
+      <button type="button" data-idioma="es" aria-pressed="true">ES</button>
+      <button type="button" data-idioma="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <h1 class="marca-nombre">NexOS</h1>
+    <p class="titular">
+      <span class="es">El sistema operativo que se maneja pidiendo.</span>
+      <span class="en">The operating system you run by asking.</span>
+    </p>
+    <p class="bajada">
+      <span class="es">Linux nativo de IA. Un equipo de agentes hace lo que pedís, por texto, voz o gestos. Funciona sin internet.</span>
+      <span class="en">AI-native Linux. A team of agents does what you ask, by text, voice or gestures. Works offline.</span>
+    </p>
+
+    <div class="acciones">
+      <a class="boton primario" href="https://sourceforge.net/projects/nexos-os/files/preview/">
+        <span class="es">Descargar</span><span class="en">Download</span>
+      </a>
+      <a class="boton" id="enlace-codigo"
+         href="https://github.com/demianolmedo/nexos-os">
+        <span class="es">Código</span><span class="en">Source</span>
+      </a>
+    </div>
+
+    <section class="ficha" aria-label="Descarga">
+      <dl>
+        <div><dt><span class="es">Archivo</span><span class="en">File</span></dt><dd class="mono">nexos-instalador-4bb0c99.iso · 7,1 GB</dd></div>
+        <div class="fila-sha"><dt>SHA-256</dt><dd><code id="sha">5f7bc9802e7baa6ee7781318151ae198eb0157708555653ee0a938d1fb813673</code><button type="button" class="copiar" id="copiar"><span class="es">Copiar</span><span class="en">Copy</span></button></dd></div>
+        <div><dt><span class="es">Requisitos</span><span class="en">Requirements</span></dt><dd><span class="es">PC de 64 bits, 8 GB de RAM, UEFI o BIOS, disco de 32 GB.</span><span class="en">64-bit PC, 8 GB RAM, UEFI or BIOS, 32 GB disk.</span></dd></div>
+        <div><dt><span class="es">Instalar</span><span class="en">Install</span></dt><dd><span class="es">Grabá la ISO en un pendrive de 16 GB con balenaEtcher, arrancá y contestá cuatro preguntas. 20 a 30 minutos, sin comandos.</span><span class="en">Write the ISO to a 16 GB USB stick with balenaEtcher, boot and answer four questions. 20 to 30 minutes, no commands.</span></dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <span class="es">Código abierto, Apache 2.0. Un proyecto de</span><span class="en">Open source, Apache 2.0. A project by</span>
+    <a href="https://agentesnexo.com">AgentesNexo</a>.
+  </footer>
+</body>
+</html>

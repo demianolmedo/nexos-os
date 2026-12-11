@@ -1,0 +1,89 @@
+{
+  description = "NexOS: Linux nativo de IA (NixOS). Base pública de AgentesNexo, Apache-2.0.";
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixos-generators = { url = "github:nix-community/nixos-generators"; inputs.nixpkgs.follows = "nixpkgs"; };
+    # Núcleo del ecosistema (eco_kit, Apache-2.0), fijado por commit en flake.lock.
+    eco-nucleo = { url = "github:demianolmedo/eco-nucleo/731999040c8597dcb117176741fca3f52e5c0cf2"; flake = false; };
+  };
+  outputs = { self, nixpkgs, nixpkgs-unstable, nixos-generators, eco-nucleo, ... }:
+    let
+      system = "x86_64-linux";
+      pkgs = nixpkgs.legacyPackages.${system};
+      # Las herramientas de IA de nixos-unstable, igual que en los equipos que deja el instalador (unstable.nix).
+      ia = { nixpkgs.overlays = [ (final: prev: {
+        unstable = import ./unstable.nix { inherit nixpkgs-unstable system; };
+      }) ]; _module.args.ecoNucleo = eco-nucleo; };
+      # Instalador gráfico: la ISO lleva el sistema base ya armado y las fuentes de nixpkgs. Sin motores: Claude Code (que
+      # no se puede redistribuir en una imagen) y Codex se bajan cuando la persona elige uno en la app Agentes.
+      iaLibre = { nixpkgs.overlays = [ (final: prev: {
+        unstable = import nixpkgs-unstable { inherit system; config.allowUnfree = true; };
+      }) ]; _module.args.ecoNucleo = nucleoPublico; };
+      # El núcleo como se publica: lo que la ISO lleva adentro y con lo que arma la base (nucleo-publico.nix).
+      nucleoPublico = import ./instalador/grafico/nucleo-publico.nix { inherit (nixpkgs) lib; } eco-nucleo;
+      baseIso = nixpkgs.lib.nixosSystem { inherit system; modules = [ iaLibre ./nexos.nix ./instalador/grafico/base-iso.nix ]; };
+      instalador = {
+        # El commit del que sale la ISO (va en el nombre del archivo: nexos-instalador-<commit>.iso).
+        rev = self.shortRev or self.dirtyShortRev or "sin-commit";
+        paquete = import ./instalador/grafico/paquete.nix { inherit pkgs; inherit (nixpkgs) lib; ecoNucleo = nucleoPublico; lock = ./flake.lock; };
+        base = [ baseIso.config.system.build.toplevel nixpkgs.outPath nixpkgs-unstable.outPath ];
+      };
+    in {
+      # Para armar tu propio sistema con NexOS: imports = [ nexos.nixosModules.default ./mi-host.nix ];
+      nixosModules.default = { imports = [ ia ./nexos.nix ]; };
+      nixosConfigurations.ejemplo-vm = nixpkgs.lib.nixosSystem { inherit system; modules = [ self.nixosModules.default ./hosts/ejemplo-vm.nix ]; };
+      packages.${system} = {
+        nexos-gestos = pkgs.callPackage ./gestos/paquete.nix { };
+        # La ISO con el instalador gráfico (4 preguntas, sin comandos). Depende del control de lo público, también
+        # sobre el núcleo que lleva adentro, y del modo de prueba: con un dato personal sembrado o con la clave de la
+        # ventana en un archivo, no se arma.
+        iso = (self.nixosConfigurations.instalador.extendModules { modules = [
+          { system.extraDependencies = [ self.checks.${system}.publico self.checks.${system}.nucleo self.checks.${system}.sin-modo-prueba ]; } ]; }).config.system.build.isoImage;
+      };
+      nixosConfigurations.instalador = nixpkgs.lib.nixosSystem {
+        inherit system;
+        specialArgs.nexosInstalador = instalador;
+        modules = [ ./instalador/grafico/iso.nix ];
+      };
+      checks.${system} = {
+        # La clave de la ventana en un archivo es solo para un equipo de prueba: prendida en la base pública, en la VM de
+        # ejemplo o en la ISO, `nix flake check` falla.
+        sin-modo-prueba = let
+            prendida = builtins.filter (x: x.prendida) [
+              { nombre = "nixosModules.default"; prendida = (nixpkgs.lib.nixosSystem { inherit system; modules = [ self.nixosModules.default ]; }).config.nexos.pruebas.claveVentanaEnArchivo; }
+              { nombre = "ejemplo-vm"; prendida = self.nixosConfigurations.ejemplo-vm.config.nexos.pruebas.claveVentanaEnArchivo; }
+              { nombre = "la base de la ISO"; prendida = baseIso.config.nexos.pruebas.claveVentanaEnArchivo; }
+            ];
+            nombres = builtins.concatStringsSep ", " (map (x: x.nombre) prendida);
+          # La VM de ejemplo además tiene que evaluar entera (sin construirla): así se ve una base que no evalúa.
+          in builtins.seq self.nixosConfigurations.ejemplo-vm.config.system.build.toplevel.drvPath
+          (pkgs.runCommand "nexos-sin-modo-prueba" { } (if prendida == [ ] then "touch $out" else ''
+            echo "nexos.pruebas.claveVentanaEnArchivo está prendida en: ${nombres}. Es solo para un equipo de prueba." >&2
+            exit 1
+          ''));
+        gestos = self.packages.${system}.nexos-gestos.pruebas;
+        oido = (import ./oido-paquetes.nix { inherit pkgs; lib = nixpkgs.lib; }).pruebas;
+        # La limpieza semanal no borra las generaciones con punto de Deshacer (auditoría A1 y M1).
+        limpieza = pkgs.runCommand "nexos-limpieza-pruebas" { nativeBuildInputs = [ pkgs.python3 ]; } ''
+          mkdir -p r/panel && cp ${./nexos.nix} r/nexos.nix
+          cp -r ${./panel/scripts} r/panel/scripts && cp -r ${./panel/pruebas} r/panel/pruebas
+          python3 -m unittest discover -s r/panel/pruebas -p test_limpieza.py -v && touch $out
+        '';
+        instalador = pkgs.runCommand "nexos-instalador-pruebas" { nativeBuildInputs = [ pkgs.python3 ]; } ''
+          # Con nexos.nix al lado: una prueba revisa que cada idioma del instalador esté en la base.
+          mkdir -p r/instalador && cp -r ${./instalador/grafico} r/instalador/grafico && cp ${./nexos.nix} r/nexos.nix && chmod -R u+w r
+          python3 -m unittest discover -s r/instalador/grafico/pruebas -v && touch $out
+        '';
+        # El núcleo viaja dentro de la ISO: el mismo control de lo público.
+        nucleo = pkgs.runCommand "nexos-control-nucleo" { nativeBuildInputs = [ pkgs.python3 pkgs.gitleaks ]; } ''
+          cp -r ${nucleoPublico} n && chmod -R u+w n && find n -xtype l -delete
+          python3 ${./..}/publicar/control.py n --sin-historia && touch $out
+        '';
+        # Nada personal ni claves en lo publicado: si el control encuentra algo, `nix flake check` falla.
+        publico = pkgs.runCommand "nexos-control-publico" { nativeBuildInputs = [ pkgs.python3 pkgs.gitleaks ]; } ''
+          python3 ${./..}/publicar/control.py ${./..} --sin-historia && touch $out
+        '';
+      };
+    };
+}

@@ -1,0 +1,36 @@
+{
+  "fecha": "2026-12-09",
+  "acerca": "Modelos que la isla ofrece en cada motor (docs/elegir-modelo-spec.md, sección 5). Se actualiza con NexOS. 'id' es lo que se le pasa al programa; 'lee' es cómo lo ve la persona. 'Predeterminado' no está acá: es no pasarle ningún modelo.",
+  "motores": {
+    "claude": {
+      "proveedor": "Anthropic",
+      "fuente": "https://code.claude.com/docs/en/model-config",
+      "opciones": [
+        { "id": "opus", "lee": "Para lo difícil", "nombre": "Opus" },
+        { "id": "sonnet", "lee": "Para el día a día", "nombre": "Sonnet" },
+        { "id": "haiku", "lee": "El más rápido", "nombre": "Haiku" },
+        { "id": "fable", "lee": "El más capaz", "nombre": "Fable", "gasta": true, "nota": "Puede gastar créditos aparte de tu plan" }
+      ]
+    },
+    "codex": {
+      "proveedor": "OpenAI",
+      "fuente": "https://learn.chatgpt.com/docs/models",
+      "opciones": [
+        { "id": "gpt-6.2-astra", "lee": "Para lo más exigente", "nombre": "GPT-6.2 Astra" },
+        { "id": "gpt-6.2-sol", "lee": "Para el día a día", "nombre": "GPT-6.2 Sol" },
+        { "id": "gpt-6.1-terra", "lee": "Rápido", "nombre": "GPT-6.1 Terra" },
+        { "id": "gpt-6-luna", "lee": "El más liviano", "nombre": "GPT-6 Luna" }
+      ]
+    },
+    "local": {
+      "fuente": "https://ollama.com/library",
+      "recomendados": [
+        { "id": "qwen3.5:4b", "lee": "El de fábrica: maneja la PC bien en castellano", "nombre": "qwen3.5 4b", "peso": 3324173934 },
+        { "id": "qwen3.5:2b-q4_K_M", "lee": "Más rápido y liviano, para equipos de 8 GB", "nombre": "qwen3.5 2b", "peso": 1900000000, "sinMedir": true },
+        { "id": "qwen3.5:9b", "lee": "Más calidad, para equipos de 16 GB o más", "nombre": "qwen3.5 9b", "peso": 6600000000, "sinMedir": true },
+        { "id": "lfm3", "lee": "Hecho para agentes locales; no es para razonar en varios pasos", "nombre": "lfm3", "peso": 1700000000, "sinMedir": true,
+          "licencia": { "texto": "Licencia propia de Liquid AI, no Apache: leela antes de bajarlo", "url": "https://ollama.com/library/lfm3" } }
+      ]
+    }
+  }
+}

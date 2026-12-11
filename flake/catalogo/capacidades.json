@@ -1,0 +1,585 @@
+{
+  "version": 2,
+  "fecha": "2026-12-10",
+  "descripcion": "Catálogo de capacidades de NexOS, etapa 1 (docs/control-de-apps-spec.md, 13.5 y 13.9): solo entradas de NexOS o del fabricante de la app. Pesos medidos con nix build --dry-run en el equipo de prueba el 9-dic-2026 (descarga y espacio en disco). Las skills de NexOS no figuran: vienen en la imagen. Un conector corre aislado (bubblewrap) con lo que declara en aislamiento; sin esa entrada, sin carpeta personal y sin red. Etapa 2 (10-dic-2026, docs/catalogo-propuesta-2026-12.md): campo programa, el tipo skill (carpetas que instala el paquete), skills_nexos (las skills de NexOS de un programa) y la regla de programa: una skill o un conector de un programa se prende solo con su app instalada; si no, queda en \"Puede tener\", y una tarjeta instala el programa entero (app, skills y conector; decisión del 10-dic). Pesos de la etapa 2 medidos en el equipo de prueba el 10-dic-2026: con nix build --dry-run, y para Firefox y Obsidian, lo que suman sobre la base de NexOS (Chromium, el panel y Xfce; Obsidian, más su archivo de 113 MB que no está en la caché). Las huellas del conector de Firefox salen de su tools/list con el preset slim (19 herramientas, sin evaluate_script).",
+  "entradas": [
+    {
+      "id": "libreoffice",
+      "tipo": "app",
+      "nombre": "LibreOffice",
+      "nivel": "nexos",
+      "origen": "The Document Foundation, empaquetada por nixpkgs",
+      "version": "25.2.6.2",
+      "paquete": "libreoffice",
+      "binario": "soffice",
+      "extensiones": [
+        ".docx",
+        ".doc",
+        ".odt",
+        ".rtf",
+        ".xlsx",
+        ".xls",
+        ".ods",
+        ".pptx",
+        ".ppt",
+        ".odp"
+      ],
+      "disparadores": [
+        "libreoffice",
+        "libre office",
+        "writer",
+        "impress",
+        "suite de oficina"
+      ],
+      "puede": [
+        "abre y edita documentos, planillas y presentaciones",
+        "pasa documentos a PDF"
+      ],
+      "descarga_mb": 293,
+      "disco_mb": 1616,
+      "programa": "libreoffice"
+    },
+    {
+      "id": "blender",
+      "tipo": "app",
+      "nombre": "Blender",
+      "nivel": "nexos",
+      "origen": "Blender Foundation, empaquetada por nixpkgs",
+      "version": "5.2.3",
+      "paquete": "unstable.blender",
+      "binario": "blender",
+      "extensiones": [
+        ".blend"
+      ],
+      "disparadores": [
+        "blender"
+      ],
+      "puede": [
+        "modela, anima y renderiza en 3D"
+      ],
+      "conectores": [
+        "blender-mcp"
+      ],
+      "descarga_mb": 823,
+      "disco_mb": 3819,
+      "programa": "blender",
+      "skills_nexos": [
+        "blender"
+      ],
+      "destacado": true
+    },
+    {
+      "id": "blender-mcp",
+      "tipo": "conector",
+      "nombre": "Conector de Blender",
+      "nivel": "fabricante",
+      "origen": "Blender Lab, el proyecto de Blender (projects.blender.org/lab/blender_mcp)",
+      "version": "1.0.3",
+      "paquete": "nexos-blender-mcp-1-0-3",
+      "requiere": "blender",
+      "huella": {
+        "servidor": "sha256-1v4E3Rd2f3x/tFIULx8OZ4fbV120nzl2oWYUJoO1uX4=",
+        "complemento": "sha256-p6nagWGSUC5aCiAqOWRE4ma0fY/E90rUaYBIvUMEBwc="
+      },
+      "disparadores": [
+        "blender"
+      ],
+      "puede": [
+        "ejecuta código del agente dentro del Blender abierto, sin protecciones contra borrar datos o mandarlos afuera",
+        "lee tus archivos de Blender y saca capturas de su ventana",
+        "no sale a internet: habla con Blender dentro del equipo"
+      ],
+      "mcp": {
+        "comando": "/run/current-system/sw/bin/blender-mcp",
+        "args": [],
+        "env": {
+          "BLENDER_MCP_HOST": "127.0.0.1",
+          "BLENDER_MCP_PORT": "9876",
+          "BLENDER_PATH": "/run/current-system/sw/bin/blender"
+        }
+      },
+      "descarga_mb": 6,
+      "disco_mb": 20,
+      "aislamiento": {
+        "casa": "solo_lectura",
+        "escribe_en": [
+          "DOCUMENTS"
+        ],
+        "red": "local"
+      },
+      "herramientas": [
+        {
+          "nombre": "execute_blender_code",
+          "que": "ejecuta código Python dentro del Blender abierto (puede cambiar o borrar la escena y los archivos)",
+          "importante": true,
+          "huella": "25f152762f41ccd9"
+        },
+        {
+          "nombre": "execute_blender_code_for_cli",
+          "que": "ejecuta código Python en un Blender sin ventana sobre un archivo",
+          "importante": true,
+          "huella": "c28be37d26df7456"
+        },
+        {
+          "nombre": "get_blendfile_summary_datablocks",
+          "que": "resume el archivo abierto: cantidades de cada tipo de dato y el motor de render",
+          "importante": false,
+          "huella": "0df4b39afacb7d36"
+        },
+        {
+          "nombre": "get_blendfile_summary_datablocks_for_cli",
+          "que": "lo mismo, abriendo un archivo en un Blender sin ventana",
+          "importante": false,
+          "huella": "13b5ad59fdb6afbf"
+        },
+        {
+          "nombre": "get_blendfile_summary_missing_files",
+          "que": "lista los archivos externos que faltan",
+          "importante": false,
+          "huella": "e63716af9adc3644"
+        },
+        {
+          "nombre": "get_blendfile_summary_missing_files_for_cli",
+          "que": "lo mismo, abriendo un archivo en un Blender sin ventana",
+          "importante": false,
+          "huella": "027b081da366aec3"
+        },
+        {
+          "nombre": "get_blendfile_summary_of_linked_libraries",
+          "que": "lista las bibliotecas enlazadas",
+          "importante": false,
+          "huella": "1b46326a9f92d82a"
+        },
+        {
+          "nombre": "get_blendfile_summary_of_linked_libraries_for_cli",
+          "que": "lo mismo, abriendo un archivo en un Blender sin ventana",
+          "importante": false,
+          "huella": "7fee54511d83af6b"
+        },
+        {
+          "nombre": "get_blendfile_summary_path_info",
+          "que": "dice dónde está el archivo, si está guardado y sus copias",
+          "importante": false,
+          "huella": "2754d75bf9ac73be"
+        },
+        {
+          "nombre": "get_blendfile_summary_path_info_for_cli",
+          "que": "lo mismo, abriendo un archivo en un Blender sin ventana",
+          "importante": false,
+          "huella": "2c3a86c40c830f4c"
+        },
+        {
+          "nombre": "get_blendfile_summary_usage_guess",
+          "que": "adivina para qué se usa el archivo",
+          "importante": false,
+          "huella": "ccfba8c54db69ca7"
+        },
+        {
+          "nombre": "get_blendfile_summary_usage_guess_for_cli",
+          "que": "lo mismo, abriendo un archivo en un Blender sin ventana",
+          "importante": false,
+          "huella": "caf20ef56a7c0496"
+        },
+        {
+          "nombre": "get_object_detail_summary",
+          "que": "describe un objeto de la escena",
+          "importante": false,
+          "huella": "376ee24200da9bcb"
+        },
+        {
+          "nombre": "get_objects_summary",
+          "que": "lista las colecciones y los objetos de la escena",
+          "importante": false,
+          "huella": "9faa39c191dc312d"
+        },
+        {
+          "nombre": "get_python_api_docs",
+          "que": "lee la documentación de Python de Blender que trae el conector",
+          "importante": false,
+          "huella": "f29995a38311666e"
+        },
+        {
+          "nombre": "get_screenshot_of_area_as_image",
+          "que": "saca una captura de una parte de la ventana de Blender",
+          "importante": false,
+          "huella": "5897816753b4921f"
+        },
+        {
+          "nombre": "get_screenshot_of_window_as_image",
+          "que": "saca una captura de la ventana de Blender",
+          "importante": false,
+          "huella": "66611bba3625dc34"
+        },
+        {
+          "nombre": "get_screenshot_of_window_as_json",
+          "que": "describe la ventana de Blender como texto (áreas, objeto activo, selección)",
+          "importante": false,
+          "huella": "b8c1871655736d8b"
+        },
+        {
+          "nombre": "jump_to_tab_by_name",
+          "que": "cambia de pestaña de trabajo en Blender",
+          "importante": false,
+          "huella": "f0b8a760e50806e2"
+        },
+        {
+          "nombre": "jump_to_tab_by_space_type",
+          "que": "cambia a la pestaña de un tipo de área",
+          "importante": false,
+          "huella": "1d33c679e7bc0f99"
+        },
+        {
+          "nombre": "jump_to_view3d_object_by_name",
+          "que": "mueve la vista 3D hasta un objeto",
+          "importante": false,
+          "huella": "c13260418ec2dfb9"
+        },
+        {
+          "nombre": "jump_to_view3d_object_data_by_name",
+          "que": "mueve la vista 3D hasta el objeto de un dato",
+          "importante": false,
+          "huella": "8ebeb8e695b10189"
+        },
+        {
+          "nombre": "render_thumbnail_to_path",
+          "que": "renderiza una miniatura y la guarda en un archivo",
+          "importante": true,
+          "huella": "79ffd71a133d2f92"
+        },
+        {
+          "nombre": "render_viewport_to_path",
+          "que": "renderiza la escena y la guarda en un archivo",
+          "importante": true,
+          "huella": "8aa740f1c477648d"
+        },
+        {
+          "nombre": "search_api_docs",
+          "que": "busca en la documentación de Python de Blender",
+          "importante": false,
+          "huella": "d6997583aa7694b9"
+        },
+        {
+          "nombre": "search_manual_docs",
+          "que": "busca en el manual de Blender",
+          "importante": false,
+          "huella": "05458c0ac5a7c7d3"
+        }
+      ],
+      "costo_caracteres": 19713,
+      "programa": "blender"
+    },
+    {
+      "id": "gimp",
+      "tipo": "app",
+      "nombre": "GIMP",
+      "nivel": "nexos",
+      "origen": "Proyecto GIMP, empaquetada por nixpkgs",
+      "version": "3.0.4",
+      "paquete": "gimp",
+      "binario": "gimp",
+      "extensiones": [
+        ".xcf"
+      ],
+      "disparadores": [
+        "gimp"
+      ],
+      "puede": [
+        "retoca fotos con capas, pinceles y filtros"
+      ],
+      "descarga_mb": 78,
+      "disco_mb": 301,
+      "programa": "gimp"
+    },
+    {
+      "id": "inkscape",
+      "tipo": "app",
+      "nombre": "Inkscape",
+      "nivel": "nexos",
+      "origen": "Proyecto Inkscape, empaquetada por nixpkgs",
+      "version": "1.4.2",
+      "paquete": "inkscape",
+      "binario": "inkscape",
+      "extensiones": [],
+      "disparadores": [
+        "inkscape"
+      ],
+      "puede": [
+        "dibuja y edita gráficos vectoriales (SVG)"
+      ],
+      "descarga_mb": 54,
+      "disco_mb": 281,
+      "programa": "inkscape"
+    },
+    {
+      "id": "firefox",
+      "tipo": "app",
+      "programa": "firefox",
+      "nombre": "Firefox",
+      "nivel": "nexos",
+      "origen": "Mozilla, empaquetada por nixpkgs",
+      "version": "151.0.2",
+      "paquete": "firefox",
+      "binario": "firefox",
+      "conectores": [
+        "firefox-mcp"
+      ],
+      "disparadores": [
+        "firefox"
+      ],
+      "puede": [
+        "navegador web de Mozilla, aparte del navegador de NexOS"
+      ],
+      "descarga_mb": 118,
+      "disco_mb": 487
+    },
+    {
+      "id": "firefox-mcp",
+      "tipo": "conector",
+      "programa": "firefox",
+      "nombre": "Conector de Firefox",
+      "nivel": "fabricante",
+      "origen": "Mozilla (github.com/mozilla/firefox-mcp), empaquetado por nixpkgs",
+      "version": "0.10.7",
+      "paquete": "unstable.firefox-devtools-mcp",
+      "requiere": "firefox",
+      "skills": [
+        "firefox-skills"
+      ],
+      "puede": [
+        "navegar, leer la página, hacer clic y completar formularios en un Firefox propio, sin ventana",
+        "capturas de la página",
+        "no ve las cuentas, las cookies ni el historial del Firefox de la persona: arranca cada vez con un perfil vacío"
+      ],
+      "mcp": {
+        "comando": "/run/current-system/sw/bin/firefox-devtools-mcp",
+        "args": [
+          "--tool-preset",
+          "slim",
+          "--headless",
+          "--firefox-path",
+          "/run/current-system/sw/bin/firefox"
+        ]
+      },
+      "aislamiento": {
+        "casa": "nada",
+        "red": "internet"
+      },
+      "riesgos": [
+        "lo que dice una página puede intentar darle órdenes al agente",
+        "sale a internet: es un navegador"
+      ],
+      "fuentes": [
+        {
+          "url": "https://github.com/NixOS/nixpkgs/tree/nixos-unstable/pkgs/by-name/fi/firefox-devtools-mcp",
+          "fecha": "2026-12-10"
+        },
+        {
+          "url": "https://firefox-source-docs.mozilla.org/ai-agent-tools/firefox-devtools-mcp.html",
+          "fecha": "2026-12-10"
+        }
+      ],
+      "descarga_mb": 31,
+      "disco_mb": 141,
+      "costo_caracteres": 10188,
+      "herramientas": [
+        {
+          "nombre": "list_pages",
+          "que": "List open tabs (index, title, URL)",
+          "huella": "c79e674971b435df"
+        },
+        {
+          "nombre": "new_page",
+          "que": "Open new tab at URL",
+          "huella": "593836f775f5b060"
+        },
+        {
+          "nombre": "navigate_page",
+          "que": "Navigate selected tab to URL.",
+          "huella": "b338a7f8b620f9bc"
+        },
+        {
+          "nombre": "select_page",
+          "que": "Select active tab by index, URL, or title",
+          "huella": "0eebc470adc6f6fd"
+        },
+        {
+          "nombre": "close_page",
+          "que": "Close tab by index.",
+          "huella": "2b065e21bfbc68ec"
+        },
+        {
+          "nombre": "get_page_text",
+          "que": "Get the visible text of the page (document.body.innerText)",
+          "huella": "4b303af23078cd28"
+        },
+        {
+          "nombre": "take_snapshot",
+          "que": "Capture DOM snapshot with stable UIDs",
+          "huella": "0ae612fcbaa0203f"
+        },
+        {
+          "nombre": "resolve_uid_to_selector",
+          "que": "Resolve UID to CSS selector",
+          "huella": "d7ecc59ce9fbb9e6"
+        },
+        {
+          "nombre": "clear_snapshot",
+          "que": "Clear snapshot UIDs",
+          "huella": "11a959e13eac45fa"
+        },
+        {
+          "nombre": "click_by_uid",
+          "que": "Click element by UID",
+          "importante": true,
+          "huella": "ab6408eda7f1587b"
+        },
+        {
+          "nombre": "hover_by_uid",
+          "que": "Hover over element by UID.",
+          "huella": "98b5a298079bba0d"
+        },
+        {
+          "nombre": "fill_by_uid",
+          "que": "Fill text input/textarea by UID.",
+          "importante": true,
+          "huella": "3416d530c2df6349"
+        },
+        {
+          "nombre": "drag_by_uid_to_uid",
+          "que": "Drag element to another (HTML5 drag events).",
+          "importante": true,
+          "huella": "10509de45ec5216a"
+        },
+        {
+          "nombre": "fill_form_by_uid",
+          "que": "Fill multiple form fields at once.",
+          "importante": true,
+          "huella": "9b94ee300112741f"
+        },
+        {
+          "nombre": "upload_file_by_uid",
+          "que": "Upload file to file input by UID.",
+          "importante": true,
+          "huella": "187fc2e225b9189d"
+        },
+        {
+          "nombre": "press_key",
+          "que": "Press a single key, optionally with modifiers, to submit, dismiss, navigate or trigger a shortcut",
+          "importante": true,
+          "huella": "08b58d17d7e3e6bc"
+        },
+        {
+          "nombre": "type_text",
+          "que": "Type text key by key into the focused element, optionally followed by a key such as Enter",
+          "importante": true,
+          "huella": "be21754da10ba9e3"
+        },
+        {
+          "nombre": "screenshot_page",
+          "que": "Capture viewport screenshot as base64 PNG",
+          "huella": "0cd56336b1aae886"
+        },
+        {
+          "nombre": "screenshot_by_uid",
+          "que": "Capture element screenshot by UID as base64 PNG.",
+          "huella": "63df8494b1008598"
+        }
+      ]
+    },
+    {
+      "id": "firefox-skills",
+      "tipo": "skill",
+      "programa": "firefox",
+      "nombre": "Skills de Firefox",
+      "nivel": "fabricante",
+      "origen": "Mozilla (github.com/mozilla/firefox-mcp, plugins/firefox-devtools-mcp/skills)",
+      "version": "0.10.7",
+      "paquete": "nexos-skills-firefox-0-10-7",
+      "requiere": "firefox-mcp",
+      "carpetas": [
+        "firefox-browser-automation",
+        "firefox-navigate",
+        "firefox-screenshot"
+      ],
+      "puede": [
+        "le enseñan al agente a navegar, completar formularios y capturar páginas con el conector de Firefox"
+      ],
+      "fuentes": [
+        {
+          "url": "https://github.com/mozilla/firefox-mcp/tree/v0.10.7/plugins/firefox-devtools-mcp/skills",
+          "fecha": "2026-12-10"
+        }
+      ],
+      "descarga_mb": 1,
+      "disco_mb": 1
+    },
+    {
+      "id": "obsidian",
+      "tipo": "app",
+      "programa": "obsidian",
+      "nombre": "Obsidian",
+      "nivel": "nexos",
+      "origen": "Obsidian (app de código cerrado), empaquetada por nixpkgs",
+      "version": "1.10.3",
+      "paquete": "obsidian",
+      "binario": "obsidian",
+      "skills": [
+        "obsidian-skills"
+      ],
+      "disparadores": [
+        "obsidian"
+      ],
+      "puede": [
+        "notas en Markdown enlazadas, en una carpeta de la persona"
+      ],
+      "descarga_mb": 192,
+      "disco_mb": 327
+    },
+    {
+      "id": "obsidian-skills",
+      "tipo": "skill",
+      "programa": "obsidian",
+      "nombre": "Skills de Obsidian",
+      "nivel": "fabricante",
+      "origen": "Obsidian (github.com/obsidianmd/obsidian-skills)",
+      "version": "1.2.3",
+      "paquete": "nexos-skills-obsidian-1-2-3",
+      "requiere": "obsidian",
+      "carpetas": [
+        "obsidian-markdown",
+        "obsidian-bases",
+        "json-canvas"
+      ],
+      "puede": [
+        "le enseñan al agente a escribir notas de Obsidian, Bases y Canvas sobre los archivos, sin manejar la app"
+      ],
+      "fuentes": [
+        {
+          "url": "https://github.com/obsidianmd/obsidian-skills/releases/tag/1.2.3",
+          "fecha": "2026-11-25"
+        }
+      ],
+      "descarga_mb": 1,
+      "disco_mb": 1
+    },
+    {
+      "id": "mpv",
+      "tipo": "app",
+      "programa": "mpv",
+      "nombre": "mpv",
+      "nivel": "nexos",
+      "origen": "proyecto mpv, empaquetado por nixpkgs con mpvScripts.mpris",
+      "version": "0.41.0",
+      "paquete": "nexos-mpv-mpris",
+      "binario": "mpv",
+      "disparadores": [
+        "mpv"
+      ],
+      "puede": [
+        "reproductor de video y música; con MPRIS lo maneja la herramienta medios de NexOS (pausar, seguir, siguiente)"
+      ],
+      "descarga_mb": 49,
+      "disco_mb": 215
+    }
+  ]
+}

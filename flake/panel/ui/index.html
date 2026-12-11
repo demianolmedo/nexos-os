@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es" translate="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NexOS Panel</title>
+  <link rel="icon" href="/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/estilo.css">
+</head>
+<body data-modo="reposo" data-estado="listo" data-contenido="tarjeta" data-camara="no">
+  <div id="app">
+    <!-- Isla en reposo (132 x 32: marca y punto) y en actividad (380 x 32: marca, una línea y Parar), dentro de la franja de arriba -->
+    <div id="fila-aviso" class="fila-aviso">
+      <div id="aviso" class="aviso" role="status" aria-live="polite">
+        <button type="button" id="aviso-texto" class="aviso-texto">Listo</button>
+        <button type="button" id="aviso-parar" class="boton chico peligro" hidden>Parar</button>
+        <button type="button" id="aviso-callar" class="boton chico" hidden>Callar</button>
+        <button type="button" id="aviso-cancelar-cambio" class="boton chico" hidden>Cancelar el cambio</button>
+        <button type="button" id="aviso-si" class="boton chico primario" hidden>Sí</button>
+        <button type="button" id="aviso-no" class="boton chico" hidden>No</button>
+        <!-- Gestos v2: la cámara perdió la mano mientras se movía una ventana (spec de gestos 13.3) -->
+        <button type="button" id="aviso-volver" class="boton chico primario" hidden>Volver a su lugar</button>
+      </div>
+      <!-- Gestos: el ícono de cámara se ve siempre que la cámara mira (spec de gestos, sección 5). Un clic pausa o sigue. -->
+      <button type="button" id="camara-isla" class="camara-gestos" data-camara="mirando" hidden>
+        <span class="camara-icono" data-icono="mirando" aria-hidden="true"></span>
+        <span class="camara-icono" data-icono="pausa" aria-hidden="true"></span>
+      </button>
+      <button type="button" id="burbuja" class="burbuja" aria-label="NexOS: listo. Abrir">
+        <span class="marca" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="220 175 600 350" aria-hidden="true"><path d="M439.001 185.216C455.93 183.667 474.384 187.74 489.656 194.972C518.038 208.489 534.907 237.374 551.538 262.758C560.012 275.692 570.218 289.943 578.018 303.236C518.879 328.379 459.973 353.649 414.081 400.496C403.878 410.911 396.187 421.215 387.138 432.464C371.819 451.507 361.027 475.668 344.532 493.353C332.823 504.546 318.881 511.885 302.822 513.222C265.945 516.292 230.745 492.28 227.521 454.073C225.026 424.505 241.409 407.388 256.676 384.799L292.796 330.839L334.869 267.855C353.087 240.232 368.745 211.329 399.62 196.179C412.735 189.744 424.463 186.422 439.001 185.216Z" fill="#F2F5FA"/><path d="M769.353 182.685C774.023 182.009 780.698 182.214 785.345 182.831C819.178 187.318 814.07 217.276 800.059 238.963C791.438 252.307 782.11 266.1 773.146 279.414L715.738 364.026L668.356 434.501C658.665 449.029 647.441 466.902 636.926 480.47C631.912 486.96 625.984 492.691 619.329 497.484C587.612 520.602 535.938 518.556 505.755 493.483C494.968 484.522 484.62 468.452 476.309 456.838L443.921 411.472C440.38 406.539 436.306 401.129 433.161 395.998C441.91 391.362 451.23 387.644 460.113 383.223C509.989 358.396 560.721 334.982 608.921 306.952C629.302 295.099 649.297 282.793 667.965 268.343C675.999 262.123 686.158 254.787 691.617 246.155C693.39 243.353 694.946 239.669 693.983 236.308C693.243 233.723 691.401 231.945 689.017 230.82C670.331 221.999 603.512 242.826 582.619 249.778L582.201 249.489C584.194 247.684 597.524 242.173 600.649 240.816C623.506 231 646.556 221.638 669.785 212.736C689.801 205.013 711.471 196.809 732.055 190.615C744.234 186.895 756.714 184.241 769.353 182.685Z" fill="#007AFE"/></svg></span>
+        <span class="punto" aria-hidden="true"></span>
+      </button>
+      <!-- Escucha "Hola Nexo": siempre a la vista si está prendida; un clic la pausa o la reanuda (spec v3, 10b) -->
+      <button type="button" id="oido" class="oido" data-oido="apagada" hidden></button>
+    </div>
+
+    <!-- Respuesta: solo el pedido actual, o el selector de motor, o "Más" (paneles en línea) -->
+    <main id="respuesta" class="respuesta" aria-label="Pedido actual">
+      <!-- Equipo de prueba: mientras un banco tiene la clave de la ventana en un archivo (prueba.ts), siempre a la vista -->
+      <p id="aviso-prueba" class="aviso-prueba" role="note" hidden></p>
+      <div id="contenido-tarjeta" class="contenido" data-c="tarjeta">
+        <!-- Bienvenida: una sola vez, debajo de la caja (spec v3, secciones 10b y 10c) -->
+        <section id="bienvenida" class="bienvenida" aria-labelledby="bienvenida-titulo" hidden>
+          <h2 id="bienvenida-titulo">Así quedó tu NexOS</h2>
+          <div class="bienvenida-fila">
+            <span id="bv-vidrio-texto">Vidrio: automático.</span>
+            <div class="segmentado" role="radiogroup" aria-label="Vidrio" data-grupo="vidrio">
+              <button type="button" role="radio" data-vidrio="automatico" aria-checked="true">Automático</button>
+              <button type="button" role="radio" data-vidrio="siempre" aria-checked="false">Siempre</button>
+              <button type="button" role="radio" data-vidrio="nunca" aria-checked="false">Nunca</button>
+            </div>
+          </div>
+          <div class="bienvenida-fila">
+            <span id="bv-escucha-texto">Escucha con "Hola Nexo": apagada. Prendela si querés hablarle sin tocar nada.</span>
+            <div class="segmentado" role="radiogroup" aria-label="Escucha con Hola Nexo" data-grupo="escucha">
+              <button type="button" role="radio" data-escucha="apagada" aria-checked="true">Apagada</button>
+              <button type="button" role="radio" data-escucha="automatica" aria-checked="false">Automática</button>
+              <button type="button" role="radio" data-escucha="siempre" aria-checked="false">Siempre</button>
+            </div>
+          </div>
+          <p class="nota">La frase y tu voz se procesan en este equipo. A la nube va solo el texto del pedido, y solo con un motor de la nube.</p>
+          <div class="bienvenida-pie">
+            <span class="nota">Lo cambiás cuando quieras en Más.</span>
+            <button type="button" id="bienvenida-listo" class="boton primario chico">Listo</button>
+          </div>
+        </section>
+        <!-- Gestos: la primera vez que se prenden, una sola vez (spec de gestos 12.5). Las imágenes se piden recién al mostrarla. -->
+        <section id="gestos-primera" class="bienvenida gestos-primera" aria-labelledby="gp-titulo" hidden>
+          <h2 id="gp-titulo">Tres gestos para empezar</h2>
+          <ul class="gp-lista">
+            <li><img data-src="/gestos/armar.webp" alt="" width="56" height="56"><span><b>Palma quieta</b>: arma los gestos por 4 segundos</span></li>
+            <li><img data-src="/gestos/barrido.webp" alt="" width="56" height="56"><span><b>Barrido con la palma</b>: cambia de ventana</span></li>
+            <li><img data-src="/gestos/dos.webp" alt="" width="56" height="56"><span><b>Dos dedos quietos</b>: pausa o sigue la música</span></li>
+          </ul>
+          <div class="bienvenida-pie">
+            <button type="button" id="gp-ahora-no" class="boton fantasma chico">Ahora no</button>
+            <button type="button" id="gp-probar" class="boton primario chico">Probar</button>
+          </div>
+        </section>
+        <div id="tarjeta-actual"></div>
+        <div id="ejemplos" class="ejemplos">
+          <button type="button" class="ejemplo" data-ejemplo="Abrí el gestor de archivos">Abrí el gestor de archivos</button>
+          <button type="button" class="ejemplo" data-ejemplo="¿Cuánto disco me queda?">¿Cuánto disco me queda?</button>
+        </div>
+      </div>
+      <div id="contenido-motor" class="contenido" data-c="motor">
+        <div class="cabecera-linea"><h2>Motor y modelo</h2><button type="button" class="boton icono fantasma" data-cerrar-linea aria-label="Volver"></button></div>
+        <ul id="lista-motores" class="lista-motores"></ul>
+        <div id="motor-pie" class="motor-pie"></div>
+      </div>
+      <div id="contenido-mas" class="contenido" data-c="mas">
+        <div class="cabecera-linea"><h2>Más</h2><button type="button" class="boton icono fantasma" data-cerrar-linea aria-label="Volver"></button></div>
+        <ul class="lista-mas">
+          <!-- Sugerencia de rendimiento sin contestar: primera línea hasta que se responda (spec v3, 10b) -->
+          <li class="item-grupo" id="mas-sugerencia" hidden>
+            <span id="mas-sugerencia-texto"></span>
+            <div class="fila-botones">
+              <button type="button" class="boton chico primario" data-sugerencia="si">Sí</button>
+              <button type="button" class="boton chico" data-sugerencia="no">No</button>
+            </div>
+          </li>
+          <!-- Lo que se cambia seguido (spec del ecosistema, 4b): un interruptor cada uno. Sus tres valores, la sensibilidad,
+               la voz, los gestos, el vidrio y el dock están en Ajustes de NexOS. -->
+          <li><button type="button" role="switch" class="item fila-interruptor" id="mas-escucha" aria-checked="false"><span>Escucha “Hola Nexo” <span id="escucha-estado" class="estado-ajuste"></span></span><span class="perilla" aria-hidden="true"></span></button></li>
+          <li><button type="button" role="switch" class="item fila-interruptor" id="mas-hablar" aria-checked="false"><span>Responder hablando <span id="hablar-estado" class="estado-ajuste"></span></span><span class="perilla" aria-hidden="true"></span></button></li>
+          <li><button type="button" role="switch" class="item fila-interruptor" id="mas-gestos" aria-checked="false"><span>Gestos con la cámara <span id="gestos-estado" class="estado-ajuste">apagados</span></span><span class="perilla" aria-hidden="true"></span></button></li>
+          <!-- La gestión vive en la app Agentes (decisión del 10-dic): estos dos la abren en su sección. -->
+          <li><button type="button" class="item item-app" id="mas-agentes">Equipo de agentes <span class="sale" aria-hidden="true"></span><span class="solo-lector">(abre la app Agentes)</span></button></li>
+          <li><button type="button" class="item item-app" id="mas-capacidades">Capacidades <span class="sale" aria-hidden="true"></span><span class="solo-lector">(abre la app Agentes)</span></button></li>
+          <li><button type="button" class="item" id="mas-historial">Historial <kbd>Ctrl+H</kbd></button></li>
+          <li><button type="button" class="item" id="mas-nueva">Conversación nueva</button></li>
+          <li><button type="button" class="item" id="mas-ajustes">Ajustes de NexOS</button></li>
+        </ul>
+        <p class="nota">Super+Espacio abre o achica. Super+Mayús+M pausa la escucha. Esc vuelve.</p>
+      </div>
+      <!-- Historial: las últimas 5 conversaciones; el historial completo, con buscador y filtros, está en la app Agentes. -->
+      <div id="contenido-historial" class="contenido" data-c="historial">
+        <div class="cabecera-linea"><h2>Últimas conversaciones</h2><button type="button" class="boton icono fantasma" data-cerrar-linea aria-label="Volver"></button></div>
+        <ul id="lista-historial" class="lista-historial" aria-describedby="historial-estado"></ul>
+        <p id="historial-estado" class="estado-lista" role="status"></p>
+        <button type="button" id="historial-todo" class="boton chico ver-todo">Ver todo en Agentes <span class="sale" aria-hidden="true"></span></button>
+      </div>
+    </main>
+
+    <!-- Guía de gestos (spec de gestos 12.2): dentro de la isla, en su propio tamaño. Visor, gesto y lista; y Ajustar. -->
+    <main id="guia" class="guia" aria-labelledby="guia-titulo">
+      <div class="cabecera-hist">
+        <button type="button" id="guia-volver" class="boton fantasma volver">Volver</button>
+        <h2 id="guia-titulo">Gestos</h2>
+        <!-- Qué gestos, la sensibilidad y los atajos están en Ajustes de NexOS, sección Gestos (spec del ecosistema, 4b). -->
+        <button type="button" id="guia-ajustar" class="boton fantasma chico guia-ajustar-boton">Ajustar en Ajustes de NexOS</button>
+      </div>
+
+      <section id="guia-practica" class="guia-practica" aria-labelledby="guia-titulo">
+        <div class="guia-arriba">
+          <figure class="visor" id="visor">
+            <canvas id="visor-lienzo" width="320" height="240" aria-label="Tu imagen en espejo con la mano dibujada"></canvas>
+            <span class="visor-marco" aria-hidden="true"></span>
+            <span id="visor-aviso" class="visor-aviso" role="status" aria-live="polite" hidden></span>
+            <button type="button" id="visor-pausa" class="visor-pausa" hidden>Pausado: tocá para seguir</button>
+            <figcaption>
+              <span>Esta imagen no sale de tu equipo ni se guarda</span>
+              <label class="interruptor-chico"><input type="checkbox" id="visor-solo-mano" role="switch"> Solo la mano</label>
+            </figcaption>
+          </figure>
+          <div class="guia-gesto">
+            <div class="guia-medio" id="guia-medio">
+              <video id="guia-video" muted loop playsinline preload="none" aria-hidden="true"></video>
+              <img id="guia-imagen" alt="" hidden>
+              <div id="guia-ventana" class="guia-ventana" hidden aria-hidden="true">
+                <span class="guia-ventana-barra"></span>
+                <span class="guia-ventana-texto">Ventana de práctica</span>
+                <span id="guia-ventana-cuenta" class="guia-ventana-cuenta"></span>
+              </div>
+            </div>
+            <h3 id="guia-nombre">Palma quieta</h3>
+            <p id="guia-que" class="guia-que">Arma los gestos por 4 segundos. Siempre primero.</p>
+            <p id="guia-resultado" class="guia-resultado" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="guia-lista">
+          <div class="guia-lista-cabecera"><span>Mostrá la palma quieta y después el gesto. Con el codo apoyado: no hace falta levantar el brazo.</span><span id="guia-contador" class="contador">0 de 7</span></div>
+          <div id="guia-gestos" class="guia-gestos"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Caja (560 x 86): arriba la franja de estado (marca y una línea); debajo la caja con el motor, micrófono y "Más".
+         En respuesta y en la guía queda arriba y lo demás crece hacia abajo. -->
+    <form id="barra" class="barra" autocomplete="off">
+      <button type="button" id="marca-barra" class="marca-barra" aria-label="NexOS: listo">
+        <span class="marca" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="220 175 600 350" aria-hidden="true"><path d="M439.001 185.216C455.93 183.667 474.384 187.74 489.656 194.972C518.038 208.489 534.907 237.374 551.538 262.758C560.012 275.692 570.218 289.943 578.018 303.236C518.879 328.379 459.973 353.649 414.081 400.496C403.878 410.911 396.187 421.215 387.138 432.464C371.819 451.507 361.027 475.668 344.532 493.353C332.823 504.546 318.881 511.885 302.822 513.222C265.945 516.292 230.745 492.28 227.521 454.073C225.026 424.505 241.409 407.388 256.676 384.799L292.796 330.839L334.869 267.855C353.087 240.232 368.745 211.329 399.62 196.179C412.735 189.744 424.463 186.422 439.001 185.216Z" fill="#F2F5FA"/><path d="M769.353 182.685C774.023 182.009 780.698 182.214 785.345 182.831C819.178 187.318 814.07 217.276 800.059 238.963C791.438 252.307 782.11 266.1 773.146 279.414L715.738 364.026L668.356 434.501C658.665 449.029 647.441 466.902 636.926 480.47C631.912 486.96 625.984 492.691 619.329 497.484C587.612 520.602 535.938 518.556 505.755 493.483C494.968 484.522 484.62 468.452 476.309 456.838L443.921 411.472C440.38 406.539 436.306 401.129 433.161 395.998C441.91 391.362 451.23 387.644 460.113 383.223C509.989 358.396 560.721 334.982 608.921 306.952C629.302 295.099 649.297 282.793 667.965 268.343C675.999 262.123 686.158 254.787 691.617 246.155C693.39 243.353 694.946 239.669 693.983 236.308C693.243 233.723 691.401 231.945 689.017 230.82C670.331 221.999 603.512 242.826 582.619 249.778L582.201 249.489C584.194 247.684 597.524 242.173 600.649 240.816C623.506 231 646.556 221.638 669.785 212.736C689.801 205.013 711.471 196.809 732.055 190.615C744.234 186.895 756.714 184.241 769.353 182.685Z" fill="#007AFE"/></svg></span>
+        <span class="punto" aria-hidden="true"></span>
+      </button>
+      <span id="estado-linea" class="estado-linea" aria-live="polite"></span>
+      <button type="button" id="camara-barra" class="camara-gestos en-barra" data-camara="mirando" hidden>
+        <span class="camara-icono" data-icono="mirando" aria-hidden="true"></span>
+        <span class="camara-icono" data-icono="pausa" aria-hidden="true"></span>
+      </button>
+      <div class="caja-envoltura">
+        <div class="caja-fila">
+          <label for="caja" class="solo-lector">Pedido para NexOS</label>
+          <textarea id="caja" rows="1" placeholder="Pedile algo a NexOS" enterkeyhint="send"></textarea>
+          <button type="button" id="motor-chip" class="motor-chip" aria-haspopup="true" aria-controls="contenido-motor" title="Motor que responde (un clic para cambiar)">
+            <span class="punto-motor" aria-hidden="true"></span><span id="motor-fuera" class="motor-fuera" aria-hidden="true" hidden></span><span id="motor-nombre">Local</span>
+          </button>
+        </div>
+      </div>
+      <button type="button" id="btn-mic" class="boton icono mic" aria-label="Micrófono: mantené apretado para hablar o tocá para dictar"></button>
+      <button type="button" id="btn-mas" class="boton icono" aria-label="Más opciones" aria-haspopup="true" aria-controls="contenido-mas"></button>
+    </form>
+
+    <aside id="cajon" class="cajon" aria-labelledby="cajon-titulo" hidden>
+      <div class="cajon-cabecera">
+        <h2 id="cajon-titulo">Detalle</h2>
+        <button type="button" id="cajon-cerrar" class="boton fantasma icono" aria-label="Cerrar el detalle"></button>
+      </div>
+      <div id="cajon-cuerpo" class="cajon-cuerpo"></div>
+    </aside>
+
+    <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" hidden>
+      <div class="modal-caja">
+        <h2 id="modal-titulo"></h2>
+        <p id="modal-texto"></p>
+        <div class="modal-acciones">
+          <button type="button" id="modal-nunca" class="boton fantasma" hidden></button>
+          <button type="button" id="modal-no" class="boton fantasma">Cancelar</button>
+          <button type="button" id="modal-si" class="boton primario">Permitir</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tostada" class="tostada" role="status" aria-live="polite" hidden></div>
+  </div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

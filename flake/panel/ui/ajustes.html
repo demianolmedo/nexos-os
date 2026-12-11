@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="es" translate="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ajustes de NexOS</title>
+  <link rel="icon" href="/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/ajustes.css">
+</head>
+<body data-estado="cargando">
+  <!-- Ajustes de NexOS (docs/ecosistema-isla-agentes-spec.md, sección 4b): lo que se configura una vez. Lo del momento
+       (pausar la escucha o la cámara, callar) queda en la isla; los dispositivos de sonido son del sistema. No es una
+       lista: son ajustes fijos, en grupos, sin buscador ni páginas. -->
+  <header class="cabeza">
+    <h1>Ajustes de NexOS</h1>
+    <p class="sub">Lo que se elige una vez. Lo del momento está en la isla.</p>
+  </header>
+  <div class="cuerpo">
+    <nav class="secciones" role="tablist" aria-label="Secciones" aria-orientation="vertical">
+      <button type="button" role="tab" id="tab-voz" data-seccion="voz" aria-controls="sec-voz" aria-selected="true">Voz y audio</button>
+      <button type="button" role="tab" id="tab-gestos" data-seccion="gestos" aria-controls="sec-gestos" aria-selected="false" tabindex="-1">Gestos</button>
+      <button type="button" role="tab" id="tab-apariencia" data-seccion="apariencia" aria-controls="sec-apariencia" aria-selected="false" tabindex="-1">Apariencia</button>
+      <button type="button" role="tab" id="tab-sistema" data-seccion="sistema" aria-controls="sec-sistema" aria-selected="false" tabindex="-1">Sistema</button>
+    </nav>
+
+    <main class="contenido" id="contenido">
+      <!-- Cargando y error: una línea arriba; mientras no hay datos, los controles no se pueden tocar. -->
+      <p id="cargando" class="aviso" role="status">Cargando los ajustes…</p>
+      <div id="error" class="aviso error" role="alert" hidden><span id="error-texto"></span><button type="button" class="boton chico" id="reintentar">Reintentar</button></div>
+
+      <!-- ---------- Voz y audio ---------- -->
+      <section id="sec-voz" class="seccion" role="tabpanel" aria-labelledby="tab-voz">
+        <h2>Escucha</h2>
+        <div class="grupo">
+          <div class="fila">
+            <span id="et-escucha">«Hola Nexo»<small id="escucha-estado" class="estado"></small>
+              <!-- Regla fija de la escucha: se explica, no se elige (spec del ecosistema, 4b). -->
+              <small>Al oírla, lo que suena se pausa o baja en el acto y el pedido se toma en silencio. Si fue una falsa alarma, sigue solo. Automática escucha solo enchufada; Siempre, también con batería.</small></span>
+            <div class="segmentado" role="radiogroup" aria-labelledby="et-escucha" data-grupo="escucha">
+              <button type="button" role="radio" data-escucha="apagada" aria-checked="false">Apagada</button>
+              <button type="button" role="radio" data-escucha="automatica" aria-checked="false">Automática</button>
+              <button type="button" role="radio" data-escucha="siempre" aria-checked="false">Siempre</button>
+            </div>
+          </div>
+          <div class="fila">
+            <span id="et-sensibilidad">Sensibilidad<small>Más alta oye mejor de lejos y se dispara más en falso.</small></span>
+            <div class="segmentado" role="radiogroup" aria-labelledby="et-sensibilidad" data-grupo="sensibilidad">
+              <button type="button" role="radio" data-sensibilidad="baja" aria-checked="false">Baja</button>
+              <button type="button" role="radio" data-sensibilidad="normal" aria-checked="false">Normal</button>
+              <button type="button" role="radio" data-sensibilidad="alta" aria-checked="false">Alta</button>
+            </div>
+          </div>
+          <div class="fila">
+            <span>Probar el micrófono<small id="prueba-texto" role="status" aria-live="polite">Decí «Hola Nexo, ¿qué hora es?» y mirá si te oye. No se guarda nada ni se hace el pedido.</small></span>
+            <button type="button" class="boton" id="probar-mic">Probar</button>
+          </div>
+        </div>
+        <p class="pie">Atajos: Super+Mayús+Espacio abre la isla escuchando y Super+Mayús+M pausa la escucha.</p>
+
+        <h2>Voz de NexOS</h2>
+        <div class="grupo">
+          <div class="fila">
+            <span id="et-hablar">Responder hablando</span>
+            <div class="segmentado" role="radiogroup" aria-labelledby="et-hablar" data-grupo="hablar">
+              <button type="button" role="radio" data-hablar="si_hable" aria-checked="false">Solo si hablé</button>
+              <button type="button" role="radio" data-hablar="siempre" aria-checked="false">Siempre</button>
+              <button type="button" role="radio" data-hablar="nunca" aria-checked="false">Nunca</button>
+            </div>
+          </div>
+          <div class="fila">
+            <span>Voz<small id="voz-nombre"></small></span>
+            <button type="button" class="boton" id="oir-voz">Oír</button>
+          </div>
+          <div class="fila">
+            <label for="volumen-voz">Volumen de la voz<small>Sobre el volumen del equipo.</small></label>
+            <span class="rango"><input type="range" id="volumen-voz" min="0" max="100" step="5" value="100"><output id="volumen-voz-n" for="volumen-voz">100 %</output></span>
+          </div>
+          <div class="fila">
+            <span id="et-revisar">Revisar el texto dictado antes de enviarlo</span>
+            <button type="button" role="switch" class="interruptor" id="aj-revisar" aria-labelledby="et-revisar" aria-checked="false"></button>
+          </div>
+        </div>
+
+        <h2>Sonido del equipo</h2>
+        <p class="intro">NexOS usa el micrófono y la salida que estén elegidos en el sonido del sistema.</p>
+        <div class="grupo">
+          <div class="fila" id="fila-entrada">
+            <span>Micrófono<small id="entrada-nombre">…</small></span>
+            <button type="button" class="boton" data-sonido="entrada">Cambiar</button>
+          </div>
+          <div class="fila">
+            <span>Salida<small id="salida-nombre">…</small></span>
+            <button type="button" class="boton" data-sonido="salida">Cambiar</button>
+          </div>
+          <!-- Sin interruptor (criterio 26): es una decisión técnica que se maneja sola. -->
+          <div class="fila">
+            <span>Cancelación de eco<small id="eco-texto"></small></span>
+            <span class="marca" id="eco-marca">Automática</span>
+          </div>
+        </div>
+
+        <h2>Lo que suena</h2>
+        <div class="grupo">
+          <div class="fila">
+            <span id="et-anuncios">Saltar los anuncios de YouTube al poner algo<small>Apagado de fábrica: los anuncios pasan.</small></span>
+            <button type="button" role="switch" class="interruptor" id="aj-anuncios" aria-labelledby="et-anuncios" aria-checked="false"></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- Gestos ---------- -->
+      <section id="sec-gestos" class="seccion" role="tabpanel" aria-labelledby="tab-gestos" hidden>
+        <h2>Gestos con la cámara</h2>
+        <div class="grupo">
+          <div class="fila">
+            <span id="et-gestos">Gestos<small id="gestos-estado" class="estado"></small>
+              <small>Automático mira enchufado y se pausa con batería. Todo queda en el equipo: ninguna imagen se guarda ni sale.</small></span>
+            <div class="segmentado" role="radiogroup" aria-labelledby="et-gestos" data-grupo="gestos">
+              <button type="button" role="radio" data-gestos="apagados" aria-checked="false">Apagados</button>
+              <button type="button" role="radio" data-gestos="automatico" aria-checked="false">Automático</button>
+              <button type="button" role="radio" data-gestos="siempre" aria-checked="false">Siempre</button>
+            </div>
+          </div>
+          <div class="fila">
+            <span>Guía y práctica<small>Los gestos, con tu imagen en espejo. Se abre en la isla.</small></span>
+            <button type="button" class="boton" id="abrir-guia">Abrir</button>
+          </div>
+        </div>
+
+        <h2>Qué gestos</h2>
+        <div class="grupo">
+          <div class="fila"><span id="et-g-ventanas">Ventanas<small>Barridos con la palma.</small></span><button type="button" role="switch" class="interruptor" data-ajuste="ventanas" aria-labelledby="et-g-ventanas" aria-checked="false"></button></div>
+          <div class="fila"><span id="et-g-musica">Música<small>Dos dedos.</small></span><button type="button" role="switch" class="interruptor" data-ajuste="musica" aria-labelledby="et-g-musica" aria-checked="false"></button></div>
+          <div class="fila"><span id="et-g-volumen">Volumen<small>Pulgar.</small></span><button type="button" role="switch" class="interruptor" data-ajuste="volumen" aria-labelledby="et-g-volumen" aria-checked="false"></button></div>
+          <div class="fila"><span id="et-g-cerrar">Cerrar con el puño<small>Es el único que no se deshace.</small></span><button type="button" role="switch" class="interruptor" data-ajuste="cerrar" aria-labelledby="et-g-cerrar" aria-checked="false"></button></div>
+          <div class="fila">
+            <span id="et-g-sens">Sensibilidad</span>
+            <div class="segmentado" role="radiogroup" aria-labelledby="et-g-sens" data-grupo="g-sensibilidad">
+              <button type="button" role="radio" data-g-sensibilidad="estricta" aria-checked="false">Estricta</button>
+              <button type="button" role="radio" data-g-sensibilidad="normal" aria-checked="false">Normal</button>
+              <button type="button" role="radio" data-g-sensibilidad="permisiva" aria-checked="false">Permisiva</button>
+            </div>
+          </div>
+          <div class="fila">
+            <span id="et-g-puno">Tiempo del puño para cerrar</span>
+            <div class="segmentado" role="radiogroup" aria-labelledby="et-g-puno" data-grupo="puno">
+              <button type="button" role="radio" data-puno="1" aria-checked="false">1 s</button>
+              <button type="button" role="radio" data-puno="1.5" aria-checked="false">1,5 s</button>
+              <button type="button" role="radio" data-puno="2.5" aria-checked="false">2,5 s</button>
+            </div>
+          </div>
+          <div class="fila"><span id="et-g-leyenda">Leyenda al armar<small>Recuerda qué hace cada familia.</small></span><button type="button" role="switch" class="interruptor" data-ajuste="leyenda" aria-labelledby="et-g-leyenda" aria-checked="false"></button></div>
+        </div>
+
+        <h2>Más gestos</h2>
+        <p class="intro">Apagados de fábrica. Probalos antes en la práctica de la isla.</p>
+        <div class="grupo">
+          <div class="fila"><span id="et-g-mover">Mover ventanas<small>Pinza: a un borde, media pantalla; arriba, maximiza.</small></span><button type="button" role="switch" class="interruptor" data-ajuste="mover" aria-labelledby="et-g-mover" aria-checked="false"></button></div>
+          <div class="fila"><span id="et-g-desplazar">Desplazar<small>Dos dedos arriba o abajo.</small></span><button type="button" role="switch" class="interruptor" data-ajuste="desplazar" aria-labelledby="et-g-desplazar" aria-checked="false"></button></div>
+          <div class="fila"><span id="et-g-atajos">Atajos<small>Contar dedos y sostener.</small></span><button type="button" role="switch" class="interruptor" data-ajuste="atajos" aria-labelledby="et-g-atajos" aria-checked="false"></button></div>
+          <div class="atajos" id="atajos">
+            <div class="atajo"><label for="atajo-1">Un dedo</label><select id="atajo-1" data-atajo-tipo="1"></select><input type="text" data-atajo-valor="1" list="apps-instaladas" autocomplete="off" spellcheck="false" hidden></div>
+            <div class="atajo"><label for="atajo-3">Tres dedos</label><select id="atajo-3" data-atajo-tipo="3"></select><input type="text" data-atajo-valor="3" list="apps-instaladas" autocomplete="off" spellcheck="false" hidden></div>
+            <div class="atajo"><label for="atajo-4">Cuatro dedos</label><select id="atajo-4" data-atajo-tipo="4"></select><input type="text" data-atajo-valor="4" list="apps-instaladas" autocomplete="off" spellcheck="false" hidden></div>
+            <datalist id="apps-instaladas"></datalist>
+          </div>
+          <div class="fila">
+            <span id="et-g-mini">Mini visor abajo a la derecha</span>
+            <div class="segmentado" role="radiogroup" aria-labelledby="et-g-mini" data-grupo="minivisor">
+              <button type="button" role="radio" data-minivisor="auto" aria-checked="false">Al armar</button>
+              <button type="button" role="radio" data-minivisor="fijo" aria-checked="false">Fijo</button>
+              <button type="button" role="radio" data-minivisor="nunca" aria-checked="false">Nunca</button>
+            </div>
+          </div>
+        </div>
+        <p class="pie">Cada cambio rige al instante. <button type="button" id="gestos-fabrica" class="enlace">Volver a lo de fábrica</button></p>
+      </section>
+
+      <!-- ---------- Apariencia ---------- -->
+      <section id="sec-apariencia" class="seccion" role="tabpanel" aria-labelledby="tab-apariencia" hidden>
+        <h2>Apariencia</h2>
+        <div class="grupo">
+          <div class="fila">
+            <span id="et-vidrio">Vidrio<small id="vidrio-estado" class="estado"></small></span>
+            <div class="segmentado" role="radiogroup" aria-labelledby="et-vidrio" data-grupo="vidrio">
+              <button type="button" role="radio" data-vidrio="automatico" aria-checked="false">Automático</button>
+              <button type="button" role="radio" data-vidrio="siempre" aria-checked="false">Siempre</button>
+              <button type="button" role="radio" data-vidrio="nunca" aria-checked="false">Nunca</button>
+            </div>
+          </div>
+          <div class="fila">
+            <span id="et-dock">Dock</span>
+            <div class="segmentado" role="radiogroup" aria-labelledby="et-dock" data-grupo="dock">
+              <button type="button" role="radio" data-dock="abajo" aria-checked="false">Abajo</button>
+              <button type="button" role="radio" data-dock="izquierda" aria-checked="false">A la izquierda</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- El bloqueo de pantalla: lo elegido va a xfconf de la persona y manda sobre lo de fábrica. -->
+        <h2>Bloqueo de pantalla</h2>
+        <div class="grupo">
+          <div class="fila">
+            <span id="et-bloqueo">Bloquear la pantalla<small id="bloqueo-texto"></small></span>
+            <button type="button" role="switch" class="interruptor" id="aj-bloqueo" aria-labelledby="et-bloqueo" aria-checked="false"></button>
+          </div>
+          <div class="fila">
+            <label for="bloqueo-minutos">Sin uso durante</label>
+            <select id="bloqueo-minutos">
+              <option value="1">1 minuto</option>
+              <option value="2">2 minutos</option>
+              <option value="5">5 minutos</option>
+              <option value="10">10 minutos</option>
+              <option value="15">15 minutos</option>
+              <option value="30">30 minutos</option>
+              <option value="60">1 hora</option>
+            </select>
+          </div>
+        </div>
+        <!-- Solo en el equipo de prueba (nexos.pruebas.claveVentanaEnArchivo): la persona arma el modo de prueba de los bancos. -->
+        <div id="prueba-fila" hidden>
+          <h2>Equipo de prueba</h2>
+          <div class="grupo">
+            <div class="fila">
+              <span>Modo de prueba por 30 minutos<small>Para los bancos de prueba: la isla lo dice mientras dura.</small></span>
+              <button type="button" class="boton" id="armar-prueba">Armar</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- Sistema ---------- -->
+      <section id="sec-sistema" class="seccion" role="tabpanel" aria-labelledby="tab-sistema" hidden>
+        <h2>Sistema de agentes</h2>
+        <div class="grupo">
+          <div class="fila">
+            <span>Reiniciar el sistema de agentes<small id="agentes-texto" role="status" aria-live="polite">Si la isla o un agente dicen que el sistema de agentes no responde. Lo que se está instalando sigue.</small></span>
+            <button type="button" class="boton" id="reiniciar-agentes">Reiniciar</button>
+          </div>
+        </div>
+        <h2>Modelos del Local</h2>
+        <div class="grupo">
+          <div class="fila">
+            <span>En el disco<small id="modelos-texto"></small></span>
+          </div>
+        </div>
+        <p class="pie">Si los modelos pasan el tope, se borran solos los que no se usan hace más de una semana. Nunca el de fábrica ni el elegido. Lo borrado queda en el historial.</p>
+      </section>
+    </main>
+  </div>
+  <div id="tostada" class="tostada" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="/ajustes.js"></script>
+</body>
+</html>

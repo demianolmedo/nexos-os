@@ -1,0 +1,43 @@
+/* Instalador de NexOS: la misma paleta que la isla (Noche, Acero y naranja de acento). Texto grande y alto contraste:
+   es lo primero que ve una persona nueva. */
+:root {
+  color-scheme: dark;
+  --fondo: #0B1320; --superficie: #12203A; --superficie-2: #1E3350; --borde: rgb(247 243 236 / 0.14);
+  --texto: #F7F3EC; --suave: #D0CDC7; --acento: #F97316; --acento-texto: #0B1320; --error: #EF4444;
+  font-family: system-ui, "Noto Sans", Cantarell, Ubuntu, sans-serif; font-size: 17px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: var(--fondo); color: var(--texto); }
+:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+.marco { max-width: 640px; margin: 0 auto; padding: 48px 24px; display: flex; flex-direction: column; gap: 24px; }
+.cabecera { display: flex; align-items: center; gap: 16px; }
+.cabecera h1 { margin: 0; font-size: 28px; }
+.marca { flex: none; }
+.suave { color: var(--suave); }
+.paso { display: flex; flex-direction: column; gap: 16px; background: var(--superficie); border: 1px solid var(--borde); border-radius: 14px; padding: 24px; }
+/* Lo oculto queda oculto aunque su clase diga display (la confirmación, "Volver al disco", el campo del WiFi). */
+[hidden] { display: none !important; }
+.paso h2 { margin: 0; font-size: 22px; }
+.campo { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
+input[type="text"], input[type="password"], select { font: inherit; font-weight: 400; color: var(--texto); background: var(--fondo); border: 1px solid var(--borde); border-radius: 8px; padding: 10px 12px; min-height: 46px; }
+.acciones { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+button { font: inherit; color: var(--texto); background: var(--superficie-2); border: 1px solid var(--borde); border-radius: 8px; padding: 10px 18px; min-height: 46px; cursor: pointer; }
+button.primario { background: var(--acento); color: var(--acento-texto); border-color: var(--acento); font-weight: 700; }
+button:disabled { opacity: 0.5; cursor: default; }
+.lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.opcion { width: 100%; text-align: left; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px 12px 44px; position: relative; background: var(--fondo); }
+.opcion::before { content: ""; position: absolute; left: 14px; top: 16px; width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--suave); }
+.opcion[aria-checked="true"] { border-color: var(--acento); }
+.opcion[aria-checked="true"]::before { background: var(--acento); box-shadow: inset 0 0 0 2px var(--acento), inset 0 0 0 5px var(--fondo); }
+.opcion .titulo { font-weight: 700; }
+.opcion .detalle { color: var(--suave); font-size: 15px; }
+.opcion .aviso { color: var(--acento); font-size: 15px; }
+.confirmar { display: flex; gap: 10px; align-items: flex-start; padding: 12px; border-radius: 8px; border: 1px solid var(--acento); }
+.confirmar input { width: 22px; height: 22px; accent-color: var(--acento); flex: none; margin-top: 2px; }
+.resultado { margin: 0; }
+.resultado.error, #errores { color: var(--texto); background: rgb(239 68 68 / 0.14); border: 1px solid rgb(239 68 68 / 0.5); border-radius: 8px; padding: 10px 12px; }
+progress { width: 100%; height: 12px; accent-color: var(--acento); }
+/* Avisos que no son errores: poca memoria, la instalación quieta hace rato. */
+p.aviso { margin: 0; color: var(--texto); background: rgb(249 115 22 / 0.12); border: 1px solid rgb(249 115 22 / 0.5); border-radius: 8px; padding: 10px 12px; }
+.linea { font-family: ui-monospace, "DejaVu Sans Mono", monospace; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0; }
+@media (prefers-reduced-motion: no-preference) { .paso { animation: entra 200ms ease-out; } @keyframes entra { from { opacity: 0; transform: translateY(6px); } } }

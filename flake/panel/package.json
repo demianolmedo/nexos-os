@@ -1,0 +1,6 @@
+{
+  "name": "nexos-panel",
+  "private": true,
+  "type": "module",
+  "description": "Panel de NexOS v1: sin dependencias de npm; Node 24 ejecuta el TypeScript directo (borrado de tipos)."
+}

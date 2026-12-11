@@ -1,0 +1,83 @@
+/* NexOS, página de descarga: la paleta y las formas de la isla (60 % Noche, 30 % Acero, 10 % naranja). */
+:root {
+  color-scheme: dark;
+  --fondo: #0B1320;
+  --acero: #1E3350;
+  --acero-claro: #284468;
+  --borde: rgb(247 243 236 / 0.10);
+  --borde-fuerte: rgb(247 243 236 / 0.18);
+  --texto: #F7F3EC;
+  --texto-suave: #D0CDC7;
+  --acento: #F97316;
+  --acento-texto: #0B1320;
+  --curva: cubic-bezier(0.22, 1, 0.36, 1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--fondo); color: var(--texto); }
+body {
+  font-family: "Host Grotesk", ui-sans-serif, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh; display: flex; flex-direction: column;
+}
+html[data-lang="es"] .en, html[data-lang="en"] .es { display: none; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--texto); outline-offset: 3px; }
+
+.barra { display: flex; justify-content: center; position: relative; padding: 0 16px; }
+.isla {
+  display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 14px 0 10px;
+  background: var(--fondo); border: 1px solid var(--borde-fuerte); border-top: 0; border-radius: 0 0 14px 14px;
+}
+.isla .marca { width: 26px; height: auto; }
+.punto { width: 8px; height: 8px; border-radius: 50%; background: var(--acento); animation: latir 2.4s ease-in-out infinite; }
+.isla-texto { font-size: 13px; color: var(--texto-suave); }
+@keyframes latir { 50% { opacity: 0.45; } }
+
+.idioma { position: absolute; right: 16px; top: 8px; display: flex; gap: 2px; padding: 2px; border: 1px solid var(--borde); border-radius: 9px; }
+.idioma button {
+  font: 500 12px/1 "JetBrains Mono", ui-monospace, monospace; color: var(--texto-suave); background: transparent; border: 0;
+  border-radius: 7px; padding: 6px 8px; min-width: 36px; min-height: 28px; cursor: pointer;
+  transition-property: background-color, color; transition-duration: 150ms; transition-timing-function: var(--curva);
+}
+.idioma button[aria-pressed="true"] { background: var(--acero); color: var(--texto); }
+
+main { flex: 1; width: min(880px, 100% - 32px); margin: 0 auto; padding: clamp(56px, 12vh, 140px) 0 64px; }
+.marca-nombre { margin: 0; font-weight: 600; font-size: clamp(64px, 14vw, 168px); letter-spacing: -0.045em; line-height: 0.9; }
+.titular { margin: 20px 0 0; font-size: clamp(22px, 3.2vw, 34px); font-weight: 400; letter-spacing: -0.015em; text-wrap: balance; }
+.bajada { margin: 14px 0 0; max-width: 56ch; color: var(--texto-suave); font-size: 17px; line-height: 1.55; text-wrap: pretty; }
+
+.acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+.boton {
+  display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 12px; text-decoration: none;
+  font-weight: 500; font-size: 16px; background: var(--acero); border: 1px solid var(--borde);
+  transition-property: transform, background-color; transition-duration: 150ms; transition-timing-function: var(--curva);
+}
+.boton:hover { background: var(--acero-claro); }
+.boton:active, .copiar:active { transform: scale(0.96); }
+.boton.primario { background: var(--acento); color: var(--acento-texto); border-color: var(--acento); font-weight: 600; }
+.boton.primario:hover { background: #FB8A3C; }
+
+.ficha { margin-top: 56px; border-top: 1px solid var(--borde); }
+.ficha dl { margin: 0; }
+.ficha dl > div { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--borde); }
+.ficha dt { color: var(--texto-suave); font-size: 14px; }
+.ficha dd { margin: 0; font-size: 15px; line-height: 1.55; min-width: 0; }
+.mono, code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; }
+code { word-break: break-all; color: var(--texto); }
+.fila-sha dd { display: flex; gap: 12px; align-items: flex-start; }
+.copiar {
+  flex: none; font: inherit; font-size: 13px; color: var(--texto); background: var(--acero); border: 1px solid var(--borde);
+  border-radius: 8px; padding: 6px 10px; min-height: 32px; cursor: pointer;
+  transition-property: transform, background-color; transition-duration: 150ms; transition-timing-function: var(--curva);
+}
+.copiar:hover { background: var(--acero-claro); }
+
+footer { padding: 28px 16px 36px; text-align: center; color: var(--texto-suave); font-size: 14px; border-top: 1px solid var(--borde); }
+
+@media (max-width: 560px) {
+  .ficha dl > div { grid-template-columns: 1fr; gap: 6px; }
+  .idioma { position: static; margin: 10px 0 0 auto; }
+  .barra { flex-direction: column; align-items: center; }
+  .idioma { align-self: flex-end; }
+}
+@media (prefers-reduced-motion: reduce) { .punto { animation: none; } }

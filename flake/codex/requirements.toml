@@ -1,0 +1,21 @@
+# Frenos de NexOS para Codex (auditoría del 9-dic, C1): un gancho administrado previo a cada herramienta. Lo administrado
+# no necesita que la persona lo apruebe y no se puede apagar desde la configuración de la persona. El gancho solo actúa en
+# los pedidos que lanza el panel (NEXOS_PEDIDO); en una terminal de la persona sigue como siempre.
+# Los ganchos fijos en prendido: un Codex que el agente lance con "-c features.hooks=false" no arranca (revisión 2,
+# bloqueante 1; los requisitos fijan el valor y rechazan otro, codex-rs/core/src/config/managed_features.rs).
+[features]
+hooks = true
+
+[hooks]
+managed_dir = "/run/current-system/sw/bin"
+
+# Sin "matcher": el gancho corre para toda herramienta y decide el código (revisión 1, 1.4). Los nombres que manda Codex:
+# "Bash" para su terminal (core/src/tools/hook_names.rs), "apply_patch" para editar archivos y "mcp__<servidor>__<herramienta>"
+# para el MCP (core/src/tools/handlers/mcp.rs). El tope es de 150 s: el gancho deja de esperar a la persona a los 120.
+[[hooks.PreToolUse]]
+
+[[hooks.PreToolUse.hooks]]
+type = "command"
+command = "/run/current-system/sw/bin/nexos-freno codex"
+timeout = 150
+statusMessage = "NexOS revisa la orden"

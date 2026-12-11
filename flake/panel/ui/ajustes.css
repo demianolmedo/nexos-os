@@ -1,0 +1,134 @@
+/* Ajustes de NexOS (docs/ecosistema-isla-agentes-spec.md, sección 4b). Misma paleta que la isla y Capacidades: Noche,
+   Acero y el naranja solo de acento. NexOS es oscuro con cualquier modo del sistema (como la isla y agentes-tema.css).
+   Ajustes en grupos (listas con recuadro, como los ajustes del sistema); secciones a la izquierda, arriba en angosto. */
+:root {
+  color-scheme: dark;
+  --fondo: #0B1320;
+  --superficie: #101b2d;
+  --superficie-2: #1E3350;
+  --acero-claro: #284468;
+  --borde: rgb(247 243 236 / 0.10);
+  --borde-fuerte: rgb(247 243 236 / 0.20);
+  --texto: #F7F3EC;
+  --texto-suave: #C9C6C0;
+  --acento: #F97316;
+  --acento-texto: #0B1320;
+  --error: #EF4444;
+  --aviso: #E3B341;
+  --ok: #4ADE80;
+  --curva: cubic-bezier(0.22, 1, 0.36, 1);
+  --rapido: 150ms;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Ubuntu, Cantarell, sans-serif;
+  font-size: 14px;
+  scrollbar-color: var(--acero-claro) transparent;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--fondo); color: var(--texto); -webkit-font-smoothing: antialiased; }
+body { min-height: 100vh; display: flex; flex-direction: column; padding: 22px 28px 24px; gap: 18px; overflow-x: hidden; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--texto); outline-offset: 2px; }
+::selection { background: rgb(249 115 22 / 0.35); color: var(--texto); }
+[hidden] { display: none !important; }
+
+.cabeza h1 { margin: 0; font-size: 20px; letter-spacing: -0.01em; text-wrap: balance; }
+.sub { margin: 4px 0 0; color: var(--texto-suave); }
+
+.cuerpo { display: grid; grid-template-columns: 184px minmax(0, 1fr); gap: 28px; align-items: start; flex: 1; }
+
+/* Secciones: la elegida con fondo y texto pleno (sin franjas de color al costado). */
+.secciones { display: flex; flex-direction: column; gap: 2px; position: sticky; top: 16px; }
+.secciones button { text-align: left; background: none; border: 0; border-radius: 8px; padding: 9px 12px; cursor: pointer; color: var(--texto-suave);
+  transition: background-color var(--rapido) var(--curva), color var(--rapido) var(--curva); }
+.secciones button:hover { background: var(--superficie); color: var(--texto); }
+.secciones button[aria-selected="true"] { background: var(--superficie-2); color: var(--texto); font-weight: 600; }
+
+.contenido { max-width: 760px; }
+section h2 { font-size: 13px; font-weight: 600; color: var(--texto-suave); margin: 28px 4px 8px; text-wrap: balance; }
+section h2:first-child, #prueba-fila h2 { margin-top: 0; }
+#prueba-fila { margin-top: 28px; }
+
+/* Un grupo: renglones separados por una línea fina, dentro de un recuadro. */
+.grupo { background: var(--superficie); border: 1px solid var(--borde); border-radius: 12px; padding: 0 16px; }
+.fila { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 12px 0; min-height: 56px; }
+.grupo > :is(.fila, .atajos) + :is(.fila, .atajos) { border-top: 1px solid var(--borde); }
+.fila > span:first-child, .fila > label:first-child { display: flex; flex-direction: column; gap: 3px; min-width: 0; max-width: 62ch; }
+.fila small { color: var(--texto-suave); font-size: 12.5px; line-height: 1.45; text-wrap: pretty; }
+.fila small.estado { font-variant-numeric: tabular-nums; }
+.fila small.estado:empty { display: none; }
+.fila[data-aviso="true"] small { color: var(--aviso); }
+.intro, .pie { color: var(--texto-suave); font-size: 12.5px; line-height: 1.45; max-width: 68ch; text-wrap: pretty; }
+.intro { margin: -2px 4px 10px; }
+.pie { margin: 8px 4px 0; }
+#prueba-texto[data-resultado="oyo"] { color: var(--ok); }
+#prueba-texto[data-resultado="no"] { color: var(--aviso); }
+
+.boton { border: 1px solid var(--borde-fuerte); background: var(--superficie-2); border-radius: 8px; padding: 6px 14px; min-height: 34px; cursor: pointer; white-space: nowrap; flex: none;
+  transition: transform var(--rapido) var(--curva), background-color var(--rapido) var(--curva); }
+.boton:hover { background: var(--acero-claro); }
+.boton:active { transform: scale(0.96); }
+.boton:disabled { opacity: 0.6; cursor: default; transform: none; }
+.boton.chico { padding: 3px 10px; min-height: 28px; font-size: 13px; }
+.enlace { background: none; border: 0; padding: 0; color: var(--texto); text-decoration: underline; text-decoration-color: var(--borde-fuerte); text-underline-offset: 3px; cursor: pointer; font-size: inherit; }
+.enlace:hover { text-decoration-color: var(--texto); }
+
+/* Grupos de opciones: la elegida, más clara y en relieve. */
+.segmentado { display: flex; gap: 2px; background: var(--fondo); border: 1px solid var(--borde); border-radius: 9px; padding: 2px; flex: none; }
+.segmentado button { border: 0; background: transparent; border-radius: 7px; padding: 6px 12px; cursor: pointer; color: var(--texto-suave); min-height: 32px; white-space: nowrap;
+  transition: background-color var(--rapido) var(--curva), color var(--rapido) var(--curva); }
+.segmentado button:hover { color: var(--texto); }
+.segmentado button[aria-checked="true"] { background: var(--superficie-2); color: var(--texto); box-shadow: 0 1px 2px rgb(0 0 0 / 0.35), inset 0 0 0 1px rgb(247 243 236 / 0.06); }
+
+/* El interruptor: role="switch", anuncia su nombre y su estado. Área de toque de 40 px de alto. */
+.interruptor { width: 40px; height: 24px; border-radius: 999px; border: 1px solid var(--borde-fuerte); background: var(--superficie-2); position: relative; cursor: pointer; padding: 0; flex: none;
+  transition: background-color var(--rapido) var(--curva), border-color var(--rapido) var(--curva); }
+.interruptor::before { content: ""; position: absolute; inset: -8px -4px; }
+.interruptor::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--texto-suave); transition: transform var(--rapido) var(--curva), background-color var(--rapido) var(--curva); }
+.interruptor[aria-checked="true"] { background: var(--acento); border-color: var(--acento); }
+.interruptor[aria-checked="true"]::after { transform: translateX(16px); background: var(--acento-texto); }
+
+.marca { font-size: 12px; border-radius: 999px; padding: 3px 10px; border: 1px solid var(--borde-fuerte); color: var(--texto-suave); white-space: nowrap; flex: none; }
+.marca[data-activa="true"] { border-color: rgb(74 222 128 / 0.55); color: var(--texto); }
+
+.rango { display: flex; align-items: center; gap: 12px; flex: none; }
+.rango input { width: 168px; accent-color: var(--acento); }
+.rango output { font-variant-numeric: tabular-nums; min-width: 44px; text-align: right; color: var(--texto-suave); }
+
+.atajos { display: flex; flex-direction: column; gap: 8px; padding: 12px 0; }
+.atajos[aria-disabled="true"] { opacity: 0.55; }
+.atajo { display: grid; grid-template-columns: 110px minmax(0, 260px) minmax(0, 1fr); gap: 8px 12px; align-items: center; }
+.atajo label { color: var(--texto-suave); }
+.atajo select, .atajo input { min-width: 0; min-height: 32px; background: var(--fondo); border: 1px solid var(--borde-fuerte); border-radius: 8px; padding: 5px 8px; }
+/* Los minutos del bloqueo: apagado cuando no hay bloqueo. */
+#bloqueo-minutos { flex: none; min-height: 32px; background: var(--fondo); border: 1px solid var(--borde-fuerte); border-radius: 8px; padding: 5px 8px; }
+#bloqueo-minutos:disabled { opacity: 0.55; }
+#agentes-texto[data-resultado="ok"] { color: var(--ok); }
+#agentes-texto[data-resultado="no"] { color: var(--aviso); }
+
+/* Cargando y error: una línea arriba; sin datos, los controles se ven apagados y nada se toca (inert). Los textos
+   quedan legibles. */
+.aviso { margin: 0 0 16px; padding: 10px 14px; border-radius: 10px; background: var(--superficie); border: 1px solid var(--borde); color: var(--texto-suave); }
+.aviso.error { display: flex; align-items: center; justify-content: space-between; gap: 16px; background: rgb(239 68 68 / 0.12); border-color: rgb(239 68 68 / 0.35); color: var(--texto); }
+body:not([data-estado="listo"]) .seccion :is(.segmentado, .interruptor, .boton, .rango, .marca, .atajo, select) { opacity: 0.45; }
+
+.tostada { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--superficie-2); border: 1px solid var(--borde-fuerte); border-radius: 10px; padding: 9px 14px; max-width: 90vw;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.4); }
+
+/* Al cambiar de sección: un fundido corto desde abajo, sin rebote. */
+.seccion.entra { animation: entrar 200ms var(--curva) both; }
+@keyframes entrar { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .seccion.entra { animation: none; } * { transition: none !important; } }
+
+/* Ventana angosta: las secciones arriba, en una fila, y cada ajuste debajo de su nombre. */
+@media (max-width: 720px) {
+  body { padding: 16px 16px 16px; gap: 14px; }
+  .cuerpo { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .secciones { flex-direction: row; position: static; overflow-x: auto; }
+  .secciones button { white-space: nowrap; }
+  .grupo { padding: 0 14px; }
+  .fila { flex-direction: column; align-items: stretch; gap: 10px; }
+  .fila > .segmentado, .fila > .rango { align-self: stretch; }
+  .segmentado button { flex: 1; }
+  .rango input { flex: 1; width: auto; }
+  .fila > .boton, .fila > .interruptor, .fila > .marca { align-self: flex-start; }
+  .atajo { grid-template-columns: minmax(0, 1fr); }
+}
