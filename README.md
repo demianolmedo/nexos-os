@@ -17,9 +17,9 @@
 </p>
 
 <p align="center">
-  <img alt="The Agentes app on NexOS: Nexo coordinates the researcher, the programmer and the operator around the shared brain" src="docs/assets/agentes-grande.webp" width="820">
+  <img alt="The NexOS desktop with the island open: Nexo sorts the Downloads folder, writes to the operator and the researcher, and checks the result" src="docs/assets/escritorio-isla.webp" width="820">
 </p>
-<p align="center"><sub>Real screenshots from a test machine. NexOS speaks Spanish today; the installer also offers English (US) as the system language.</sub></p>
+<p align="center"><sub>Real NexOS interface; sample request. NexOS speaks Spanish today; the installer also offers English (US) as the system language.</sub></p>
 
 <table>
   <tr>

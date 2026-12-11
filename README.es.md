@@ -17,9 +17,9 @@
 </p>
 
 <p align="center">
-  <img alt="La app Agentes en NexOS: Nexo coordina al investigador, al programador y al operador alrededor del cerebro común" src="docs/assets/agentes-grande.webp" width="820">
+  <img alt="El escritorio de NexOS con la isla abierta: Nexo ordena Descargas, les escribe al operador y al investigador y comprueba el resultado" src="docs/assets/escritorio-isla.webp" width="820">
 </p>
-<p align="center"><sub>Capturas reales de un equipo de prueba. Hoy NexOS habla castellano; el instalador también ofrece inglés (Estados Unidos) como idioma del sistema.</sub></p>
+<p align="center"><sub>Interfaz real de NexOS; pedido de ejemplo. Hoy NexOS habla castellano; el instalador también ofrece inglés (Estados Unidos) como idioma del sistema.</sub></p>
 
 <table>
   <tr>
