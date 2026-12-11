@@ -77,7 +77,7 @@
   }
 
   // ---------- Lo que aparece al bajar (un solo gesto: sube 14 px y se enfoca) ----------
-  var revelar = todos(".titulo-seccion, .linea-seccion, .ventana, .bloque > header, .bloque > .visual, .bloque > .filas, .pasos-instalar, .boton.grande, .filas-claras, .wordmark-pie");
+  var revelar = todos(".titulo-seccion, .linea-seccion, .ventana, .bloque > header, .bloque > .visual, .bloque > .filas, .pasos-instalar, .boton.grande, .filas-claras");
   revelar.forEach(function (el) { el.classList.add("revelar"); });
   var vistaRevelar = new IntersectionObserver(function (entradas) {
     entradas.forEach(function (e) {
@@ -128,13 +128,13 @@
   var isla = $("isla-demo");
   if (!isla) { ponerIdioma(guardado() || (/^es\b/i.test(nav) ? "es" : "en"), false); return; }
   var GUIONES = [
-    { pedido: "Bajá el volumen a 30", pasos: [{ t: "Volumen al 30 %", ms: 300 }],
+    { pedido: "Baja el volumen a 30", pasos: [{ t: "Volumen al 30 %", ms: 300 }],
       respuesta: "Listo: el volumen quedó en 30 %.", comprobado: "Comprobado: El volumen quedó en 30 %." },
-    { pedido: "Abrí el gestor de archivos", pasos: [{ t: "Abriendo Archivos", ms: 900 }],
+    { pedido: "Abre el gestor de archivos", pasos: [{ t: "Abriendo Archivos", ms: 900 }],
       respuesta: "Listo: abrí Archivos en tu carpeta personal.", comprobado: "Comprobado: Abrí Archivos: ventana «Carpeta personal»." },
-    { pedido: "Instalá GIMP", tarjeta: "Instalar GIMP", pasos: [{ t: "Instalando GIMP", ms: 2600 }],
-      respuesta: "Listo: GIMP quedó instalado. Lo encontrás en Aplicaciones.", comprobado: "Comprobado: GIMP quedó instalado." },
-    { pedido: "Poné música en YouTube", pasos: [{ t: "Poniendo «música» en YouTube", ms: 1600 }],
+    { pedido: "Instala GIMP", tarjeta: "Instalar GIMP", pasos: [{ t: "Instalando GIMP", ms: 2600 }],
+      respuesta: "Listo: GIMP quedó instalado. Lo encuentras en Aplicaciones.", comprobado: "Comprobado: GIMP quedó instalado." },
+    { pedido: "Pon música en YouTube", pasos: [{ t: "Poniendo «música» en YouTube", ms: 1600 }],
       respuesta: "Listo: suena el primer video de la búsqueda.", comprobado: "Comprobado: Suena el primer video de «música» en el navegador de NexOS." }
   ];
   var ICONO = '<svg class="ico-ok" aria-hidden="true"><use href="#i-ok"/></svg>';

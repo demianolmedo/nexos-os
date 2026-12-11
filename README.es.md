@@ -19,14 +19,14 @@
 <p align="center">
   <img alt="El escritorio de NexOS con la isla abierta: Nexo ordena Descargas, les escribe al operador y al investigador y comprueba el resultado" src="docs/assets/portada.webp" width="820">
 </p>
-<p align="center"><sub>Interfaz real de NexOS; pedido de ejemplo. Hoy NexOS habla castellano; el instalador también ofrece inglés (Estados Unidos) como idioma del sistema.</sub></p>
+<p align="center"><sub>Interfaz real de NexOS; pedido de ejemplo. Hoy NexOS habla español; el instalador también ofrece inglés (Estados Unidos) como idioma del sistema.</sub></p>
 
 <table>
   <tr>
     <td width="33%" valign="top">
       <img src="docs/assets/isla.webp" width="260" alt="La isla"><br>
       <b>La isla</b><br>
-      <sub>Escribí o hablá y mirá cada paso. Super+Espacio.</sub>
+      <sub>Escribe o habla y mira cada paso. Super+Espacio.</sub>
     </td>
     <td width="33%" valign="top">
       <img src="docs/assets/agentes.webp" width="260" alt="Un equipo de agentes"><br>
@@ -36,7 +36,7 @@
     <td width="33%" valign="top">
       <img src="docs/assets/vigia.webp" width="260" alt="Nexo sabe lo que pasa"><br>
       <b>Nexo sabe lo que pasa</b><br>
-      <sub>El vigía anota la máquina, en el equipo. Lo ves y lo borrás.</sub>
+      <sub>El vigía anota la máquina, en el equipo. Lo ves y lo borras.</sub>
     </td>
   </tr>
   <tr>
@@ -94,7 +94,7 @@
     <td width="33%" valign="top">
       <img src="docs/assets/instalador.webp" width="260" alt="Instala sin internet"><br>
       <b>Instala sin internet</b><br>
-      <sub>Cuatro preguntas, sin comandos, al lado de Windows si querés.</sub>
+      <sub>Cuatro preguntas, sin comandos, al lado de Windows si quieres.</sub>
     </td>
     <td width="33%" valign="top">
       <img src="docs/assets/escritorio.webp" width="260" alt="El escritorio"><br>
@@ -114,9 +114,9 @@
 <br>
 
 <ol>
-  <li>Bajá la ISO (7,1 GB) de <a href="https://sourceforge.net/projects/nexos-os/files/preview/">SourceForge</a>.</li>
-  <li>Grabala en un pendrive de 16 GB con <a href="https://etcher.balena.io">balenaEtcher</a> (o Rufus, "Discos").</li>
-  <li>Arrancá desde el pendrive y contestá cuatro preguntas: idioma, nombre, contraseña y disco. 20 a 30 minutos, sin comandos, con o sin internet.</li>
+  <li>Descarga la ISO (7,1 GB) de <a href="https://sourceforge.net/projects/nexos-os/files/preview/">SourceForge</a>.</li>
+  <li>Grábala en una memoria USB de 16 GB con <a href="https://etcher.balena.io">balenaEtcher</a> (o Rufus, "Discos").</li>
+  <li>Arranca desde la memoria USB y responde cuatro preguntas: idioma, nombre, contraseña y disco. 20 a 30 minutos, sin comandos, con o sin internet.</li>
 </ol>
 
 <table>
@@ -125,7 +125,7 @@
   <tr><td>Memoria</td><td>8 GB de RAM</td></tr>
   <tr><td>Arranque</td><td>UEFI o BIOS</td></tr>
   <tr><td>Disco</td><td>32 GB, o 40 GB libres al lado de Windows (UEFI)</td></tr>
-  <tr><td>Pendrive</td><td>16 GB</td></tr>
+  <tr><td>Memoria USB</td><td>16 GB</td></tr>
   <tr><td>Archivo</td><td><code>nexos-instalador-4bb0c99.iso</code> · 7.145.994.240 bytes</td></tr>
   <tr><td>SHA-256</td><td><code>5f7bc9802e7baa6ee7781318151ae198eb0157708555653ee0a938d1fb813673</code></td></tr>
 </table>
@@ -148,7 +148,7 @@ La gestión vive en la **app Agentes**; la **isla** es lo rápido, a un toque.
 
 #### La isla
 - Arriba al centro. Super+Espacio la abre o la achica, Super+Mayús+Espacio la abre escuchando y Esc vuelve.
-- Escribís o hablás, y ves los pasos y una línea de **Comprobado** que arma el sistema con el resultado de cada
+- Escribes o hablas, y ves los pasos y una línea de **Comprobado** que arma el sistema con el resultado de cada
   herramienta, no con lo que dice el modelo.
 - Tarjetas para confirmar lo que importa: instalar, quitar, darle algo a un agente.
 - Los avisos graves en una línea, con "Ver", que abre la app Agentes en el lugar justo.
@@ -160,7 +160,7 @@ La gestión vive en la **app Agentes**; la **isla** es lo rápido, a un toque.
 #### Agentes: un equipo, cada uno con lo suyo
 - Cuatro agentes de fábrica: **Nexo**, que coordina, y un investigador, un programador y un operador que trabajan a
   pedido. Se pueden crear, editar y duplicar agentes.
-- Cada agente tiene sus capacidades: skills, conectores y apps. Instalar, quitar, prender y apagar, con su avance; lo
+- Cada agente tiene sus capacidades: skills, conectores y apps. Instalar, quitar, activar y desactivar, con su avance; lo
   que se quita vale desde el próximo turno de ese agente.
 - Cada cambio pasa por tu sí en una tarjeta de la isla, verificado por el sistema.
 - En la ficha de Nexo, "Lo que sabe del equipo": la bitácora de la máquina, su interruptor y borrar lo anotado.
@@ -168,10 +168,10 @@ La gestión vive en la **app Agentes**; la **isla** es lo rápido, a un toque.
 
 #### Motores y modelos
 - **Local:** Ollama con `qwen3.5:4b`, que viene en la ISO. Funciona sin internet desde el primer minuto.
-- **Claude Code y Codex:** con la cuenta de quien los usa. Se bajan cuando los elegís y se inicia sesión sin terminal.
+- **Claude Code y Codex:** con la cuenta de quien los usa. Se descargan cuando los eliges y se inicia sesión sin terminal.
 - **El servidor de tu empresa:** Ollama o compatible con OpenAI. La clave queda cifrada con systemd-creds, atada a este
   equipo y a esta cuenta.
-- Elegís el modelo dentro de cada motor; en el Local, bajás y borrás modelos, con un tope en el disco.
+- Eliges el modelo dentro de cada motor; en el Local, descargas y borras modelos, con un tope en el disco.
 - Todos los motores comparten las mismas herramientas y la misma memoria; al cambiar de motor, el contexto pasa al
   siguiente.
 
@@ -184,25 +184,25 @@ La gestión vive en la **app Agentes**; la **isla** es lo rápido, a un toque.
   ningún puerto abierto.
 - Lo que suena, lo que hay abierto o corriendo, las ventanas, el fondo de pantalla, y escribir en la ventana que tenías
   antes de abrir la isla.
-- Instalar y quitar apps con NixOS, de a una generación por vez y con la opción de cancelar.
+- Instalar y quitar apps con NixOS, una generación a la vez y con la opción de cancelar.
 - Cada herramienta contesta **HECHO** o **NO SE PUDO**, con el dato comprobado.
 - **Skills de fábrica:** archivos, documentos, imágenes, Blender, menús y diálogos, correo (Gmail u Outlook en la web;
-  mandar pide confirmación siempre) y control total.
+  enviar siempre pide confirmación) y control total.
 - **Capacidades a pedido**, de un catálogo que viene en la imagen: LibreOffice, Blender y su conector oficial, GIMP,
   Inkscape, Firefox con su conector y sus skills, Obsidian con sus skills y mpv. Nada se instala sin tu sí.
 
 #### Voz, en el equipo
-- Lo que decís se transcribe con whisper.cpp, en la máquina.
-- Respuesta hablada opcional, con Piper (voz en castellano de México).
+- Lo que dices se transcribe con whisper.cpp, en la máquina.
+- Respuesta hablada opcional, con Piper (voz en español de México).
 - Escucha "Hola Nexo", opcional y apagada de fábrica: Vosk detecta la frase en el equipo y whisper confirma. Con
   cancelación de eco (PipeWire), te escucha aunque NexOS esté hablando. Super+Mayús+M la pausa.
 
 #### Gestos con la cámara
 - Apagados de fábrica: sin proceso y sin cámara.
-- Prendidos: la palma cambia de ventana, dos dedos manejan la música, el pulgar el volumen y el puño cierra la ventana.
+- Activados: la palma cambia de ventana, dos dedos manejan la música, el pulgar el volumen y el puño cierra la ventana.
 - Familias opcionales: mover la ventana con la pinza, desplazar con dos dedos y atajos contando dedos (uno, tres o
   cuatro).
-- Una guía para practicar cada gesto antes de prenderlo y un mini visor. Super+Mayús+G los pausa; se pausan solos con
+- Una guía para practicar cada gesto antes de activarlo y un mini visor. Super+Mayús+G los pausa; se pausan solos con
   batería, al bloquear o al cerrar la tapa.
 - El motor de gestos (MediaPipe) corre sin red y sin poder escribir en el disco.
 
@@ -215,7 +215,7 @@ La gestión vive en la **app Agentes**; la **isla** es lo rápido, a un toque.
 #### El vigía: Nexo sabe lo que pasa en la máquina
 - Escucha el registro del sistema, los dispositivos, la red, las ventanas (la clase, nunca el título) y las
   instalaciones, y lo anota en el equipo (30 días, 50 MB).
-- Prendido de fábrica; el interruptor y "Borrar lo anotado" están en la app Agentes.
+- Activo de fábrica; el interruptor y "Borrar lo anotado" están en la app Agentes.
 - La actividad la ve solo Nexo; los otros agentes reciben solo los problemas que los afectan.
 
 #### Seguridad
@@ -223,7 +223,7 @@ La gestión vive en la **app Agentes**; la **isla** es lo rápido, a un toque.
   sistema de solo lectura, y nada más.
 - **Frenos:** antes de cada herramienta; lo delicado (subir datos, credenciales, sudo, borrar en masa) te pregunta en la
   isla.
-- **Zonas protegidas:** las llaves, la bitácora, las credenciales y el código del sistema no se tocan sin vos.
+- **Zonas protegidas:** las llaves, la bitácora, las credenciales y el código del sistema no se tocan sin ti.
 - Las herramientas de pantalla no escriben en una terminal, en el diálogo de ejecutar ni en lo que crea atajos o
   lanzadores.
 - **Conectores aislados,** con versión fija y solo las herramientas aprobadas; una nueva o cambiada espera tu OK.
@@ -245,7 +245,7 @@ Con Nix y flakes:
 nix build ./flake#iso                                   # la ISO con el instalador
 sudo nixos-rebuild switch --flake ./flake#ejemplo-vm    # en un equipo con NixOS, partiendo del host de ejemplo
 ```
-Para tu propio sistema, importá `nixosModules.default` del flake.
+Para tu propio sistema, importa `nixosModules.default` del flake.
 
 `nix flake check` corre el control de lo público (`publicar/control.py`): falla si encuentra claves, direcciones, rutas personales, correos o llaves. Las excepciones van en `publicar/excepciones.txt`, cada una con su motivo.
 

@@ -100,7 +100,7 @@ html { scrollbar-color: var(--acero-claro) var(--fondo-hondo); }
 }
 .boton:hover { background: var(--acero-claro); }
 .boton:active, .copiar:active, .pedido-chip:active { transform: scale(0.96); }
-.boton.primario { background: var(--acento); color: var(--acento-texto); font-weight: 600; box-shadow: 0 8px 24px rgb(249 115 22 / 0.22); }
+.boton.primario { background: var(--acento); color: var(--acento-texto); font-weight: 600; box-shadow: 0 1px 0 rgb(255 255 255 / 0.25) inset, 0 8px 20px rgb(0 0 0 / 0.35); }
 .boton.primario:hover { background: var(--acento-hover); }
 .boton .ico { width: 16px; height: 16px; transition-property: transform; transition-duration: var(--abrir); transition-timing-function: var(--curva); }
 .boton:hover .ico { transform: translateX(3px); }
@@ -239,7 +239,7 @@ html { scrollbar-color: var(--acero-claro) var(--fondo-hondo); }
   background: var(--fondo); border: 1px solid var(--borde-fuerte); font-size: 13px; transform: translate(-50%, -50%); white-space: nowrap; }
 .nodo b { font-weight: 600; }
 .nodo span { color: var(--texto-suave); font-size: 11.5px; }
-.centro-nodo { left: 50%; top: 29%; border-color: rgb(249 115 22 / 0.55); box-shadow: 0 0 0 4px rgb(249 115 22 / 0.08); }
+.centro-nodo { left: 50%; top: 29%; border-color: rgb(249 115 22 / 0.55); }
 .n1 { left: 20.5%; top: 74%; } .n2 { left: 79.5%; top: 74%; } .n3 { left: 50%; top: 82%; }
 
 /* Sin internet: la terminal */
@@ -322,7 +322,7 @@ html { scrollbar-color: var(--acero-claro) var(--fondo-hondo); }
 .pie { position: relative; overflow: hidden; padding: 56px 16px 0; text-align: center; background: var(--fondo); }
 .pie-linea { margin: 0 auto; max-width: 60ch; font-size: 14px; color: var(--texto-suave); text-wrap: balance; }
 .pie-linea a { color: var(--texto); }
-.wordmark-pie { margin-top: 24px; font-weight: 600; font-size: 27vw; line-height: 0.74; letter-spacing: -0.06em; color: var(--acero); user-select: none; }
+.wordmark-pie { margin-top: 24px; font-weight: 600; font-size: 27vw; line-height: 0.74; letter-spacing: -0.06em; color: #43679E; user-select: none; }
 
 /* ---------- Aparecer al hacer scroll (un solo gesto, desde visible) ---------- */
 .js .revelar { opacity: 0; transform: translateY(14px); filter: blur(3px);
