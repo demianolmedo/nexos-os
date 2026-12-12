@@ -103,10 +103,10 @@
           touch $out
         '';
         # Pruebas en una VM de NixOS (piden KVM; corren sin sudo). Lo que hace cada una está al comienzo de su archivo.
-        # flake-sistema-vm.nix también va en el repo para leerla, pero todavía no evalúa (las comillas de la línea 83 cierran
-        # el texto de Nix): no se suma a los checks hasta arreglarla.
+        flake-sistema = import ./flake-sistema-vm.nix { inherit pkgs; };
         vigia-vm = import ./vigia-vm.nix { inherit pkgs; ecoNucleo = eco-nucleo; };
         jaula-vm = import ./jaula-vm.nix { inherit pkgs; ecoNucleo = eco-nucleo; };
+        conectores-vm = import ./conectores-vm.nix { inherit pkgs; };
         # La limpieza semanal no borra las generaciones con punto de Deshacer (auditoría A1 y M1).
         limpieza = pkgs.runCommand "nexos-limpieza-pruebas" { nativeBuildInputs = [ pkgs.python3 ]; } ''
           mkdir -p r/panel && cp ${./nexos.nix} r/nexos.nix

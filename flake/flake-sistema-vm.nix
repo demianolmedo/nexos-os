@@ -80,11 +80,11 @@ pkgs.testers.runNixOSTest {
                         "git -c user.name=p -c user.email=p@x commit -qam malo && git branch -f sistema && git bundle create ~/malo.bundle sistema")
         print(maquina.fail(f"runuser -u persona -- {APPLY} traer /home/persona/malo.bundle sistema"))
         # Firmado con una llave de la persona (no está en los firmantes; firmantes todavía vacío: traer apagado).
-        como("persona", "ssh-keygen -q -t ed25519 -N '' -f ~/llave && cd ~/malo && echo '# firmado' >> flake.nix && "
+        como("persona", "ssh-keygen -q -t ed25519 -N ''' -f ~/llave && cd ~/malo && echo '# firmado' >> flake.nix && "
                         "git -c user.name=p -c user.email=p@x -c gpg.format=ssh -c user.signingkey=$HOME/llave commit -S -qam firmado && "
                         "git branch -f sistema && git bundle create ~/firmado.bundle sistema")
         print(maquina.fail(f"runuser -u persona -- {APPLY} traer /home/persona/firmado.bundle sistema"))
-        maquina.succeed("ssh-keygen -q -t ed25519 -N '' -f /root/firma")
+        maquina.succeed("ssh-keygen -q -t ed25519 -N ''' -f /root/firma")
         maquina.succeed("printf 'nexos namespaces=\"git\" %s\\n' \"$(cat /root/firma.pub)\" > /var/lib/prueba/firmantes")
         salida = maquina.fail(f"runuser -u persona -- {APPLY} traer /home/persona/firmado.bundle sistema")
         print(salida)
@@ -101,7 +101,8 @@ pkgs.testers.runNixOSTest {
         print(como("persona", f"{APPLY} traer /home/persona/ok.bundle sistema"))
         assert "# cambio de desarrollo" in maquina.succeed(f"cat {F}/flake.nix")
         assert maquina.succeed(f"cat {F}/apps.json").split() == ["[", '"hello"', "]"]
-        assert construcciones() == "switch --flake /etc/nexos/flake#vm", construcciones()
+        # nexos-apply suma sus opciones (por ejemplo --log-format internal-json, para el avance): se compara la orden y el flake.
+        assert construcciones().split()[:3] == ["switch", "--flake", "/etc/nexos/flake#vm"], construcciones()
         assert maquina.succeed(f"stat -c '%U %a' {F}/flake.nix").split() == ["root", "644"]
         print(maquina.succeed(f"git -C {F} log --format='%h %s'"))
 
@@ -112,6 +113,6 @@ pkgs.testers.runNixOSTest {
         assert "no es solo del administrador" in salida
         maquina.succeed("systemctl restart nexos-flake-sistema")
         como("persona", f"{APPLY} aplicar")
-        assert construcciones().splitlines()[-1] == "switch --flake /etc/nexos/flake#vm"
+        assert construcciones().splitlines()[-1].split()[:3] == ["switch", "--flake", "/etc/nexos/flake#vm"], construcciones()
   '';
 }

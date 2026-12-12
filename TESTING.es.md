@@ -71,11 +71,11 @@ nix build ./flake#checks.x86_64-linux.publico        # nada personal ni claves e
 # Pruebas en VM de NixOS (piden KVM; sin sudo)
 nix build ./flake#checks.x86_64-linux.jaula-vm       # la jaula: intentos reales de salir, dentro de la jaula de cada motor
 nix build ./flake#checks.x86_64-linux.vigia-vm       # el vigía: viene prendido; el disco lleno abre y cierra su problema
+nix build ./flake#checks.x86_64-linux.conectores-vm  # el aislamiento de los conectores: intentos reales de salir; Blender llega solo a su puerto
+nix build ./flake#checks.x86_64-linux.flake-sistema  # los programas de la persona no consiguen que root construya su código
 ```
 
-Qué hace cada prueba en VM está escrito al comienzo de su archivo: [`jaula-vm.nix`](flake/jaula-vm.nix), [`vigia-vm.nix`](flake/vigia-vm.nix).
-
-[`flake-sistema-vm.nix`](flake/flake-sistema-vm.nix) (los programas de la persona no consiguen que root construya su código) se publica para leerla, pero **todavía no está entre los checks: no evalúa**. Las comillas de `-N ''` en la [línea 83](flake/flake-sistema-vm.nix#L83) cierran el texto de Nix. El mismo límite de root lo cubre `test_flake_sistema.py` (36 pruebas, en el CI).
+Qué hace cada prueba en VM está escrito al comienzo de su archivo: [`jaula-vm.nix`](flake/jaula-vm.nix), [`vigia-vm.nix`](flake/vigia-vm.nix), [`conectores-vm.nix`](flake/conectores-vm.nix), [`flake-sistema-vm.nix`](flake/flake-sistema-vm.nix).
 
 ### Últimos resultados registrados
 
@@ -87,7 +87,9 @@ Corridas en la laptop de pruebas del proyecto (una ThinkPad con NixOS), guardada
 | `apps`, `sin-modo-prueba`, `nucleo` | 10-dic-2026 | en verde |
 | `jaula-vm` | 10-dic-2026 | en verde |
 | `vigia-vm` | 10-dic-2026 | en verde |
-| `flake-sistema` (VM) | 11-dic-2026 | no evalúa (comillas, línea 83); nunca corrió |
+| `panel` (con `conectores-aislados.test.ts`) | 11-dic-2026 | 292 pruebas, 0 fallas, 1 saltada |
+| `conectores-vm` | 11-dic-2026 | en verde; con el código de antes del arreglo falla: 8 ataques pasan en el aislamiento de Blender |
+| `flake-sistema` (VM) | 11-dic-2026 | en verde, 4 de 4 subtests (hasta ese día no evaluaba) |
 | `nix eval` de `ejemplo-vm` y `nix build ./flake#iso --dry-run` sobre un clon limpio de este repositorio | 11-dic-2026 | salida 0 |
 
 ## 5. Rearma la ISO

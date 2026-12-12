@@ -7,10 +7,11 @@
 //   - instalar un conector no cambia la lista de herramientas del Local (13.6): lo usa con la herramienta `conector`;
 //   - lo que la persona configuró por fuera no se toca y se muestra como "de tu Claude".
 import { PAQUETES_DE_MOTORES } from "./motores-a-pedido.ts";
-import { readFileSync, writeFileSync, existsSync, readdirSync, appendFileSync, mkdirSync, renameSync, lstatSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, readdirSync, appendFileSync, mkdirSync, renameSync, lstatSync, readlinkSync, mkdtempSync, chmodSync, rmSync } from "node:fs";
+import net from "node:net";
 import { puertaActiva, pedirConIds, vetadaPorElNucleo } from "./puerta-nucleo.ts";
 import { join, extname, dirname } from "node:path";
-import { homedir } from "node:os";
+import { homedir, userInfo } from "node:os";
 import { spawn } from "node:child_process";
 import { correr, normalizar, cortar } from "./util.ts";
 import { sistema } from "./config.ts";
@@ -22,7 +23,10 @@ export type Entrada = {
   puede?: string[]; conectores?: string[]; requiere?: string; huella?: Record<string, string>;
   mcp?: { comando: string; args: string[]; env?: Record<string, string> }; descarga_mb?: number; disco_mb?: number;
   /** Lo que el conector puede tocar (13.8). Sin esta entrada: ni la carpeta personal ni la red. */
-  aislamiento?: { casa?: "nada" | "solo_lectura" | "completa"; escribe_en?: string[]; red?: "ninguna" | "local" | "internet" };
+  aislamiento?: { casa?: "nada" | "solo_lectura" | "completa"; escribe_en?: string[]; red?: "ninguna" | "local" | "internet";
+    /** Con red "local": los puertos TCP de 127.0.0.1 que el conector alcanza (por ejemplo, el del complemento de Blender).
+     *  Nada más de la red: ni internet, ni la red de la casa, ni otros puertos del equipo. */
+    puertos?: number[] };
   /** Las herramientas de esta versión del conector, en palabras, con su huella (nombre y descripción; 13.4). Las
    *  importantes (tienen efecto) se preguntan con el nivel de fábrica. */
   herramientas?: Array<{ nombre: string; que: string; importante?: boolean; huella?: string }>;
@@ -755,24 +759,114 @@ export function carpetaXdg(nombre: string, casa = homedir()): string | null {
   return defecto[nombre] ? join(casa, defecto[nombre]) : null;
 }
 
-/** El comando del conector dentro de bubblewrap, con lo mínimo que declara su entrada del catálogo (13.8, criterio 40):
- *  todo el sistema de solo lectura, /tmp propio, la carpeta personal según `casa`, escritura solo en `escribe_en` y,
- *  sin red declarada, sin red. Sin bwrap en el sistema, el comando tal cual. */
-export function comandoAislado(e: Entrada, casa = homedir(), bwrap = join(BIN(), "bwrap")): ServidorMcp {
+/** Lo que el aislamiento de un conector toma del sistema (en las pruebas, carpetas de mentira). */
+export type OpcionesAislado = {
+  /** $XDG_RUNTIME_DIR de la persona: adentro queda vacío. */
+  runtime?: string;
+  /** La raíz del núcleo (llave del dueño, bitácora, registro, conversaciones): adentro no existe. */
+  raiz?: string;
+  /** El bus del sistema (/run/dbus): adentro, tapado. */
+  busSistema?: string;
+  /** Red "local": la carpeta (afuera) con un socket por puerto declarado, que el puente une al puerto de verdad
+   *  (abrirRedLocal). Sin ella, "local" queda sin red. */
+  redLocal?: string;
+};
+
+/** Dónde ve el conector los sockets de la red local, adentro. */
+export const RED_LOCAL_ADENTRO = "nexos-red";
+
+/** El comando del conector dentro de bubblewrap, con lo mínimo que declara su entrada del catálogo (13.8, criterio 40), y
+ *  con el mismo encierro de fondo que la jaula de los motores (jaula.ts; auditoría de seguridad del 11-dic):
+ *  - usuario, IPC, PID y nombre propios, sin espacios de usuario anidados; Landlock (nexos-candado) corta los sockets
+ *    abstractos de afuera (X11, ICE) y las señales a procesos de afuera;
+ *  - todo el sistema de solo lectura, /tmp propio, el bus del sistema tapado y $XDG_RUNTIME_DIR vacío: sin el bus de la
+ *    sesión, systemd de la persona, el sonido, la clave interna del panel ni el socket de aprobaciones;
+ *  - la raíz del núcleo no existe adentro (la llave del dueño, la bitácora, el registro);
+ *  - la casa: "nada", vacía; "solo_lectura", vacía y encima las carpetas de la persona (lo que no empieza con punto) de solo
+ *    lectura, sin sesiones de motores, llaves SSH ni configuración; "completa", la casa entera para escribir;
+ *  - escritura solo en `escribe_en`;
+ *  - red: "ninguna", sin red; "local", sin red salvo los `puertos` declarados de 127.0.0.1, que llegan por un socket que
+ *    abre el puente (abrirRedLocal) y nexos-red-local adentro; "internet", la red del equipo.
+ *  Sin bwrap en el sistema, el comando tal cual. */
+export function comandoAislado(e: Entrada, casa = homedir(), bwrap = join(BIN(), "bwrap"), o: OpcionesAislado = {}): ServidorMcp {
   const base: ServidorMcp = { command: e.mcp!.comando, args: e.mcp!.args ?? [], env: e.mcp!.env ?? {} };
   if (!existsSync(bwrap)) return base;
   const a = e.aislamiento ?? {};
+  const runtime = (o.runtime ?? (process.env.XDG_RUNTIME_DIR || `/run/user/${process.getuid?.() ?? 1000}`)).replace(/\/+$/, "");
+  const raiz = (o.raiz ?? process.env.ECO_RAIZ ?? `/var/lib/nexos/eco/${userInfo().username}`).replace(/\/+$/, "");
+  const busSistema = o.busSistema ?? "/run/dbus";
+  const tipo = (p: string) => { try { const s = lstatSync(p); return s.isSymbolicLink() ? "enlace" : s.isDirectory() ? "dir" : s.isFile() ? "archivo" : "otro"; } catch { return null; } };
   // --unshare-pid: al terminar el conector termina todo lo que lanzó (equipo de prueba, 10-dic: sin esto, el Firefox sin
   // ventana y el geckodriver del conector de Firefox quedaban corriendo después de cerrarlo).
-  const args = ["--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc", "--tmpfs", "/tmp", "--die-with-parent", "--unshare-pid"];
-  if ((a.casa ?? "nada") === "nada") args.push("--tmpfs", casa);
-  else if (a.casa === "completa") args.push("--bind", casa, casa);
+  const args = ["--die-with-parent", "--unshare-user", "--disable-userns", "--unshare-ipc", "--unshare-pid", "--unshare-uts",
+    "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc", "--tmpfs", "/tmp"];
+  if (tipo(busSistema) === "dir") args.push("--tmpfs", busSistema);
+  args.push("--perms", "0700", "--tmpfs", runtime);
+  if (tipo(raiz) === "dir") args.push("--tmpfs", raiz, "--remount-ro", raiz);
+  const modoCasa = a.casa ?? "nada";
+  if (modoCasa === "completa") args.push("--bind", casa, casa);
+  else {
+    args.push("--perms", "0700", "--tmpfs", casa);
+    if (modoCasa === "solo_lectura") {
+      let nombres: string[] = [];
+      try { nombres = readdirSync(casa).sort(); } catch { /* sin casa */ }
+      for (const n of nombres) {
+        if (n.startsWith(".")) continue;
+        const r = join(casa, n);
+        const t = tipo(r);
+        // Un enlace se rehace como enlace (no se sigue: ~/Cerebro lleva a la raíz del núcleo, que adentro no existe).
+        if (t === "enlace") { try { args.push("--symlink", readlinkSync(r), r); } catch { /* se fue */ } }
+        else if (t === "dir" || t === "archivo") args.push("--ro-bind", r, r);
+      }
+    }
+  }
   for (const c of a.escribe_en ?? []) {
     const d = /^[A-Z]+$/.test(c) ? carpetaXdg(c, casa) : c.replace(/^~/, casa);
     if (d && existsSync(d)) args.push("--bind", d, d);
   }
-  if ((a.red ?? "ninguna") === "ninguna") args.push("--unshare-net");
-  return { command: bwrap, args: [...args, "--", base.command, ...base.args], env: base.env };
+  const red = a.red ?? "ninguna";
+  const puertos = red === "local" ? (a.puertos ?? []).filter((p) => Number.isInteger(p) && p > 0 && p < 65536) : [];
+  const ayudante = join(BIN(), "nexos-red-local");
+  const conRelevo = puertos.length > 0 && Boolean(o.redLocal) && existsSync(ayudante);
+  if (red !== "internet") args.push("--unshare-net");
+  if (conRelevo) args.push("--ro-bind", o.redLocal!, join(runtime, RED_LOCAL_ADENTRO));
+  args.push("--");
+  const candado = join(BIN(), "nexos-candado");
+  if (existsSync(candado)) args.push(candado);
+  if (conRelevo) args.push(ayudante, join(runtime, RED_LOCAL_ADENTRO), puertos.join(","), "--");
+  return { command: bwrap, args: [...args, base.command, ...base.args], env: base.env };
+}
+
+/** De lo que el panel tiene en su entorno, lo que pasa a un conector: lo básico para correr, más lo que declara su entrada
+ *  del catálogo. Nada de buses, pantalla, agentes de llaves ni claves de NexOS. */
+const ENTORNO_CONECTOR = ["PATH", "LANG", "LANGUAGE", "TZ", "TERM", "USER", "LOGNAME", "SHELL", "XDG_DATA_DIRS", "XDG_CONFIG_DIRS",
+  "LOCALE_ARCHIVE", "TZDIR", "FONTCONFIG_FILE"];
+export function entornoConector(base: NodeJS.ProcessEnv, propio: Record<string, string> = {}, casa = homedir(),
+  runtime = process.env.XDG_RUNTIME_DIR || `/run/user/${process.getuid?.() ?? 1000}`): Record<string, string> {
+  const e: Record<string, string> = {};
+  for (const [k, v] of Object.entries(base)) if (v !== undefined && (ENTORNO_CONECTOR.includes(k) || k.startsWith("LC_"))) e[k] = v;
+  return { ...e, HOME: casa, XDG_RUNTIME_DIR: runtime, ...propio };
+}
+
+/** Red "local": abre afuera un socket por puerto declarado que lleva al puerto de verdad de 127.0.0.1 (el puente lo monta
+ *  adentro y nexos-red-local lo vuelve a poner en 127.0.0.1:<puerto>). Sin puertos declarados: null. */
+export async function abrirRedLocal(e: Entrada, base: string): Promise<{ dir: string; cerrar: () => void } | null> {
+  const puertos = e.aislamiento?.red === "local" ? (e.aislamiento.puertos ?? []).filter((p) => Number.isInteger(p) && p > 0 && p < 65536) : [];
+  if (!puertos.length) return null;
+  mkdirSync(base, { recursive: true, mode: 0o700 });
+  const dir = mkdtempSync(join(base, `red-${e.id}-`));
+  chmodSync(dir, 0o700);
+  const servidores = await Promise.all(puertos.map((p) => new Promise<net.Server>((ok, mal) => {
+    const s = net.createServer({ allowHalfOpen: true }, (adentro) => {
+      const afuera = net.connect({ port: p, host: "127.0.0.1", allowHalfOpen: true });
+      adentro.on("error", () => afuera.destroy());
+      afuera.on("error", () => adentro.destroy());
+      adentro.pipe(afuera).pipe(adentro);
+    });
+    s.once("error", mal);
+    s.listen(join(dir, `${p}.sock`), () => ok(s));
+  })));
+  return { dir, cerrar: () => { for (const s of servidores) s.close(); try { rmSync(dir, { recursive: true, force: true }); } catch { /* ya no está */ } } };
 }
 
 /** Los conectores prendidos e instalados, con el nombre que ven los motores. */

@@ -71,11 +71,11 @@ nix build ./flake#checks.x86_64-linux.publico        # no personal data or keys 
 # NixOS VM tests (need KVM; no sudo)
 nix build ./flake#checks.x86_64-linux.jaula-vm       # engine jail: real escape attempts inside each engine's jail
 nix build ./flake#checks.x86_64-linux.vigia-vm       # machine watcher: on by default, disk-full problem opens and closes
+nix build ./flake#checks.x86_64-linux.conectores-vm  # connector sandbox: real escape attempts; Blender reaches only its port
+nix build ./flake#checks.x86_64-linux.flake-sistema  # the owner's programs cannot make root build their code
 ```
 
-What each VM test does is written at the top of its file: [`jaula-vm.nix`](flake/jaula-vm.nix), [`vigia-vm.nix`](flake/vigia-vm.nix).
-
-[`flake-sistema-vm.nix`](flake/flake-sistema-vm.nix) (the owner's programs cannot make root build their code) is published for reading but is **not wired as a check yet: it does not evaluate**. The quotes in `-N ''` on [line 83](flake/flake-sistema-vm.nix#L83) close the Nix indented string. The same root boundary is covered by `test_flake_sistema.py` (36 tests, in CI).
+What each VM test does is written at the top of its file: [`jaula-vm.nix`](flake/jaula-vm.nix), [`vigia-vm.nix`](flake/vigia-vm.nix), [`conectores-vm.nix`](flake/conectores-vm.nix), [`flake-sistema-vm.nix`](flake/flake-sistema-vm.nix).
 
 ### Last recorded results
 
@@ -87,7 +87,9 @@ Runs on the maintainers' test laptop (a ThinkPad with NixOS), kept in the projec
 | `apps`, `sin-modo-prueba`, `nucleo` | 2026-12-10 | green |
 | `jaula-vm` | 2026-12-10 | green |
 | `vigia-vm` | 2026-12-10 | green |
-| `flake-sistema` (VM) | 2026-12-11 | does not evaluate (quoting bug, line 83); never run |
+| `panel` (with `conectores-aislados.test.ts`) | 2026-12-11 | 292 tests, 0 failures, 1 skipped |
+| `conectores-vm` | 2026-12-11 | green; on the code before the fix it fails: 8 attacks get through in the Blender sandbox |
+| `flake-sistema` (VM) | 2026-12-11 | green, 4 of 4 subtests (it did not evaluate before that day) |
 | `nix eval` of `ejemplo-vm` and `nix build ./flake#iso --dry-run` on a clean clone of this repository | 2026-12-11 | exit code 0 |
 
 ## 5. Rebuild the ISO

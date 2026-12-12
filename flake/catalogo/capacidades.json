@@ -105,7 +105,10 @@
         "escribe_en": [
           "DOCUMENTS"
         ],
-        "red": "local"
+        "red": "local",
+        "puertos": [
+          9876
+        ]
       },
       "herramientas": [
         {

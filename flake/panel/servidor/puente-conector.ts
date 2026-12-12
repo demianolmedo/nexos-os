@@ -11,7 +11,8 @@ import { readFileSync, writeFileSync, appendFileSync, mkdirSync, statSync, unlin
 import { join } from "node:path";
 import { createHash } from "node:crypto";
 import { createInterface } from "node:readline";
-import { porId, leerEstado, comandoAislado, estaInstalada, carpetaConectores, pendientesDe } from "./capacidades.ts";
+import { porId, leerEstado, comandoAislado, entornoConector, abrirRedLocal, estaInstalada, carpetaConectores, pendientesDe } from "./capacidades.ts";
+import { homedir } from "node:os";
 import type { Entrada, Pendiente } from "./capacidades.ts";
 import { rutas, PUERTO } from "./config.ts";
 
@@ -68,13 +69,16 @@ async function principal(id: string): Promise<number> {
   mkdirSync(runtime, { recursive: true, mode: 0o700 });
   const marca = join(runtime, `${id}.${process.pid}`);
   writeFileSync(marca, String(process.pid));
-  const c = comandoAislado(e);
-  const hijo = spawn(c.command, c.args, { env: { ...process.env, ...c.env }, stdio: ["pipe", "pipe", "pipe"] });
+  // Red "local": los puertos declarados llegan por un socket de esta carpeta (afuera), y nada más de la red.
+  const red = await abrirRedLocal(e, runtime);
+  const c = comandoAislado(e, homedir(), undefined, { redLocal: red?.dir });
+  // El entorno del panel no pasa: solo lo básico y lo que declara el catálogo (sin buses, pantalla ni claves).
+  const hijo = spawn(c.command, c.args, { env: entornoConector(process.env, c.env), stdio: ["pipe", "pipe", "pipe"] });
   hijo.stderr!.on("data", (d: Buffer) => { try { appendFileSync(log, d); } catch { /* sin disco */ } });
   const aprobadas = est.aprobadas?.[id]?.huellas ?? Object.fromEntries((e.herramientas ?? []).map((h) => [h.nombre, h.huella ?? ""]));
   const listas = new Set<number | string>();
   const aMotor = (m: unknown) => process.stdout.write(JSON.stringify(m) + "\n");
-  const fin = (codigo: number) => { try { unlinkSync(marca); } catch { /* ya no está */ } process.exit(codigo); };
+  const fin = (codigo: number) => { try { unlinkSync(marca); } catch { /* ya no está */ } red?.cerrar(); process.exit(codigo); };
   hijo.on("exit", (c2) => fin(c2 ?? 0));
   process.on("SIGTERM", () => { hijo.kill("SIGTERM"); setTimeout(() => fin(0), 1500).unref(); });
 

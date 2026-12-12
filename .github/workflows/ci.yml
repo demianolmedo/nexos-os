@@ -41,7 +41,7 @@ jobs:
             pruebas/capacidades-nucleo.test.ts pruebas/asignadas.test.ts pruebas/modelo-de-fabrica.test.ts \
             pruebas/historial.test.ts pruebas/aprobaciones.test.ts pruebas/capacidades-ordenes.test.ts \
             pruebas/ejecutar-ordenes.test.ts pruebas/puerta-nucleo.test.ts pruebas/maquina.test.ts \
-            pruebas/jaula.test.ts pruebas/manos.test.ts pruebas/motores-sesiones.test.ts pruebas/ventana.test.ts
+            pruebas/jaula.test.ts pruebas/conectores-aislados.test.ts pruebas/manos.test.ts pruebas/motores-sesiones.test.ts pruebas/ventana.test.ts
 
   python:
     name: Python tests

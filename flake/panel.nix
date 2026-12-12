@@ -84,6 +84,8 @@ let
   nexos-panel-toggle = py "nexos-panel-toggle";
   # La jaula de los motores (servidor/jaula.ts): Landlock adentro (sockets abstractos y señales) y el puente MCP del turno.
   nexos-candado = py "nexos-candado";
+  # La red "local" de un conector (capacidades.ts): adentro, 127.0.0.1:<puerto> lleva al socket que abre el puente.
+  nexos-red-local = py "nexos-red-local";
   nexos-mcp-puente = py "nexos-mcp-puente";
   # El inicio de sesión de los motores sin terminal (M3): el panel lo corre en una seudoterminal (sesiones-motor.ts).
   nexos-pty = py "nexos-pty";
@@ -195,7 +197,7 @@ in {
       # (motores-a-pedido.ts; nexos-apply instalar unstable.claude-code o unstable.codex, a apps.json).
     ]) ++ lib.optional (pkgs ? mcp-nixos) pkgs.mcp-nixos
       ++ [ nexos-panel nexos-mcp nexos-apply nexos-snapshot nexos-inventario nexos-modelos nexos-panel-toggle nexos-sin-marco lanzador ajustesEscritorio nexos-icono
-           nexos-navegador navegadorEscritorio navegadorExo skillsNexos nexos-freno nexos-candado nexos-mcp-puente nexos-pty pkgs.bubblewrap ]
+           nexos-navegador navegadorEscritorio navegadorExo skillsNexos nexos-freno nexos-candado nexos-red-local nexos-mcp-puente nexos-pty pkgs.bubblewrap ]
       ++ appsPaquetes;
 
     # Sonido: PipeWire con la capa de pulse (wpctl, pamixer, pavucontrol).

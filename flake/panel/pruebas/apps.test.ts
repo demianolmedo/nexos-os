@@ -194,7 +194,8 @@ test("conectores para los motores, aislados (13.2, 13.3 y 13.8)", () => {
   const ap = cap.comandoAislado(prueba, casa, join(bin, "bwrap"));
   assert.ok(ap.args.join(" ").includes(`--tmpfs ${casa}`) && ap.args.includes("--unshare-net"));
   const bl = cap.comandoAislado(cap.porId("blender-mcp")!, casa, join(bin, "bwrap"));
-  assert.ok(bl.args.join(" ").includes(`--bind ${join(casa, "Documents")}`) && !bl.args.includes("--unshare-net") && !bl.args.includes("--tmpfs " + casa));
+  // Blender: red "local" quiere decir sin red salvo su puerto (capacidades-aisladas.test.ts lo prueba entero).
+  assert.ok(bl.args.join(" ").includes(`--bind ${join(casa, "Documents")}`) && bl.args.includes("--unshare-net"));
   // Lo configurado por fuera en Claude se ve como "de tu Claude".
   const claudeJson = join(raiz, "claude.json");
   writeFileSync(claudeJson, JSON.stringify({ mcpServers: { propio: {} }, projects: { "/x": { mcpServers: { otro: {}, nexos: {} } } } }));
