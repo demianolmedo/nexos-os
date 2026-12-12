@@ -2,7 +2,7 @@
 
 [English](ARCHITECTURE.md)
 
-> **Primera versión pública (v0.1.0-preview), todavía en pruebas.** Esta página describe el código de este repositorio. Cada pieza enlaza al archivo que la implementa. Las propiedades de seguridad y sus pruebas están en [SECURITY.es.md](SECURITY.es.md).
+> **Versión pública preliminar (v0.1.1-preview), todavía en pruebas.** Esta página describe el código de este repositorio. Cada pieza enlaza al archivo que la implementa. Las propiedades de seguridad y sus pruebas están en [SECURITY.es.md](SECURITY.es.md).
 
 NexOS es una configuración de NixOS (un flake) más un panel local que deja que agentes de IA manejen el escritorio cuando la persona lo pide. Todo está declarado en Nix: el sistema, los servicios, las pruebas y la ISO del instalador.
 

@@ -13,12 +13,12 @@
   <a href="https://sourceforge.net/projects/nexos-os/files/preview/"><img alt="Download the ISO" src="https://img.shields.io/badge/Download-F97316?style=for-the-badge&labelColor=0B1320"></a>
   <a href="https://nexos.agentesnexo.com"><img alt="Website" src="https://img.shields.io/badge/Website-1E3350?style=for-the-badge&labelColor=0B1320"></a>
   <a href="LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/Apache_2.0-1E3350?style=for-the-badge&labelColor=0B1320"></a>
-  <a href="https://github.com/demianolmedo/nexos-os/releases/tag/v0.1.0-preview"><img alt="Version 0.1.0-preview" src="https://img.shields.io/badge/v0.1.0--preview-1E3350?style=for-the-badge&labelColor=0B1320"></a>
+  <a href="https://github.com/demianolmedo/nexos-os/releases/tag/v0.1.1-preview"><img alt="Version 0.1.1-preview" src="https://img.shields.io/badge/v0.1.1--preview-1E3350?style=for-the-badge&labelColor=0B1320"></a>
   <a href="README.es.md"><img alt="Leer en español" src="https://img.shields.io/badge/Espa%C3%B1ol-1E3350?style=for-the-badge&labelColor=0B1320"></a>
 </p>
 
 > [!WARNING]
-> **First public preview (v0.1.0-preview), still in testing.** Try it in a virtual machine or on a spare computer first, and back up your data before installing next to another system. What is tested and what is not: [SECURITY.md](SECURITY.md#known-limitations).
+> **Public preview (v0.1.1-preview), still in testing.** Try it in a virtual machine or on a spare computer first, and back up your data before installing next to another system. What is tested and what is not: [SECURITY.md](SECURITY.md#known-limitations).
 
 <p align="center"><a href="SECURITY.md">Security</a> · <a href="ARCHITECTURE.md">Architecture</a> · <a href="TESTING.md">How to verify</a> · <a href="CONTRIBUTING.md">Contributing</a> · <a href="CHANGELOG.md">Changelog</a></p>
 <p align="center"><a href="https://github.com/demianolmedo/nexos-os/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/demianolmedo/nexos-os/actions/workflows/ci.yml/badge.svg?branch=main"></a> <a href="https://scorecard.dev/viewer/?uri=github.com/demianolmedo/nexos-os"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/demianolmedo/nexos-os/badge"></a></p>
@@ -133,16 +133,16 @@
   <tr><td>Boot</td><td>UEFI or BIOS</td></tr>
   <tr><td>Disk</td><td>32 GB, or 40 GB free next to Windows (UEFI)</td></tr>
   <tr><td>USB stick</td><td>16 GB</td></tr>
-  <tr><td>File</td><td><code>nexos-instalador-4bb0c99.iso</code> · 7,145,994,240 bytes</td></tr>
-  <tr><td>SHA-256</td><td><code>5f7bc9802e7baa6ee7781318151ae198eb0157708555653ee0a938d1fb813673</code></td></tr>
+  <tr><td>File</td><td><code>nexos-instalador-6a21c0e.iso</code> · 7,145,994,240 bytes</td></tr>
+  <tr><td>SHA-256</td><td><code>26bd7690b505627e7a49400efac73df30ea7a95fe210a7f227ee45bf7d93e5f9</code></td></tr>
 </table>
 
 Optional: verify the download (the result must match the SHA-256):
 
 ```
-sha256sum nexos-instalador-4bb0c99.iso                          # Linux
-shasum -a 256 nexos-instalador-4bb0c99.iso                     # macOS
-Get-FileHash nexos-instalador-4bb0c99.iso -Algorithm SHA256    # Windows (PowerShell)
+sha256sum nexos-instalador-6a21c0e.iso                          # Linux
+shasum -a 256 nexos-instalador-6a21c0e.iso                     # macOS
+Get-FileHash nexos-instalador-6a21c0e.iso -Algorithm SHA256    # Windows (PowerShell)
 ```
 
 </details>

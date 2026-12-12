@@ -18,7 +18,8 @@ Include the commit or ISO you tested, the steps to reproduce, and what an attack
 | Version | Supported |
 |---|---|
 | `main` | Yes: fixes land here first |
-| `v0.1.0-preview` (ISO built from commit `4bb0c99` of the private development repo) | Yes, as a preview: fixes ship in the next preview ISO, not as patches to this one |
+| `v0.1.1-preview` (ISO `nexos-instalador-6a21c0e.iso`, built from commit `6a21c0e` of this repository) | Yes, as a preview: fixes ship in the next preview ISO, not as patches to this one |
+| `v0.1.0-preview` (ISO `nexos-instalador-4bb0c99.iso`, built from the private development repo) | No: it has the old connector sandbox. Reinstall with `v0.1.1-preview` |
 
 ## Threat model
 
@@ -83,7 +84,7 @@ Found while preparing this document on 2026-12-11 and fixed in [`71a0516`](https
 | `casa: "solo_lectura"` left every dot folder of the home readable (engine sessions, SSH keys); `red: "local"` gave full network access | `solo_lectura` shows only the owner's visible folders, read-only; `local` removes the network and relays only the declared `127.0.0.1` ports ([`abrirRedLocal`](flake/panel/servidor/capacidades.ts), [`nexos-red-local.py`](flake/panel/scripts/nexos-red-local.py)); Blender declares its port 9876 | same |
 | The system flake VM test did not evaluate (the quotes in `-N ''`), so it had never run | Escaped in [`flake-sistema-vm.nix`](flake/flake-sistema-vm.nix); two assertions updated to accept the extra options `nexos-apply` passes to `nixos-rebuild`. It is now a check | `nix build ./flake#checks.x86_64-linux.flake-sistema`: 4 of 4 subtests green on 2026-12-11 |
 
-**The published ISO (`nexos-instalador-4bb0c99.iso`) still has the old connector sandbox.** The fix ships in the next ISO. Installed machines have no update channel yet: the signed update path (`nexos-apply traer`) is off by default because no signing keys are configured. Until the next ISO, the exposure only exists if you installed a connector (Blender or Firefox, which NexOS installs only when you accept their card); you can turn it off in Capacities, in the Agents app.
+**These fixes ship in the v0.1.1-preview ISO (`nexos-instalador-6a21c0e.iso`).** The previous ISO (`nexos-instalador-4bb0c99.iso`, v0.1.0-preview) still has the old connector sandbox; it stays on SourceForge only as the previous version. Installed machines have no update channel yet: the signed update path (`nexos-apply traer`) is off by default because no signing keys are configured. On machines installed from the v0.1.0-preview ISO, the exposure only exists if you installed a connector (Blender or Firefox, which NexOS installs only when you accept their card); you can turn it off in Capacities, in the Agents app.
 
 ## Verifying what you download
 

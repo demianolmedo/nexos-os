@@ -12,7 +12,7 @@ body:
     id: version
     attributes:
       label: NexOS version or ISO / Versión o ISO de NexOS
-      description: ISO file name (for example nexos-instalador-4bb0c99.iso) or commit. / Nombre de la ISO o commit.
+      description: ISO file name (for example nexos-instalador-6a21c0e.iso) or commit. / Nombre de la ISO o commit.
     validations:
       required: true
   - type: input

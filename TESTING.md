@@ -2,7 +2,7 @@
 
 [Español](TESTING.es.md)
 
-> **First public preview (v0.1.0-preview), still in testing.** Here is how to check the ISO you downloaded, run the tests, and rebuild the image yourself.
+> **Public preview (v0.1.1-preview), still in testing.** Here is how to check the ISO you downloaded, run the tests, and rebuild the image yourself.
 
 ## 1. Check the ISO you downloaded
 
@@ -10,18 +10,18 @@ The preview ISO is on [SourceForge](https://sourceforge.net/projects/nexos-os/fi
 
 | File | SHA-256 |
 |---|---|
-| `nexos-instalador-4bb0c99.iso` | `5f7bc9802e7baa6ee7781318151ae198eb0157708555653ee0a938d1fb813673` |
+| `nexos-instalador-6a21c0e.iso` | `26bd7690b505627e7a49400efac73df30ea7a95fe210a7f227ee45bf7d93e5f9` |
 
 ```sh
 # Linux
-sha256sum nexos-instalador-4bb0c99.iso
+sha256sum nexos-instalador-6a21c0e.iso
 # macOS
-shasum -a 256 nexos-instalador-4bb0c99.iso
+shasum -a 256 nexos-instalador-6a21c0e.iso
 # Windows (PowerShell)
-Get-FileHash .\nexos-instalador-4bb0c99.iso -Algorithm SHA256
+Get-FileHash .\nexos-instalador-6a21c0e.iso -Algorithm SHA256
 ```
 
-The result must match the table exactly. The same hash is published on the [website](https://nexos.agentesnexo.com), in the [release notes](https://github.com/demianolmedo/nexos-os/releases/tag/v0.1.0-preview) and in the `.sha256` file next to the ISO. If they differ, do not install it and tell us.
+The result must match the table exactly. The same hash is published on the [website](https://nexos.agentesnexo.com), in the [release notes](https://github.com/demianolmedo/nexos-os/releases/tag/v0.1.1-preview) and in the `.sha256` file next to the ISO. If they differ, do not install it and tell us.
 
 ## 2. What runs in CI
 
@@ -101,7 +101,7 @@ ls result/iso/
 
 All inputs (nixpkgs, nixos-unstable, nixos-generators and the [eco-nucleo](https://github.com/demianolmedo/eco-nucleo) core) are pinned in [`flake/flake.lock`](flake/flake.lock). Expect a large download and build (the ISO carries the full base system, nixpkgs sources and the factory local model, so it works without internet).
 
-**Reproducibility, not verified yet:** the published ISO was built from commit `4bb0c99` of the private development repository, with the same pinned inputs. The ISO built from this public repository carries this repository's commit in its file name and has not yet been compared bit for bit with the published one.
+**Reproducibility:** the published ISO (`nexos-instalador-6a21c0e.iso`) was built from commit `6a21c0e` of this public repository, from a clean clone, with `nix build ./flake#iso`. Building the ISO derivation a second time from the same commit gave the same SHA-256 (2026-12-12). In that second build the rest of the system came from the local Nix store, so a full rebuild on another machine has not been compared yet: if you do it, tell us the hash you get.
 
 ## 6. Try it in a VM
 

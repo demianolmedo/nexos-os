@@ -2,7 +2,7 @@
 
 [English](TESTING.md)
 
-> **Primera versión pública (v0.1.0-preview), todavía en pruebas.** Acá está cómo comprobar la ISO que descargaste, correr las pruebas y rearmar la imagen tú mismo.
+> **Versión pública preliminar (v0.1.1-preview), todavía en pruebas.** Acá está cómo comprobar la ISO que descargaste, correr las pruebas y rearmar la imagen tú mismo.
 
 ## 1. Comprueba la ISO que descargaste
 
@@ -10,18 +10,18 @@ La ISO preliminar está en [SourceForge](https://sourceforge.net/projects/nexos-
 
 | Archivo | SHA-256 |
 |---|---|
-| `nexos-instalador-4bb0c99.iso` | `5f7bc9802e7baa6ee7781318151ae198eb0157708555653ee0a938d1fb813673` |
+| `nexos-instalador-6a21c0e.iso` | `26bd7690b505627e7a49400efac73df30ea7a95fe210a7f227ee45bf7d93e5f9` |
 
 ```sh
 # Linux
-sha256sum nexos-instalador-4bb0c99.iso
+sha256sum nexos-instalador-6a21c0e.iso
 # macOS
-shasum -a 256 nexos-instalador-4bb0c99.iso
+shasum -a 256 nexos-instalador-6a21c0e.iso
 # Windows (PowerShell)
-Get-FileHash .\nexos-instalador-4bb0c99.iso -Algorithm SHA256
+Get-FileHash .\nexos-instalador-6a21c0e.iso -Algorithm SHA256
 ```
 
-El resultado tiene que ser idéntico al de la tabla. El mismo valor está en la [página](https://nexos.agentesnexo.com), en las [notas de la versión](https://github.com/demianolmedo/nexos-os/releases/tag/v0.1.0-preview) y en el archivo `.sha256` junto a la ISO. Si no coincide, no la instales y avísanos.
+El resultado tiene que ser idéntico al de la tabla. El mismo valor está en la [página](https://nexos.agentesnexo.com), en las [notas de la versión](https://github.com/demianolmedo/nexos-os/releases/tag/v0.1.1-preview) y en el archivo `.sha256` junto a la ISO. Si no coincide, no la instales y avísanos.
 
 ## 2. Qué corre en el CI
 
@@ -101,7 +101,7 @@ ls result/iso/
 
 Todas las entradas (nixpkgs, nixos-unstable, nixos-generators y el núcleo [eco-nucleo](https://github.com/demianolmedo/eco-nucleo)) están fijadas en [`flake/flake.lock`](flake/flake.lock). Cuenta con una descarga y una compilación grandes (la ISO lleva el sistema base completo, las fuentes de nixpkgs y el modelo local de fábrica, para instalar sin internet).
 
-**Reproducibilidad, todavía sin verificar:** la ISO publicada se armó desde el commit `4bb0c99` del repositorio privado de desarrollo, con las mismas entradas fijadas. La ISO que se arma desde este repositorio público lleva el commit de este repositorio en el nombre y todavía no se comparó bit a bit con la publicada.
+**Reproducibilidad:** la ISO publicada (`nexos-instalador-6a21c0e.iso`) se armó desde el commit `6a21c0e` de este repositorio público, en un clon limpio, con `nix build ./flake#iso`. Armar de nuevo la ISO desde el mismo commit dio el mismo SHA-256 (12-dic-2026). En esa segunda vez el resto del sistema salió de la tienda de Nix local, así que todavía no se comparó un armado completo en otra máquina: si lo haces, cuéntanos el valor que te da.
 
 ## 6. Pruébala en una VM
 

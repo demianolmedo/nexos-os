@@ -18,7 +18,8 @@ Incluye el commit o la ISO que probaste, los pasos para reproducirlo y qué gana
 | Versión | Soporte |
 |---|---|
 | `main` | Sí: los arreglos llegan primero acá |
-| `v0.1.0-preview` (ISO armada desde el commit `4bb0c99` del repo privado de desarrollo) | Sí, como versión preliminar: los arreglos salen en la próxima ISO preliminar, no como parches de esta |
+| `v0.1.1-preview` (ISO `nexos-instalador-6a21c0e.iso`, armada desde el commit `6a21c0e` de este repositorio) | Sí, como versión preliminar: los arreglos salen en la próxima ISO preliminar, no como parches de esta |
+| `v0.1.0-preview` (ISO `nexos-instalador-4bb0c99.iso`, armada desde el repo privado de desarrollo) | No: trae el aislamiento viejo de los conectores. Reinstala con `v0.1.1-preview` |
 
 ## Modelo de amenazas
 
@@ -83,7 +84,7 @@ Encontrado al preparar este documento el 11-dic-2026 y corregido en [`71a0516`](
 | `casa: "solo_lectura"` dejaba legibles todas las carpetas con punto de la casa (sesiones de motores, llaves SSH); `red: "local"` daba la red completa | `solo_lectura` muestra solo las carpetas visibles de la persona, de solo lectura; `local` quita la red y pasa solo los puertos de `127.0.0.1` declarados ([`abrirRedLocal`](flake/panel/servidor/capacidades.ts), [`nexos-red-local.py`](flake/panel/scripts/nexos-red-local.py)); Blender declara su puerto 9876 | las mismas |
 | La prueba en VM del flake del sistema no evaluaba (las comillas de `-N ''`), así que nunca había corrido | Escapadas en [`flake-sistema-vm.nix`](flake/flake-sistema-vm.nix); dos aserciones aceptan ahora las opciones que `nexos-apply` le suma a `nixos-rebuild`. Ya es un check | `nix build ./flake#checks.x86_64-linux.flake-sistema`: 4 de 4 subtests en verde el 11-dic-2026 |
 
-**La ISO publicada (`nexos-instalador-4bb0c99.iso`) todavía trae el aislamiento viejo de los conectores.** El arreglo sale en la próxima ISO. Los equipos ya instalados todavía no tienen un canal de actualización: el camino firmado (`nexos-apply traer`) viene apagado de fábrica porque no hay llaves de firma configuradas. Hasta la próxima ISO, el riesgo existe solo si instalaste un conector (Blender o Firefox, que NexOS instala solo cuando aceptas su tarjeta); puedes apagarlo en Capacidades, en la app Agentes.
+**Estos arreglos salen en la ISO v0.1.1-preview (`nexos-instalador-6a21c0e.iso`).** La ISO anterior (`nexos-instalador-4bb0c99.iso`, v0.1.0-preview) todavía trae el aislamiento viejo de los conectores; queda en SourceForge solo como versión anterior. Los equipos ya instalados todavía no tienen un canal de actualización: el camino firmado (`nexos-apply traer`) viene apagado de fábrica porque no hay llaves de firma configuradas. En los equipos instalados con la ISO v0.1.0-preview, el riesgo existe solo si instalaste un conector (Blender o Firefox, que NexOS instala solo cuando aceptas su tarjeta); puedes apagarlo en Capacidades, en la app Agentes.
 
 ## Cómo verificar lo que descargas
 
