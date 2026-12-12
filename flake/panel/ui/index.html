@@ -52,7 +52,7 @@
             </div>
           </div>
           <div class="bienvenida-fila">
-            <span id="bv-escucha-texto">Escucha con "Hola Nexo": apagada. Prendela si querés hablarle sin tocar nada.</span>
+            <span id="bv-escucha-texto">Escucha con "Hola Nexo": apagada. Préndela si quieres hablarle sin tocar nada.</span>
             <div class="segmentado" role="radiogroup" aria-label="Escucha con Hola Nexo" data-grupo="escucha">
               <button type="button" role="radio" data-escucha="apagada" aria-checked="true">Apagada</button>
               <button type="button" role="radio" data-escucha="automatica" aria-checked="false">Automática</button>
@@ -61,7 +61,7 @@
           </div>
           <p class="nota">La frase y tu voz se procesan en este equipo. A la nube va solo el texto del pedido, y solo con un motor de la nube.</p>
           <div class="bienvenida-pie">
-            <span class="nota">Lo cambiás cuando quieras en Más.</span>
+            <span class="nota">Lo cambias cuando quieras en Más.</span>
             <button type="button" id="bienvenida-listo" class="boton primario chico">Listo</button>
           </div>
         </section>
@@ -80,7 +80,7 @@
         </section>
         <div id="tarjeta-actual"></div>
         <div id="ejemplos" class="ejemplos">
-          <button type="button" class="ejemplo" data-ejemplo="Abrí el gestor de archivos">Abrí el gestor de archivos</button>
+          <button type="button" class="ejemplo" data-ejemplo="Abre el gestor de archivos">Abre el gestor de archivos</button>
           <button type="button" class="ejemplo" data-ejemplo="¿Cuánto disco me queda?">¿Cuánto disco me queda?</button>
         </div>
       </div>
@@ -138,7 +138,7 @@
             <canvas id="visor-lienzo" width="320" height="240" aria-label="Tu imagen en espejo con la mano dibujada"></canvas>
             <span class="visor-marco" aria-hidden="true"></span>
             <span id="visor-aviso" class="visor-aviso" role="status" aria-live="polite" hidden></span>
-            <button type="button" id="visor-pausa" class="visor-pausa" hidden>Pausado: tocá para seguir</button>
+            <button type="button" id="visor-pausa" class="visor-pausa" hidden>Pausado: toca para seguir</button>
             <figcaption>
               <span>Esta imagen no sale de tu equipo ni se guarda</span>
               <label class="interruptor-chico"><input type="checkbox" id="visor-solo-mano" role="switch"> Solo la mano</label>
@@ -160,7 +160,7 @@
           </div>
         </div>
         <div class="guia-lista">
-          <div class="guia-lista-cabecera"><span>Mostrá la palma quieta y después el gesto. Con el codo apoyado: no hace falta levantar el brazo.</span><span id="guia-contador" class="contador">0 de 7</span></div>
+          <div class="guia-lista-cabecera"><span>Muestra la palma quieta y después el gesto. Con el codo apoyado: no hace falta levantar el brazo.</span><span id="guia-contador" class="contador">0 de 7</span></div>
           <div id="guia-gestos" class="guia-gestos"></div>
         </div>
       </section>
@@ -182,13 +182,13 @@
       <div class="caja-envoltura">
         <div class="caja-fila">
           <label for="caja" class="solo-lector">Pedido para NexOS</label>
-          <textarea id="caja" rows="1" placeholder="Pedile algo a NexOS" enterkeyhint="send"></textarea>
+          <textarea id="caja" rows="1" placeholder="Pídele algo a NexOS" enterkeyhint="send"></textarea>
           <button type="button" id="motor-chip" class="motor-chip" aria-haspopup="true" aria-controls="contenido-motor" title="Motor que responde (un clic para cambiar)">
             <span class="punto-motor" aria-hidden="true"></span><span id="motor-fuera" class="motor-fuera" aria-hidden="true" hidden></span><span id="motor-nombre">Local</span>
           </button>
         </div>
       </div>
-      <button type="button" id="btn-mic" class="boton icono mic" aria-label="Micrófono: mantené apretado para hablar o tocá para dictar"></button>
+      <button type="button" id="btn-mic" class="boton icono mic" aria-label="Micrófono: mantén apretado para hablar o toca para dictar"></button>
       <button type="button" id="btn-mas" class="boton icono" aria-label="Más opciones" aria-haspopup="true" aria-controls="contenido-mas"></button>
     </form>
 

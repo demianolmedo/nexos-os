@@ -23,7 +23,7 @@ const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getEleme
 const esc = (t: unknown) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 const SECCIONES = ["voz", "gestos", "apariencia", "sistema"] as const;
 // La frase de "Oír": sin la palabra de la escucha, para que no se dispare con su propia voz.
-const FRASE_VOZ = "Así suena mi voz. Si la oís bien, quedó lista.";
+const FRASE_VOZ = "Así suena mi voz. Si la oyes bien, quedó lista.";
 
 const v = { token: "", lectura: "", d: null as Datos | null, seccion: "voz" as (typeof SECCIONES)[number], probando: false, reiniciando: false };
 let appsInstaladas: { id: string; nombre: string }[] = [];
@@ -52,7 +52,7 @@ async function clave(): Promise<boolean> {
 async function api<T>(ruta: string, cuerpo?: unknown): Promise<T> {
   const r = await fetch(ruta, { method: cuerpo === undefined ? "GET" : "POST", headers: { "X-Nexos-Token": v.token, ...(cuerpo !== undefined ? { "Content-Type": "application/json" } : {}) },
     body: cuerpo === undefined ? undefined : JSON.stringify(cuerpo) });
-  if (r.status === 401) throw new Error("La ventana perdió su clave (el panel se reinició). Cerrala y abrí Ajustes de NexOS de nuevo.");
+  if (r.status === 401) throw new Error("La ventana perdió su clave (el panel se reinició). Ciérrala y abre Ajustes de NexOS de nuevo.");
   const d = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error((d as { error?: string; texto?: string }).error ?? (d as { texto?: string }).texto ?? `HTTP ${r.status}`);
   return d as T;
@@ -163,7 +163,7 @@ function pintarGestos(): void {
     if (document.activeElement === campo) return;
     campo.hidden = at.tipo !== "app" && at.tipo !== "sitio";
     campo.disabled = !a.atajos;
-    campo.placeholder = at.tipo === "app" ? "Buscá la app" : "youtube.com";
+    campo.placeholder = at.tipo === "app" ? "Busca la app" : "youtube.com";
     campo.setAttribute("list", at.tipo === "app" ? "apps-instaladas" : "");
     campo.setAttribute("aria-label", at.tipo === "app" ? `App para ${sel.labels?.[0]?.textContent ?? "el atajo"}` : `Sitio para ${sel.labels?.[0]?.textContent ?? "el atajo"}`);
     campo.value = at.tipo === "app" ? (at.nombre ?? at.valor ?? "") : at.tipo === "sitio" ? (at.valor ?? "") : "";
@@ -185,7 +185,7 @@ function pintarVoz(): void {
 
 function pintarSonido(): void {
   const sinMic = v.d!.sonido.entrada === "Ninguno";
-  $("entrada-nombre").textContent = sinMic ? "No hay ninguno conectado. Conectá uno o elegilo con Cambiar." : v.d!.sonido.entrada;
+  $("entrada-nombre").textContent = sinMic ? "No hay ninguno conectado. Conecta uno o elígelo con Cambiar." : v.d!.sonido.entrada;
   $("fila-entrada").dataset.aviso = String(sinMic);
   $("salida-nombre").textContent = v.d!.sonido.salida === "Ninguna" ? "No hay ninguna conectada." : v.d!.sonido.salida;
 }
@@ -218,7 +218,7 @@ const ESTADO_AGENTES: Record<string, string> = {
 
 function pintarSistema(): void {
   const d = v.d!;
-  if (!v.reiniciando && !$("agentes-texto").dataset.resultado) $("agentes-texto").textContent = `${ESTADO_AGENTES[d.agentes?.estado] ?? ""} Si la isla o un agente dicen que el sistema de agentes no responde, reinicialo acá. Lo que se está instalando sigue.`;
+  if (!v.reiniciando && !$("agentes-texto").dataset.resultado) $("agentes-texto").textContent = `${ESTADO_AGENTES[d.agentes?.estado] ?? ""} Si la isla o un agente dicen que el sistema de agentes no responde, reinícialo acá. Lo que se está instalando sigue.`;
   $<HTMLButtonElement>("reiniciar-agentes").disabled = v.reiniciando || d.agentes?.estado === "sin_crear";
   $("modelos-texto").textContent = d.modelos ? d.modelos.texto : "Sin datos de los modelos (Ollama no contestó o está en otra máquina).";
 }
@@ -291,8 +291,8 @@ async function probarMicrofono(): Promise<void> {
   b.setAttribute("aria-busy", "true");
   delete t.dataset.resultado;
   let quedan = 10;
-  t.textContent = `Escuchando ${quedan} s: decí «Hola Nexo, ¿qué hora es?».`;
-  const reloj = window.setInterval(() => { quedan = Math.max(0, quedan - 1); t.textContent = quedan ? `Escuchando ${quedan} s: decí «Hola Nexo, ¿qué hora es?».` : "Revisando…"; }, 1000);
+  t.textContent = `Escuchando ${quedan} s: di «Hola Nexo, ¿qué hora es?».`;
+  const reloj = window.setInterval(() => { quedan = Math.max(0, quedan - 1); t.textContent = quedan ? `Escuchando ${quedan} s: di «Hola Nexo, ¿qué hora es?».` : "Revisando…"; }, 1000);
   try {
     const r = await api<{ ok: boolean; oyo: boolean; texto: string }>("/api/nexos-ajustes/probar", { segundos: 10 });
     t.textContent = r.texto;
@@ -461,7 +461,7 @@ function enlazar(): void {
     const n = sel.dataset.atajoTipo!;
     const campo = document.querySelector<HTMLInputElement>(`[data-atajo-valor="${n}"]`)!;
     // App o sitio: primero el campo; se guarda al elegir la app o escribir la dirección.
-    if (sel.value === "app" || sel.value === "sitio") { campo.value = ""; campo.hidden = false; campo.placeholder = sel.value === "app" ? "Buscá la app" : "youtube.com"; campo.setAttribute("list", sel.value === "app" ? "apps-instaladas" : ""); campo.focus(); return; }
+    if (sel.value === "app" || sel.value === "sitio") { campo.value = ""; campo.hidden = false; campo.placeholder = sel.value === "app" ? "Busca la app" : "youtube.com"; campo.setAttribute("list", sel.value === "app" ? "apps-instaladas" : ""); campo.focus(); return; }
     cambiarAtajo(n);
   }));
   document.querySelectorAll<HTMLInputElement>("[data-atajo-valor]").forEach((i) => i.addEventListener("change", () => cambiarAtajo(i.dataset.atajoValor!)));
@@ -481,7 +481,7 @@ enlazar();
 bloquear();
 elegirSeccion(new URLSearchParams(location.search).get("seccion") ?? "voz");
 void clave().then((ok) => {
-  if (!ok) { error("Abrí Ajustes de NexOS desde la isla (Más) o desde el menú de apps.", false); return; }
+  if (!ok) { error("Abre Ajustes de NexOS desde la isla (Más) o desde el menú de apps.", false); return; }
   conectar();
   void cargar();
 });

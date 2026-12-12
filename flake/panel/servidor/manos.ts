@@ -11,7 +11,7 @@
 // Y lo que no se abre: el diálogo de ejecutar y esas configuraciones, ni por abrir_app ni por un menú o un atajo (si
 // aparecen después de una acción del agente, se cierran). Abrir la terminal para la persona sigue andando.
 //
-// La persona sí escribe en una terminal cuando lo pide ELLA, directo en la isla ("escribí: ls -la", escrito o dictado):
+// La persona sí escribe en una terminal cuando lo pide ELLA, directo en la isla ("escribe: ls -la", escrito o dictado):
 // es su orden, sin motor ni agente de por medio (quien "persona", solo desde atenderDirecto de pedidos.ts). Lo demás de
 // la lista vale igual para ella.
 import { correr } from "./util.ts";
@@ -95,7 +95,7 @@ export function rechazo(motivo: string, que = "escribir ahí"): string {
   return `${NO_SE_PUDO}no puedo ${que}: ${motivo}. No lo intentes por otra vía; si hace falta, que lo haga la persona.`;
 }
 
-const SIN_FOCO = "no sé qué ventana tiene el foco, así que no escribo (podría ser una terminal). Probá de nuevo en un momento";
+const SIN_FOCO = "no sé qué ventana tiene el foco, así que no escribo (podría ser una terminal). Prueba de nuevo en un momento";
 
 // ---------- X: la ventana con el foco, la que está bajo el puntero y las nuevas ----------
 

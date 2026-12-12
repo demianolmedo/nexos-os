@@ -366,7 +366,7 @@ export async function ponerEnYoutube(texto: string, alPaso?: (l: string) => void
   const url = `https://www.youtube.com/results?search_query=${encodeURIComponent(texto)}`;
   // Se reusa una pestaña de YouTube que no tenga un video (la portada o una búsqueda): no se acumulan pestañas.
   const c0 = await conectar();
-  // También la pestaña del "poné" anterior (se guarda su id): poner otra canción no acumula pestañas.
+  // También la pestaña del "pon" anterior (se guarda su id): poner otra canción no acumula pestañas.
   let anterior = "";
   try { anterior = readFileSync(PESTAÑA_PONER(), "utf8").trim(); } catch { /* primera vez */ }
   const lista0 = c0 ? await pestañas(c0, false) : [];

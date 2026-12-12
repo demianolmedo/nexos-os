@@ -226,7 +226,7 @@ def principal(argv: list[str]) -> int:
 
     ob = objeto(a.objeto)
     if not ob:
-        return decir(False, f"no conozco el objeto «{a.objeto}»: {', '.join(sorted({v[1].lower() for v in OBJETOS.values()}))}. Para otra cosa, usá guion.")
+        return decir(False, f"no conozco el objeto «{a.objeto}»: {', '.join(sorted({v[1].lower() for v in OBJETOS.values()}))}. Para otra cosa, usa guion.")
     col = color(a.color) if a.color else None
     if a.color and not col:
         return decir(False, f"no conozco el color «{a.color}»: {', '.join(COLORES)} o un hexadecimal (#ff0000).")

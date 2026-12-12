@@ -223,7 +223,7 @@ test("35: soltar en cada franja: media pantalla izquierda, derecha o maximizada;
   await arrastrar((A.x + 0.03 * A.w - 620) / px, 0);
   let d = geometria(), m = REAL ? marco() : { l: 0, r: 0, t: 0, b: 0 };
   assert.ok(Math.abs(d.x - m.l - A.x) <= tol && Math.abs(d.w + m.l + m.r - A.w / 2) <= tol && Math.abs(d.h + m.t + m.b - A.h) <= tol, `izquierda ${JSON.stringify(d)}`);
-  assert.ok(isla.some((l) => l.linea === "Soltá para media pantalla izquierda"));
+  assert.ok(isla.some((l) => l.linea === "Suelta para media pantalla izquierda"));
 
   await reiniciarVentana();
   await arrastrar((A.x + 0.97 * A.w - 620) / px, 0);

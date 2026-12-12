@@ -1,4 +1,4 @@
-// La ventana que estaba activa antes de la isla (docs/control-de-apps-spec.md, sección 6): "escribí esto" escrito en la
+// La ventana que estaba activa antes de la isla (docs/control-de-apps-spec.md, sección 6): "escribe esto" escrito en la
 // caja, y cualquier herramienta que actúa sobre la ventana activa (teclado, app), van a esa ventana y no a la isla.
 // `xprop -spy` avisa cada cambio de ventana activa (un solo proceso, sin sondeo); se recuerda la última que no es la
 // isla. Si el espía no corre, se usa el apilado de X: la ventana normal de más arriba que no sea la isla.

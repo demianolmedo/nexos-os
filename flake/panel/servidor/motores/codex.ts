@@ -80,7 +80,7 @@ export const codex: Motor = {
     const logueado = s.codigo === 0 && !/not logged/i.test(texto);
     const e: EstadoMotor = logueado
       ? { ...base, instalado: true, sesion: true, estado: "listo", version, detalle: `Listo (${texto.split("\n")[0]}).` }
-      : { ...base, instalado: true, sesion: false, estado: "sin_sesion", version, detalle: "Sin sesión iniciada. Tocá Iniciar sesión: te da un enlace y un código para tu cuenta de ChatGPT." };
+      : { ...base, instalado: true, sesion: false, estado: "sin_sesion", version, detalle: "Sin sesión iniciada. Toca Iniciar sesión: te da un enlace y un código para tu cuenta de ChatGPT." };
     cache = { t: Date.now(), e };
     return e;
   },
@@ -88,7 +88,7 @@ export const codex: Motor = {
   async ejecutar({ texto, sesion, emitir, señal, agente, modelo, idPedido }: Ejecucion) {
     const est = await codex.estado();
     if (!est.instalado) { emitir({ tipo: "error", mensaje: est.detalle, causa: "no_instalado" }); return; }
-    if (!est.sesion) { emitir({ tipo: "error", mensaje: "Codex no tiene sesión iniciada. Tocá Iniciar sesión en el selector de motor.", causa: "sin_sesion" }); return; }
+    if (!est.sesion) { emitir({ tipo: "error", mensaje: "Codex no tiene sesión iniciada. Toca Iniciar sesión en el selector de motor.", causa: "sin_sesion" }); return; }
 
     const p = permitidasDelTurno(agente);
     // La jaula (jaula.ts): los servidores MCP del turno corren afuera y el motor los alcanza por el puente.

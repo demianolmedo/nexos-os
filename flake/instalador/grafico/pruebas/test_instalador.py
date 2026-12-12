@@ -180,7 +180,7 @@ class MemoriaYAvisos(unittest.TestCase):
         self.assertEqual(S.aviso_quieto(60), "")
         self.assertIn("3 minutos", S.aviso_quieto(200))
         self.assertIn("No apagues", S.aviso_quieto(200))
-        self.assertIn("Revisá el cable o el WiFi", S.aviso_quieto(25 * 60))
+        self.assertIn("Revisa el cable o el WiFi", S.aviso_quieto(25 * 60))
 
     def test_el_avance_cuenta_el_tiempo_sin_novedades(self):
         inst = S.Instalacion(S.EquipoSimulado(), "/x")
@@ -342,7 +342,7 @@ class BorrarDisco(unittest.TestCase):
 
     def test_la_confirmacion_de_otro_disco_no_sirve(self):
         errores, inst = self.empezar(huella=HUELLAS["/dev/nvme0n1"], confirmoBorrar=HUELLAS["/dev/nvme0n1"])
-        self.assertEqual(errores, ["El disco cambió desde que lo elegiste. Volvé a elegirlo."])
+        self.assertEqual(errores, ["El disco cambió desde que lo elegiste. Vuelve a elegirlo."])
         self.assertIsNone(inst.hilo)
 
     def test_el_medio_del_instalador_nunca(self):

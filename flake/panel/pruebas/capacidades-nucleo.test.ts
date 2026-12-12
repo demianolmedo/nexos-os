@@ -20,10 +20,10 @@ process.env.NEXOS_ESTADO = join(raiz, "estado");
 process.env.NEXOS_CATALOGO = join(raiz, "capacidades.json");
 process.env.XDG_RUNTIME_DIR = join(raiz, "rt");
 process.env.ECO_RAIZ = join(raiz, "nucleo");
-writeFileSync(join(sistemaSkills, "documentos", "SKILL.md"), "---\nname: documentos\ndescription: Crea y edita textos, planillas y presentaciones. Más texto.\nversion: 1.2\norigen: nexos\n---\nUsá `nexos-documento`.\n");
+writeFileSync(join(sistemaSkills, "documentos", "SKILL.md"), "---\nname: documentos\ndescription: Crea y edita textos, planillas y presentaciones. Más texto.\nversion: 1.2\norigen: nexos\n---\nUsa `nexos-documento`.\n");
 symlinkSync(join(sistemaSkills, "documentos"), join(casa, ".agents", "skills", "documentos"));
 // Una skill de la persona con una dirección y una ruta en la descripción: esos textos no pueden ir al núcleo.
-writeFileSync(join(casa, ".agents", "skills", "mi-receta", "SKILL.md"), "---\nname: mi-receta\ndescription: Guarda notas en /srv/notas y las sube a https://ejemplo.org avisando a @equipo.\n---\nMirá https://ejemplo.org\n");
+writeFileSync(join(casa, ".agents", "skills", "mi-receta", "SKILL.md"), "---\nname: mi-receta\ndescription: Guarda notas en /srv/notas y las sube a https://ejemplo.org avisando a @equipo.\n---\nMira https://ejemplo.org\n");
 writeFileSync(join(casa, ".claude.json"), JSON.stringify({ mcpServers: { "mi-servidor": { command: "/usr/bin/algo", env: { CLAVE: "secreta" } } } }));
 const cat = JSON.parse(readFileSync(new URL("../../catalogo/capacidades.json", import.meta.url), "utf8"));
 for (const e of cat.entradas) if (e.mcp) e.mcp.comando = join(bin, "blender-mcp");

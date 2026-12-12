@@ -47,10 +47,10 @@ async function achicarPanel(): Promise<void> {
 
 const ctx: Contexto = { confirmar: confirmarEnPanel, imagenAlModelo: true, antesDePantalla: achicarPanel };
 
-export const PANEL_NO_RESPONDE = "NO SE PUDO: el panel de NexOS no responde, así que no se puede pedir la confirmación; no se instaló ni se quitó nada. Decíselo a la persona; no lo intentes por otra vía.";
+export const PANEL_NO_RESPONDE = "NO SE PUDO: el panel de NexOS no responde, así que no se puede pedir la confirmación; no se instaló ni se quitó nada. Díselo a la persona; no lo intentes por otra vía.";
 /** M6 de la auditoría final: si el panel se cae o se reinicia con el pedido ya adentro, la instalación puede seguir (el
  *  panel la retoma al volver). No se le dice al agente que no se instaló nada. */
-export const NO_SE_SABE = "NO SE SABE si terminó: el panel de NexOS se reinició o dejó de responder con el cambio ya pedido, y el cambio puede seguir solo. Decíle a la persona que lo mire en Capacidades, en la app Agentes; no lo pidas de nuevo ni lo intentes por otra vía.";
+export const NO_SE_SABE = "NO SE SABE si terminó: el panel de NexOS se reinició o dejó de responder con el cambio ya pedido, y el cambio puede seguir solo. Dile a la persona que lo mire en Capacidades, en la app Agentes; no lo pidas de nuevo ni lo intentes por otra vía.";
 
 /** C3, una sola puerta: lo que cambia lo instalado corre en el panel, donde está la puerta del núcleo (vaPorElPanel). Si el
  *  panel no responde, no se corre acá: NO SE PUDO. Si se corta con el pedido adentro, NO SE SABE. */
@@ -95,7 +95,7 @@ async function atender(m: { id?: number | string; method?: string; params?: Reco
         protocolVersion: typeof params?.protocolVersion === "string" ? params.protocolVersion : "2025-06-18",
         capabilities: { tools: { listChanged: false } },
         serverInfo: { name: "nexos", version: "1.0.0" },
-        instructions: "Herramientas de NexOS: abrir sitios (abrir_url), lo que suena (medios), qué hay abierto (que_hay), el navegador por dentro (navegador), instalar y quitar apps (NixOS, reversible), abrir apps y archivos (abrir_app), los controles de cualquier ventana como texto (app), capacidades y conectores (conector), inventario, volumen, gestos y escucha «Hola Nexo» (apagar o pausar; prender lo confirma la persona), ventanas, mouse, teclado, captura de pantalla y pedir confirmación al usuario. Cada resultado empieza con HECHO: o NO SE PUDO: y el dato comprobado: solo decí que algo está hecho si dio HECHO.",
+        instructions: "Herramientas de NexOS: abrir sitios (abrir_url), lo que suena (medios), qué hay abierto (que_hay), el navegador por dentro (navegador), instalar y quitar apps (NixOS, reversible), abrir apps y archivos (abrir_app), los controles de cualquier ventana como texto (app), capacidades y conectores (conector), inventario, volumen, gestos y escucha «Hola Nexo» (apagar o pausar; prender lo confirma la persona), ventanas, mouse, teclado, captura de pantalla y pedir confirmación al usuario. Cada resultado empieza con HECHO: o NO SE PUDO: y el dato comprobado: solo di que algo está hecho si dio HECHO.",
       });
       return;
     case "ping":

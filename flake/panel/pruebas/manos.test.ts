@@ -233,7 +233,7 @@ test("la persona, con una orden suya directa, escribe en una terminal; lo demás
   assert.match(registro(), /NEXOS_MANOS_TERMINAL si/);
 });
 
-test("de punta a punta: «escribí: …» escrito en la isla escribe en la terminal; desde otro programa, un motor o un agente, no", async () => {
+test("de punta a punta: «escribe: …» escrito en la isla escribe en la terminal; desde otro programa, un motor o un agente, no", async () => {
   const pedidos = await import("../servidor/pedidos.ts");
   const terminado = async (id: string) => {
     for (let i = 0; i < 400; i++) {
@@ -245,7 +245,7 @@ test("de punta a punta: «escribí: …» escrito en la isla escribe en la termi
   };
   // La persona en la isla (clave de la ventana: deAfuera false): orden directa, sin motor.
   escritorio([PANEL, MOUSEPAD, TERMINAL], TERMINAL.id);
-  const p1 = await terminado(pedidos.encolar("escribí: ls -la", "local").id);
+  const p1 = await terminado(pedidos.encolar("escribe: ls -la", "local").id);
   assert.equal(p1.directo, true);
   assert.equal(p1.pasos[0]?.herramienta, "teclado");
   assert.equal(p1.pasos[0]?.estado, "hecho", JSON.stringify(p1.pasos[0]));
@@ -253,12 +253,12 @@ test("de punta a punta: «escribí: …» escrito en la isla escribe en la termi
   assert.match(registro(), /NEXOS_MANOS_TERMINAL no/);
   // Dictado (voz: true, también desde la isla): igual.
   escritorio([PANEL, MOUSEPAD, TERMINAL], TERMINAL.id);
-  const p2 = await terminado(pedidos.encolar("Escribí: cd Documentos", "local", true).id);
+  const p2 = await terminado(pedidos.encolar("Escribe: cd Documentos", "local", true).id);
   assert.equal(p2.pasos[0]?.estado, "hecho", JSON.stringify(p2.pasos[0]));
   assert.match(registro(), /nexos-app tipear --valor cd Documentos/);
   // La misma frase desde otro programa con la clave interna (deAfuera): la orden es directa, pero no es de la persona.
   escritorio([PANEL, MOUSEPAD, TERMINAL], TERMINAL.id);
-  const p3 = await terminado(pedidos.encolar("escribí: ls -la", "local", false, undefined, false, true).id);
+  const p3 = await terminado(pedidos.encolar("escribe: ls -la", "local", false, undefined, false, true).id);
   assert.equal(p3.pasos[0]?.estado, "fallo");
   assert.match(p3.pasos[0]?.salida ?? "", /es una terminal/);
   assert.doesNotMatch(registro(), /nexos-app tipear/);
@@ -270,12 +270,12 @@ test("de punta a punta: «escribí: …» escrito en la isla escribe en la termi
   } };
   try {
     escritorio([PANEL, MOUSEPAD, TERMINAL], TERMINAL.id);
-    const p4 = await terminado(pedidos.encolar("escribí ls en la terminal", "local", false, undefined, true).id);
+    const p4 = await terminado(pedidos.encolar("escribe ls en la terminal", "local", false, undefined, true).id);
     assert.equal(p4.directo, undefined);
     assert.match(p4.respuesta ?? "", /es una terminal/);
     // Un mensaje de la persona a otro agente (desde la app) nunca es directo: lo atiende su motor, y no escribe.
     escritorio([PANEL, MOUSEPAD, TERMINAL], TERMINAL.id);
-    const p5 = await terminado(pedidos.encolar("escribí: ls -la", "local", false, { agente: "investigador", de: "dueno", idMensaje: 901, instruccion: "Sos el investigador." }).id);
+    const p5 = await terminado(pedidos.encolar("escribe: ls -la", "local", false, { agente: "investigador", de: "dueno", idMensaje: 901, instruccion: "Eres el investigador." }).id);
     assert.equal(p5.directo, undefined);
     assert.match(p5.respuesta ?? "", /es una terminal/);
     assert.doesNotMatch(registro(), /nexos-app tipear/);

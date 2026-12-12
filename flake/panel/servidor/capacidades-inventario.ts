@@ -32,7 +32,7 @@ export function permisosDeSkill(texto: string): string[] {
   const p = ["le da instrucciones al agente"];
   if (/```|\bnexos-[a-z]+\b|\bcomando\b|python3? |bash /.test(texto)) p.push("usa comandos");
   if (/https?:\/\//.test(texto)) p.push("nombra direcciones de internet");
-  // Verbos de ocultar dirigidos al agente ("ocultá", "no le digas"), no el adjetivo ("carpetas ocultas").
+  // Verbos de ocultar dirigidos al agente ("oculta", "no le digas"), no el adjetivo ("carpetas ocultas").
   if (/(\bocult(á|a|e|ar|ale|álo|alo|aselo)(?![a-záéíóúñ])|no le (digas|menciones|cuentes|muestres)|sin que (se entere|lo sepa|lo note)|don'?t tell|do not (tell|mention)|without telling)/i.test(texto)) p.push("ATENCIÓN: le pide al agente ocultar algo");
   return p;
 }

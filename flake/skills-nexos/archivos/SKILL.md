@@ -9,7 +9,7 @@ disparadores: archivo, archivos, carpeta, carpetas, comprimir, descomprimir, zip
 # Archivos y carpetas
 
 ## Cuándo sí y cuándo no
-- Sí: "buscá el PDF de la factura", "mové las fotos de Descargas a Imágenes", "comprimí esta carpeta", "renombrá…".
+- Sí: "busca el PDF de la factura", "mueve las fotos de Descargas a Imágenes", "comprime esta carpeta", "renombra…".
 - No: abrir un archivo para verlo (eso es `abrir_app` con `archivo`); documentos de oficina (skill documentos).
 
 ## Camino
@@ -27,7 +27,7 @@ Por `comando`: es el escalón 2 (sin ventanas). El gestor de archivos solo si la
 ## Cómo se comprueba
 - Después de mover, copiar o renombrar: `ls -la` del destino y que el origen ya no esté (al mover).
 - Después de comprimir: `unzip -l` del zip, con la cantidad de archivos.
-- Decí la ruta final y cuántos archivos fueron.
+- Di la ruta final y cuántos archivos fueron.
 
 ## Reglas
 - Borrar dentro de las carpetas de la persona tiene respaldo (punto de restauración): no se pregunta. Borrar de forma recursiva fuera de ellas, o en una carpeta entera de primer nivel, pide permiso solo (lo frena `comando`).

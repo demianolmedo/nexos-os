@@ -129,7 +129,7 @@ export function pideVentana(metodo: string, ruta: string, cuerpo: Record<string,
 /** La revisión temprana, antes de leer el cuerpo: que la clave sea de este arranque, que la de lectura solo lea y que la
  *  de los motores no pase de lo suyo. */
 export function claveValida(tipo: Tipo | null, metodo: string, ruta = ""): { ok: boolean; codigo: number; error?: string } {
-  if (!tipo) return { ok: false, codigo: 401, error: "token inválido: el panel se reinició, reabrilo con Super+Espacio" };
+  if (!tipo) return { ok: false, codigo: 401, error: "token inválido: el panel se reinició, reábrelo con Super+Espacio" };
   if (tipo === "lectura" && metodo !== "GET") return { ok: false, codigo: 403, error: "esa clave solo sirve para leer" };
   if (tipo === "motor" && (metodo !== "POST" || !SOLO_MOTOR.includes(ruta))) return { ok: false, codigo: 403, error: "la clave de los motores solo sirve para el gancho de frenos y los conectores" };
   return { ok: true, codigo: 200 };

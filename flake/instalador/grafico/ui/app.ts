@@ -59,7 +59,7 @@ function atras(): void {
 }
 
 function validarPaso(paso: string): string[] {
-  if (paso === "nombre" && !$<HTMLInputElement>("nombre").value.trim()) return ["Escribí tu nombre."];
+  if (paso === "nombre" && !$<HTMLInputElement>("nombre").value.trim()) return ["Escribe tu nombre."];
   if (paso === "clave") {
     const c = $<HTMLInputElement>("clave").value;
     if (c.length < 6) return ["La contraseña tiene que tener al menos 6 caracteres."];
@@ -104,7 +104,7 @@ function pintarDiscos(): void {
     if (x.puedeLibre) {
       opciones.push(`<li><button type="button" class="opcion" role="radio" data-disco="${esc(x.path)}" data-modo="libre" aria-checked="${estado.disco === x.path && estado.modo === "libre"}">
         <span class="titulo">Al lado de ${x.windows ? "Windows" : "lo que ya hay"}, en el espacio libre (${esc(x.libreTexto)})</span>
-        <span class="detalle">${esc(x.modelo)}, ${esc(x.tamañoTexto)}. No se borra nada: al prender, elegís qué sistema arranca.</span></button></li>`);
+        <span class="detalle">${esc(x.modelo)}, ${esc(x.tamañoTexto)}. No se borra nada: al prender, eliges qué sistema arranca.</span></button></li>`);
     }
     opciones.push(`<li><button type="button" class="opcion" role="radio" data-disco="${esc(x.path)}" data-modo="todo" aria-checked="${estado.disco === x.path && estado.modo === "todo"}">
       <span class="titulo">Todo el disco: ${esc(x.modelo)} (${esc(x.tamañoTexto)})</span>
@@ -137,7 +137,7 @@ function elegirOpcion(b: HTMLElement): void {
 
 async function instalar(): Promise<void> {
   const x = estado.datos?.discos.find((y) => y.path === estado.disco);
-  if (!x) { errores(["Elegí dónde va NexOS."]); return; }
+  if (!x) { errores(["Elige dónde va NexOS."]); return; }
   const cuerpo = {
     idioma: $<HTMLSelectElement>("idioma").value, teclado: $<HTMLSelectElement>("teclado").value,
     nombre: $<HTMLInputElement>("nombre").value.trim(), clave: $<HTMLInputElement>("clave").value, clave2: $<HTMLInputElement>("clave2").value,

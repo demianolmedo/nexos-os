@@ -1,6 +1,6 @@
 // Control de cualquier app (docs/control-de-apps-spec.md). Lo del panel que no es una herramienta suelta:
 // - `app`: los controles de la ventana por la accesibilidad (escalón 3), con nexos-app (Python, AT-SPI);
-// - escribir en la ventana que estaba antes de la isla ("escribí esto", sección 6) y los atajos con comprobación;
+// - escribir en la ventana que estaba antes de la isla ("escribe esto", sección 6) y los atajos con comprobación;
 // - abrir un archivo con su app al final, una sola vez, y ofrecer instalar la app que falta con una sola pregunta (4.1).
 import { existsSync, statSync, readFileSync } from "node:fs";
 import { join, basename, extname } from "node:path";
@@ -98,9 +98,9 @@ export async function accionApp(a: Record<string, unknown>, ctx: Contexto, p: Pr
     const r = await nexosApp(["leer", ...base, ...(filtro ? ["--buscar", filtro] : []), ...(a.todo === true ? ["--todo"] : [])], ctx);
     return { ok: r.ok, texto: cortar(r.texto, 7000) };
   }
-  if (!["clic", "escribir", "menu", "elegir"].includes(accion)) return { ok: false, texto: `${NO_SE_PUDO}acción desconocida: ${txt(a.accion)}. Usá leer, clic, escribir, menu o elegir.` };
+  if (!["clic", "escribir", "menu", "elegir"].includes(accion)) return { ok: false, texto: `${NO_SE_PUDO}acción desconocida: ${txt(a.accion)}. Usa leer, clic, escribir, menu o elegir.` };
   if (accion !== "menu" && !sel.length) return { ok: false, texto: `${NO_SE_PUDO}falta n (el número según leer) o nombre (el del control).` };
-  if (await p.pendiente()) return { ok: false, texto: `${NO_SE_PUDO}la persona tiene una pregunta por contestar en la isla. Esperá su respuesta; no acciones controles mientras tanto.` };
+  if (await p.pendiente()) return { ok: false, texto: `${NO_SE_PUDO}la persona tiene una pregunta por contestar en la isla. Espera su respuesta; no acciones controles mientras tanto.` };
   // Las manos (manos.ts): ni la terminal, ni el diálogo de ejecutar, ni lo que crea atajos o lanzadores con una orden.
   const prohibida = await ventanaProhibida(ventana, accion === "escribir" ? "escribir" : "clic");
   if (prohibida) return { ok: false, texto: prohibida };
@@ -133,7 +133,7 @@ export async function accionApp(a: Record<string, unknown>, ctx: Contexto, p: Pr
       : activaAntes?.titulo !== activaDespues?.titulo ? `ahora está al frente «${activaDespues?.titulo ?? "?"}»` : "";
     return cambio
       ? { ok: true, texto: `${HECHO}hice clic con el mouse en «${r.nombre}» (no tenía acción): ${cambio}.` }
-      : { ok: false, texto: `${NO_SE_PUDO}hice clic con el mouse en «${r.nombre}» (no tenía acción) y no vi cambios en las ventanas. Leé de nuevo para ver.` };
+      : { ok: false, texto: `${NO_SE_PUDO}hice clic con el mouse en «${r.nombre}» (no tenía acción) y no vi cambios en las ventanas. Lee de nuevo para ver.` };
   }
   const cerrado = await cerrarLoQueNoSeAbre(antesIds);
   if (cerrado) return { ok: false, texto: cerrado };
@@ -165,12 +165,12 @@ async function frenoEscribirO(uso: "escribir" | "clic", t: string[]): Promise<st
   return m ? rechazo(`«${v.titulo || v.clase}» ${m}`, "accionar esa ventana") : null;
 }
 
-/** "Escribí esto" y teclado escribir: en la ventana que estaba antes de la isla, nunca en una contraseña, con tildes. */
+/** "Escribe esto" y teclado escribir: en la ventana que estaba antes de la isla, nunca en una contraseña, con tildes. */
 export async function escribirEnVentana(texto: string, ctx: Contexto, opciones: { enter?: boolean } = {}): Promise<ResultadoHerramienta> {
   if (!texto) return { ok: false, texto: `${NO_SE_PUDO}falta el texto.` };
   if (await pantallaBloqueada()) return { ok: false, texto: BLOQUEADA };
   const f = await asegurarFocoAjeno();
-  if (!f.id) return { ok: false, texto: `${NO_SE_PUDO}no hay ninguna ventana donde escribir (fuera de la isla). Abrí la app y pedímelo de nuevo.` };
+  if (!f.id) return { ok: false, texto: `${NO_SE_PUDO}no hay ninguna ventana donde escribir (fuera de la isla). Abre la app y pídemelo de nuevo.` };
   // Las manos (manos.ts): nunca en una terminal, el diálogo de ejecutar ni lo que corre órdenes. nexos-app lo vuelve a
   // mirar justo antes de escribir (la ventana pudo cambiar en el medio). La terminal, sí, si lo pidió la persona directo en
   // la isla (ctx.ordenDeLaPersona: solo lo pone atenderDirecto); lo que llega de un motor o de un agente, nunca.

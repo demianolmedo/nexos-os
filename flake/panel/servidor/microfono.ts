@@ -87,7 +87,7 @@ export async function iniciar(opciones: { automatico: boolean; emitir: Emitir; a
   p.stdout?.on("data", (d: Buffer) => {
     trozos.push(d);
     const nivel = rms(d);
-    // VirtualBox tarda hasta ~0,8 s en entregar señal: la ventana dice "Hablá" recién cuando llega el primer sonido.
+    // VirtualBox tarda hasta ~0,8 s en entregar señal: la ventana dice "Habla" recién cuando llega el primer sonido.
     if (!primerSonido && nivel > 30) { primerSonido = true; emitir({ tipo: "microfono", estado: "sonido" }); }
     const ahora = Date.now();
     const t = ahora - inicio;

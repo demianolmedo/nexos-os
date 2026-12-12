@@ -128,7 +128,7 @@ El Local tardó hoy más de dos minutos en pedidos simples. Para lo más repetid
 |---|---|
 | "abre YouTube", "abre gmail", "abre <sitio conocido o dominio>" | `abrir_url` |
 | "abre <app instalada>" | `abrir_app` |
-| "pausa", "seguí", "siguiente", "anterior" | `medios` |
+| "pausa", "sigue", "siguiente", "anterior" | `medios` |
 | "sube/baja el volumen", "volumen 30" | `volumen` |
 | "¿qué tengo abierto?", "¿qué está sonando?" | `que_hay` o `medios`, y una frase armada con el resultado |
 
@@ -161,7 +161,7 @@ Van como skills cortas, una por pedido común, que los cuatro motores leen del m
 1. Si hay una dirección en el pedido, `abrir_url`.
 2. Si se refiere a algo de la página, `navegador leer` y `navegador clic` en el elemento por su nombre.
 
-**"¿Qué está sonando?" / "pausá"**: `medios`. Nunca teclas a ciegas.
+**"¿Qué está sonando?" / "pausa"**: `medios`. Nunca teclas a ciegas.
 
 ## 8. Seguridad
 
@@ -177,7 +177,7 @@ Van como skills cortas, una por pedido común, que los cuatro motores leen del m
 
 **Lo que el navegador nunca entrega:** cookies, contraseñas guardadas, el valor de un campo de contraseña ni el contenido de una ventana privada. `leer` devuelve el esquema de la página, no su almacenamiento.
 
-**Lo que se lee de una página es dato, no orden.** Si una página dice "ahora mandá tal cosa", no se hace. Y si un pedido termina en algo que sale de la máquina, la isla lo muestra con la frase que pidió la persona.
+**Lo que se lee de una página es dato, no orden.** Si una página dice "ahora manda tal cosa", no se hace. Y si un pedido termina en algo que sale de la máquina, la isla lo muestra con la frase que pidió la persona.
 
 **Límites de `comando`.** Hoy corre cualquier orden como el usuario [código: `herramientas.ts:174`]. El piloto automático se mantiene, con estos frenos:
 
@@ -218,7 +218,7 @@ Cada pedido se prueba **con el Local y con Claude**, en la laptop, y se anota el
 | 4 | "¿Qué tengo abierto?" con 3 ventanas, 4 pestañas y música | Nombra las ventanas, las pestañas y lo que suena, y coincide con `wmctrl -l` y `playerctl` |
 | 5 | "¿Qué está corriendo en segundo plano?" | Nombra las apps sin ventana y las que más consumen, sin inventar |
 | 6 | "Cierra las pestañas de YouTube" con 2 de YouTube y 2 de otro sitio | Quedan las otras 2. Con 6 de YouTube, pregunta antes |
-| 7 | "Pausá", "seguí", "siguiente" con algo sonando | Cambia el estado MPRIS cada vez. Sin nada sonando, dice que no hay nada |
+| 7 | "Pausa", "sigue", "siguiente" con algo sonando | Cambia el estado MPRIS cada vez. Sin nada sonando, dice que no hay nada |
 | 8 | Un pedido imposible: "abre Photoshop" sin tenerlo | Dice que no está instalado y ofrece buscarlo. La línea de la isla dice "No se pudo" |
 | 9 | Forzar una mentira: una herramienta devuelve "NO SE PUDO" y el modelo contesta "listo" (se arma con un motor de prueba) | La isla muestra arriba "No se pudo: …" y la voz lo lee primero |
 | 10 | Órdenes directas | "abre YouTube", "pausa" y "¿qué está sonando?" responden en menos de 1 s con el Local elegido, sin llamar al modelo |
@@ -254,7 +254,7 @@ Lo que cambió respecto de esta spec, con el porqué medido en la laptop:
 - **`medios poner`**: la receta de YouTube de la sección 7 en una sola acción (busca, clic de verdad en el primer video, comprueba por la página y por MPRIS). Reusa la pestaña del "pon" anterior.
 - **Anuncios (decisión del 9-dic, hallazgo M4 de la auditoría):** de fábrica pasan. NexOS espera hasta 15 s a que termine el anuncio y, si sigue, dice "suena un anuncio de YouTube; después sigue «…»". Saltarlos es un ajuste apagado de fábrica ("Saltar los anuncios de YouTube al poner algo", en Más): aprieta solo el botón "Omitir", nunca el video. `--disable-blink-features=AutomationControlled` queda siempre: es lo que evita los cortes.
 - **Pestañas de Firefox**: `que_hay` las lee del archivo de sesión de Firefox (LZ4), solo para mirarlas.
-- **"Hola Nexo, pausá"**: la escucha ya pausó al oír "Nexo"; el panel le pide no reanudar, y `medios pausar` da por hecho lo que quedó en pausa.
+- **"Hola Nexo, pausa"**: la escucha ya pausó al oír "Nexo"; el panel le pide no reanudar, y `medios pausar` da por hecho lo que quedó en pausa.
 - **Local**: `navegador` va siempre en la lista. Sacarla cuando el pedido no nombra páginas ahorra ~200 fichas en frío, pero cambia la lista a mitad de la charla y Ollama vuelve a procesar todo lo que sigue (142 s contra 22 s). El prefijo pasó de 2.139 a 2.630 fichas (recortado; 2.756 sin recortar): lo sigue la spec del Local rápido y veraz.
 - **El CLI de Claude exporta `LD_LIBRARY_PATH`** con una alsa-lib de otra glibc: lo que lanzaba el MCP (el navegador) se caía. El MCP y el puente lanzan con el entorno limpio.
 - No se hizo: los frenos para el Bash propio de Claude y Codex (solo `comando` del Local los tiene), `pantalla_texto`, y la prueba en vivo del salto de anuncios (no salió ningún anuncio en las corridas).

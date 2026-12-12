@@ -127,7 +127,7 @@ export function corregirFinal(respuesta: string, pasos: PasoMinimo[], nombreDe: 
   const resueltoDespues = ultimoFallo >= 0 && pasos.slice(ultimoFallo + 1).some((s) => COMANDOS.test(s.herramienta) || ok(s));
   const mintioAbrir = dijoAbrio && !abrioAlgo && fallos.length > 0 && !resueltoDespues;
   // "Ya estaba instalado" es falso si lo dice de algo que se instaló en este pedido: la frase lo nombra, o no nombra nada
-  // y ningún paso dijo que algo ya estaba (en "instalá GIMP e Inkscape", "Inkscape ya estaba" puede ser verdad).
+  // y ningún paso dijo que algo ya estaba (en "instala GIMP e Inkscape", "Inkscape ya estaba" puede ser verdad).
   const recien = instalados.flatMap((s) => [nombre(s), nombreDe(nombre(s))]).filter(Boolean).map((n) => n.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase());
   const algoYaEstaba = de("instalar_app").some((s) => ok(s) && !instalados.includes(s));
   const yaRe = / (ya (estaba|esta|tenia|tenias|tiene) (\S+ )?(instalad|en el sistema)|el sistema ya tenia|ya lo tenias)/;

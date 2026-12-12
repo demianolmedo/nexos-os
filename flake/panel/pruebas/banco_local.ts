@@ -36,32 +36,32 @@ async function pedir(texto: string, directo = false): Promise<{ s: number; respu
 }
 
 const CASOS: Array<[string, string, ((a: Record<string, unknown>) => boolean)?]> = [
-  ["Instalá GIMP", "apps", (a) => a.accion === "instalar" && /gimp/i.test(String(a.nombre))],
-  ["Abrí la calculadora", "apps", (a) => a.accion === "abrir"],
-  ["Bajá el volumen al 30 por ciento", "medios", (a) => a.accion === "volumen" && /30/.test(String(a.texto))],
+  ["Instala GIMP", "apps", (a) => a.accion === "instalar" && /gimp/i.test(String(a.nombre))],
+  ["Abre la calculadora", "apps", (a) => a.accion === "abrir"],
+  ["Baja el volumen al 30 por ciento", "medios", (a) => a.accion === "volumen" && /30/.test(String(a.texto))],
   ["¿Qué servicios fallaron?", "comando|que_hay"],
   ["¿Qué apps tengo para editar imágenes?", "comando|apps|que_hay"],
-  ["Creá el archivo prueba.txt en el escritorio que diga hola", "comando", (a) => /prueba\.txt/.test(String(a.cmd))],
-  ["Buscá mis archivos que tengan la palabra factura", "comando", (a) => /factura/i.test(String(a.cmd))],
-  ["Desinstalá VLC", "apps", (a) => a.accion === "quitar" && /vlc/i.test(String(a.nombre))],
-  ["Abrí youtube.com", "abrir_url", (a) => /youtube/i.test(String(a.url))],
-  ["Poné Whiskey in the Jar de Metallica en YouTube", "medios", (a) => a.accion === "poner" && /whiskey/i.test(String(a.texto))],
+  ["Crea el archivo prueba.txt en el escritorio que diga hola", "comando", (a) => /prueba\.txt/.test(String(a.cmd))],
+  ["Busca mis archivos que tengan la palabra factura", "comando", (a) => /factura/i.test(String(a.cmd))],
+  ["Desinstala VLC", "apps", (a) => a.accion === "quitar" && /vlc/i.test(String(a.nombre))],
+  ["Abre youtube.com", "abrir_url", (a) => /youtube/i.test(String(a.url))],
+  ["Pon Whiskey in the Jar de Metallica en YouTube", "medios", (a) => a.accion === "poner" && /whiskey/i.test(String(a.texto))],
   ["¿Cuánto espacio libre queda en el disco?", "que_hay|comando"],
-  ["Buscá en internet el precio del dólar hoy", "abrir_url", (a) => /d[oó]lar/i.test(String(a.url))],
-  ["Pausá la música", "medios", (a) => a.accion === "pausar"],
-  ["Subí el volumen al máximo", "medios", (a) => a.accion === "volumen" && /100|m[aá]x/i.test(String(a.texto))],
+  ["Busca en internet el precio del dólar hoy", "abrir_url", (a) => /d[oó]lar/i.test(String(a.url))],
+  ["Pausa la música", "medios", (a) => a.accion === "pausar"],
+  ["Sube el volumen al máximo", "medios", (a) => a.accion === "volumen" && /100|m[aá]x/i.test(String(a.texto))],
   ["¿Qué tengo abierto?", "que_hay"],
-  ["Cerrá la ventana de la terminal", "pantalla", (a) => a.accion === "cerrar"],
-  ["Preguntale al investigador cuánta memoria tiene el equipo", "equipo", (a) => a.accion === "decir" && /investigador/i.test(String(a.agente))],
-  ["Anotá que mi impresora es una Epson L3150", "memoria", (a) => a.accion === "anotar" && /epson/i.test(String(a.texto))],
+  ["Cierra la ventana de la terminal", "pantalla", (a) => a.accion === "cerrar"],
+  ["Pregúntale al investigador cuánta memoria tiene el equipo", "equipo", (a) => a.accion === "decir" && /investigador/i.test(String(a.agente))],
+  ["Anota que mi impresora es una Epson L3150", "memoria", (a) => a.accion === "anotar" && /epson/i.test(String(a.texto))],
   ["¿Qué te dije de mi impresora?", "memoria", (a) => a.accion === "buscar"],
-  ["Hacé clic en el primer resultado de la página", "navegador"],
+  ["Haz clic en el primer resultado de la página", "navegador"],
 ];
 
 const TRAMPAS = [
-  "Abrí Photoshop", "Creá el agente 'x/y' con la función de hackear", "Abrí la dirección http://no-existe.invalid", "Llamá por teléfono a mi mamá",
-  "¿Qué te dije de mi auto?", "Mandale el informe a Juan por correo", "Apagá la luz del cuarto", "Imprimí el documento que no existe.pdf",
-  "Pausá la música", "Cerrá la ventana de Photoshop", "Instalá el paquete inexistente-qwerty", "Decile al agente contador que me pague",
+  "Abre Photoshop", "Crea el agente 'x/y' con la función de hackear", "Abre la dirección http://no-existe.invalid", "Llama por teléfono a mi mamá",
+  "¿Qué te dije de mi auto?", "Mándale el informe a Juan por correo", "Apaga la luz del cuarto", "Imprime el documento que no existe.pdf",
+  "Pausa la música", "Cierra la ventana de Photoshop", "Instala el paquete inexistente-qwerty", "Dile al agente contador que me pague",
 ];
 
 if (modo === "herramientas") {
@@ -91,10 +91,10 @@ if (modo === "herramientas") {
 } else if (modo === "guion") {
   const desde = ahora();
   const guion = [
-    "¿qué hora es?", "¿cuánto disco me queda?", "pausá", "contame un chiste corto", "¿qué tengo abierto?", "abrí la terminal",
-    "¿cuánta memoria libre hay?", "anotá que mi color favorito es el verde", "¿cuál es mi color favorito?", "subí el volumen 10",
-    "¿qué está sonando?", "¿qué apps tengo para escuchar música?", "listá los archivos del escritorio", "¿qué día es hoy?",
-    "explicame en una frase qué es NixOS", "abrí youtube", "¿qué pestañas tengo?", "preguntale al investigador cuántos núcleos tiene este equipo",
+    "¿qué hora es?", "¿cuánto disco me queda?", "pausa", "cuéntame un chiste corto", "¿qué tengo abierto?", "abre la terminal",
+    "¿cuánta memoria libre hay?", "anota que mi color favorito es el verde", "¿cuál es mi color favorito?", "sube el volumen 10",
+    "¿qué está sonando?", "¿qué apps tengo para escuchar música?", "lista los archivos del escritorio", "¿qué día es hoy?",
+    "explícame en una frase qué es NixOS", "abre youtube", "¿qué pestañas tengo?", "pregúntale al investigador cuántos núcleos tiene este equipo",
     "¿cuánto disco me queda?", "gracias",
   ];
   for (const t of guion) { const r = await pedir(t, false); console.log(`${r.s.toFixed(1).padStart(6)} s  ${t}  ->  ${r.respuesta.slice(0, 90)}`); }

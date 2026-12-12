@@ -41,7 +41,7 @@ export const AVISO_SIN_CIFRAR = "Sin cifrar: cualquiera en esa red puede leerlo.
  *  (revisarConDns) y otra vez en cada conexión. */
 export function revisarDireccion(texto: string): Revision {
   let url: URL;
-  try { url = new URL(texto.trim()); } catch { return { ok: false, error: "La dirección no es válida. Escribila completa, por ejemplo https://ia.empresa.com" }; }
+  try { url = new URL(texto.trim()); } catch { return { ok: false, error: "La dirección no es válida. Escríbela completa, por ejemplo https://ia.empresa.com" }; }
   if (url.protocol !== "https:" && url.protocol !== "http:") return { ok: false, error: "La dirección tiene que empezar con https:// (o http:// dentro de la red local)." };
   if (url.username || url.password) return { ok: false, error: "La dirección no puede llevar usuario ni clave: la clave va en su campo." };
   if (url.search || url.hash) return { ok: false, error: "La dirección no puede llevar parámetros (?…) ni #." };
@@ -134,9 +134,9 @@ export function explicarError(e: unknown): { falla: Falla; texto: string } {
   const c = String(err?.code ?? "");
   if (c === "NEXOS_HTTP_PUBLICO") return { falla: "direccion", texto: "Hacia una dirección pública solo con https." };
   if (/CERT|SELF_SIGNED|UNABLE_TO_VERIFY|ERR_TLS|DEPTH_ZERO|HOSTNAME|ALTNAME/i.test(c + " " + (err?.message ?? ""))) {
-    return { falla: "certificado", texto: "El certificado del servidor no es de confianza. Si la empresa usa uno propio, agregalo en «Certificado de la empresa»." };
+    return { falla: "certificado", texto: "El certificado del servidor no es de confianza. Si la empresa usa uno propio, agrégalo en «Certificado de la empresa»." };
   }
-  if (c === "ENOTFOUND" || c === "EAI_AGAIN") return { falla: "direccion", texto: "No encuentro esa dirección. Revisá el nombre del servidor." };
+  if (c === "ENOTFOUND" || c === "EAI_AGAIN") return { falla: "direccion", texto: "No encuentro esa dirección. Revisa el nombre del servidor." };
   if (c === "ECONNREFUSED") return { falla: "direccion", texto: "El servidor no acepta conexiones en esa dirección y puerto." };
   if (c === "ETIMEDOUT" || c === "ECONNRESET" || c === "EHOSTUNREACH" || c === "ENETUNREACH") return { falla: "conexion", texto: "No hay conexión con el servidor (no contesta o no se llega)." };
   return { falla: "otro", texto: `No se pudo conectar: ${String(err?.message ?? e).slice(0, 160)}` };

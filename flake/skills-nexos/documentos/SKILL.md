@@ -9,7 +9,7 @@ disparadores: word, docx, documento de word, excel, xlsx, planilla, hoja de calc
 # Documentos, planillas y presentaciones
 
 ## Cuándo sí y cuándo no
-- Sí: "creá un Word con…", "hacé una planilla con estos gastos y la suma", "armá una presentación", "pasalo a PDF", "leé este documento".
+- Sí: "crea un Word con…", "haz una planilla con estos gastos y la suma", "arma una presentación", "pásalo a PDF", "lee este documento".
 - No: editar algo que la persona tiene abierto y sin guardar (eso va por los controles: skill menus-y-dialogos). Nunca se escribe sobre un archivo abierto con cambios.
 
 ## Camino (escalera: por archivo primero)

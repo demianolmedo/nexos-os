@@ -131,14 +131,14 @@ export async function probarMicrofono(o: { segundos?: number; escuchaActiva: boo
     const m = /detecciones:\s*(\d+)/.exec(r.salida);
     if (r.codigo !== 0 || !m) return { ok: false, oyo: false, texto: "No se pudo abrir el micrófono para la prueba." };
     const oyo = Number(m[1]) > 0;
-    return { ok: true, oyo, texto: oyo ? "Te oí: la frase llegó bien." : "No oí la frase. Probá más cerca del equipo o subí la sensibilidad." };
+    return { ok: true, oyo, texto: oyo ? "Te oí: la frase llegó bien." : "No oí la frase. Prueba más cerca del equipo o sube la sensibilidad." };
   } finally {
     if (pauso) { try { unlinkSync(pausa); } catch { /* ya no estaba */ } }
     probando = false;
   }
 }
 
-// ---------- "Nexo, prendé la cámara" (criterio 27): apagar lo pide cualquiera; prender lo confirma la persona ----------
+// ---------- "Nexo, prende la cámara" (criterio 27): apagar lo pide cualquiera; prender lo confirma la persona ----------
 
 export const TARJETAS_PRENDER = {
   escucha: { accion: "Prender la escucha «Hola Nexo»", detalle: "Un pedido quiere prender el micrófono para oír «Hola Nexo». La frase y tu voz se procesan en este equipo." },

@@ -108,7 +108,7 @@ async function decidir(entradaCruda: string, motor: string, cgroup: string): Pro
       ? `Frenado por NexOS (${motivo}): no hay un pedido en curso para preguntarle a la persona. No lo intentes por otra vía.`
       : r.error
         ? `Frenado por NexOS (${motivo}) y ${r.error}. No lo intentes por otra vía.`
-        : `La persona no permitió esto (${motivo}). No lo intentes por otra vía; contale qué querías hacer.`,
+        : `La persona no permitió esto (${motivo}). No lo intentes por otra vía; cuéntale qué querías hacer.`,
   };
 }
 

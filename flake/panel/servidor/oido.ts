@@ -39,12 +39,12 @@ export function esEco(oido: string, hablado: string): boolean {
   return fila[pb.length] / pa.length >= 0.8;
 }
 
-const PARAR = new Set(["para", "parar", "pare", "cancela", "cancelar", "cancele", "detenete", "detente", "detene", "deten",
+const PARAR = new Set(["para", "parar", "pare", "cancela", "cancelar", "cancele", "detente", "detente", "detene", "deten",
   "basta", "stop", "alto", "frena", "frenar"]);
 const RELLENO_PARAR = new Set(["ya", "eso", "esto", "todo", "por", "favor", "porfa", "nexo", "ahi", "ahora", "el", "la", "lo",
   "pedido", "que", "estas", "haciendo", "de", "una", "vez"]);
 
-/** "Pará", "cancelá eso", "basta por favor": una orden de parar y nada más (spec de la voz, 3.4). "Pará la música" no. */
+/** "Para", "cancela eso", "basta por favor": una orden de parar y nada más (spec de la voz, 3.4). "Para la música" no. */
 export function esOrdenDeParar(pedido: string): boolean {
   const p = normalizar(pedido).split(" ").filter(Boolean);
   return p.length > 0 && PARAR.has(p[0]) && p.slice(1).every((w) => RELLENO_PARAR.has(w));
@@ -53,8 +53,8 @@ export function esOrdenDeParar(pedido: string): boolean {
 export type Decision =
   | { tipo: "eco" }          // era la voz de NexOS: se descarta y la voz sigue
   | { tipo: "descartado" }   // whisper no oyó "nexo": disparo en falso, lo que sonaba sigue
-  | { tipo: "parar" }        // "Hola Nexo, pará" con un pedido en curso: igual que el botón Parar
-  | { tipo: "callar" }       // "Hola Nexo, pará" mientras NexOS hablaba, sin pedido: solo se calla la voz (ya cortada)
+  | { tipo: "parar" }        // "Hola Nexo, para" con un pedido en curso: igual que el botón Parar
+  | { tipo: "callar" }       // "Hola Nexo, para" mientras NexOS hablaba, sin pedido: solo se calla la voz (ya cortada)
   | { tipo: "ocupado" }      // con un pedido en curso, cualquier otra orden: tono de ocupado y no se encola nada
   | { tipo: "pedido"; texto: string }
   | { tipo: "caja" };        // solo "Hola Nexo": la caja se abre escuchando
@@ -67,7 +67,7 @@ export function decidirOrden(texto: string, o: { hablado: string | null; pedidoE
   if (pedido && esOrdenDeParar(pedido)) {
     if (o.pedidoEnCurso) return { tipo: "parar" };
     if (o.hablado) return { tipo: "callar" };
-    // Sin pedido y con NexOS callado, "pará eso" o "stop" son para lo que suena: van como cualquier pedido (medios).
+    // Sin pedido y con NexOS callado, "para eso" o "stop" son para lo que suena: van como cualquier pedido (medios).
   }
   if (o.pedidoEnCurso) return { tipo: "ocupado" };
   return pedido ? { tipo: "pedido", texto: pedido } : { tipo: "caja" };

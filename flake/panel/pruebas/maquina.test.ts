@@ -283,7 +283,7 @@ test("el panel: Nexo recibe el bloque y queda en el historial; el segundo pedido
   assert.equal(buscarPorId(p2.id)?.maquina, undefined);
   // Lo nuevo para el investigador (un pedido desde Agentes llega como mensaje de la cola): sin bloque.
   writeFileSync(join(dir, `${dia(ahora)}.jsonl`), JSON.stringify({ t: Date.now(), tipo: "instalacion", que: "instalado a mano: cowsay (nix profile)", grav: "novedad" }) + "\n", { flag: "a" });
-  const p3 = pedidos.encolar("dueno → investigador: buscá precios de pasajes", "local", false, { agente: "investigador", de: "dueno", idMensaje: 7, instruccion: "Sos el investigador." });
+  const p3 = pedidos.encolar("dueno → investigador: busca precios de pasajes", "local", false, { agente: "investigador", de: "dueno", idMensaje: 7, instruccion: "Eres el investigador." });
   await hecho(p3.id);
   assert.equal(recibidos[2].agente, "investigador");
   assert.doesNotMatch(recibidos[2].texto, /\[máquina\]|cowsay|hello/);
@@ -327,23 +327,23 @@ test("TODO pedido queda en el hilo del núcleo: directos, con motor, fallas, per
       hacer = async (x) => { x.emitir({ tipo: "final", texto: "Hola." }); };
       ids.hecho.push((await terminado(pedidos.encolar("hola", "local", false, undefined, true).id)).id);
       hacer = async (x) => { x.emitir({ tipo: "error", mensaje: "el motor no respondió", causa: "otro" }); };
-      ids.fallo.push((await terminado(pedidos.encolar("contame algo", "local", false, undefined, true).id)).id);
+      ids.fallo.push((await terminado(pedidos.encolar("cuéntame algo", "local", false, undefined, true).id)).id);
       contestar = true;
       hacer = async (x) => { const ok = await x.confirmar("Mandar el correo", "a quien corresponde"); x.emitir({ tipo: "final", texto: ok ? "Lo mandé." : "No lo mandé." }); };
-      ids.permiso_si.push((await terminado(pedidos.encolar("mandá el correo", "local", false, undefined, true).id)).id);
+      ids.permiso_si.push((await terminado(pedidos.encolar("manda el correo", "local", false, undefined, true).id)).id);
       contestar = false;
-      ids.permiso_no.push((await terminado(pedidos.encolar("mandá el otro correo", "local", false, undefined, true).id)).id);
+      ids.permiso_no.push((await terminado(pedidos.encolar("manda el otro correo", "local", false, undefined, true).id)).id);
       // La tarjeta de una solicitud del núcleo (C3: instalar por una sola puerta) es del pedido que la pidió.
       hacer = async (x) => { pedidos.vincularSolicitud(`s${i}`); const ok = await pedidos.pedirConfirmacion(`solicitud-s${i}`, "Instalar cowsay", "Lo pidió: nexo."); x.emitir({ tipo: "final", texto: ok ? "Instalé cowsay." : "No instalé cowsay: dijiste que ahora no." }); };
-      ids.solicitud_no.push((await terminado(pedidos.encolar("instalá cowsay", "local", false, undefined, true).id)).id);
+      ids.solicitud_no.push((await terminado(pedidos.encolar("instala cowsay", "local", false, undefined, true).id)).id);
       contestar = true;
       hacer = (x) => new Promise((ok) => { x.señal.addEventListener("abort", () => ok(), { once: true }); setTimeout(() => pedidos.parar(), 30); });
-      ids.cancelado.push((await terminado(pedidos.encolar("hacé algo largo", "local", false, undefined, true).id)).id);
+      ids.cancelado.push((await terminado(pedidos.encolar("haz algo largo", "local", false, undefined, true).id)).id);
       hacer = async (x) => { x.emitir({ tipo: "final", texto: "Hola." }); };
       ids.voz.push((await terminado(pedidos.encolar("hola por voz", "local", true, undefined, true).id)).id);
       ids.terminal.push((await terminado(pedidos.encolar("hola de otro programa", "local", false, undefined, true, true).id)).id);
-      ids.app.push((await terminado(pedidos.encolar("dueno → investigador: buscá algo", "local", false, { agente: "investigador", de: "dueno", idMensaje: 100 + i, instruccion: "Sos el investigador." }).id)).id);
-      ids.agente.push((await terminado(pedidos.encolar("nexo → investigador: buscá otra cosa", "local", false, { agente: "investigador", de: "nexo", idMensaje: 200 + i, instruccion: "Sos el investigador." }).id)).id);
+      ids.app.push((await terminado(pedidos.encolar("dueno → investigador: busca algo", "local", false, { agente: "investigador", de: "dueno", idMensaje: 100 + i, instruccion: "Eres el investigador." }).id)).id);
+      ids.agente.push((await terminado(pedidos.encolar("nexo → investigador: busca otra cosa", "local", false, { agente: "investigador", de: "nexo", idMensaje: 200 + i, instruccion: "Eres el investigador." }).id)).id);
     }
     const todos = Object.values(ids).flat();
     for (let i = 0; i < 200 && new Set(turnosAnotados().map((t) => t.d.id)).size < todos.length; i++) await new Promise((ok) => setTimeout(ok, 25));

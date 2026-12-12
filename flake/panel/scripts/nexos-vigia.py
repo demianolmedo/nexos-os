@@ -1017,7 +1017,7 @@ class Vigia:
         self.memoria_t = t
         self.evento("memoria", que, "aviso", t=t, de=ident, prog=proc or None, mem_libre_mb=_memoria_libre_mb() if ahora_ms() - t < 120_000 else None)
         self.abrir_pendiente("memoria", "memoria", que, "aviso", t=t,
-                             aviso=f"Faltó memoria y el sistema cerró {proc or 'un programa'}. Detalle: preguntale a Nexo «¿qué pasó?».")
+                             aviso=f"Faltó memoria y el sistema cerró {proc or 'un programa'}. Detalle: pregúntale a Nexo «¿qué pasó?».")
 
     # ----- USB, discos y enchufe -----
 
@@ -1500,7 +1500,7 @@ class Vigia:
                                 clave=f"bateria|{umbral}")
         if nivel <= 10 and not enchufado:
             self.abrir_pendiente("bateria", "bateria", f"batería al {nivel} % sin enchufe", "aviso", contar=False,
-                                 aviso=f"La batería está al {nivel} %. Enchufá el cargador.")
+                                 aviso=f"La batería está al {nivel} %. Enchufa el cargador.")
         elif "bateria" in self.pendientes.d and (enchufado or nivel > 15):
             self.cerrar_pendiente("bateria", "batería: " + ("enchufada" if enchufado else f"al {nivel} %") + ", resuelto")
 
@@ -1537,7 +1537,7 @@ class Vigia:
                     p["avisado"] = True
                     p["nivel"] = "rojo"
                     self.pendientes.guardar()
-                    self.avisos.pedir(clave, f"Se cayó {unidad} y no volvió solo. Detalle: preguntale a Nexo «¿qué pasó?».")
+                    self.avisos.pedir(clave, f"Se cayó {unidad} y no volvió solo. Detalle: pregúntale a Nexo «¿qué pasó?».")
             elif p["tipo"] == "memoria" and (ahora - p.get("ultima", ahora)) > 600_000:
                 self.cerrar_pendiente(clave, "falta de memoria: 10 minutos sin otro cierre, resuelto")
             elif p["tipo"] == "cierre" and (ahora - p.get("ultima", ahora)) > 1_800_000:

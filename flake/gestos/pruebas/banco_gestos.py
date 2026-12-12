@@ -80,7 +80,7 @@ def main() -> int:
     ap.add_argument("--intentos", type=int, default=10)
     ap.add_argument("--minutos", type=float, default=4.0)
     a = ap.parse_args()
-    # "Mostrame la guía" lo puede pedir un programa; la isla la abre y le avisa al panel con su propia clave.
+    # "Muéstrame la guía" lo puede pedir un programa; la isla la abre y le avisa al panel con su propia clave.
     estado = api("/api/gestos", {"accion": "guia_mostrar", "gesto": a.prueba})
     try:
         # Sin isla a la vista (una prueba en otra máquina) se abre acá. Con las claves separadas (rama frenos) esto lo

@@ -98,7 +98,7 @@ export const claude: Motor = {
     } catch { /* salida no JSON */ }
     const e: EstadoMotor = logueado
       ? { ...base, instalado: true, sesion: true, estado: "listo", version, detalle: `Listo (${metodo || "sesión iniciada"}).` }
-      : { ...base, instalado: true, sesion: false, estado: "sin_sesion", version, detalle: "Sin sesión iniciada. Tocá Iniciar sesión: se abre el inicio de sesión de Anthropic en el navegador (plan de Claude)." };
+      : { ...base, instalado: true, sesion: false, estado: "sin_sesion", version, detalle: "Sin sesión iniciada. Toca Iniciar sesión: se abre el inicio de sesión de Anthropic en el navegador (plan de Claude)." };
     cache = { t: Date.now(), e };
     return e;
   },
@@ -106,7 +106,7 @@ export const claude: Motor = {
   async ejecutar({ texto, sesion, emitir, señal, agente, modelo, idPedido }: Ejecucion) {
     const est = await claude.estado();
     if (!est.instalado) { emitir({ tipo: "error", mensaje: est.detalle, causa: "no_instalado" }); return; }
-    if (!est.sesion) { emitir({ tipo: "error", mensaje: "Claude no tiene sesión iniciada. Tocá Iniciar sesión en el selector de motor.", causa: "sin_sesion" }); return; }
+    if (!est.sesion) { emitir({ tipo: "error", mensaje: "Claude no tiene sesión iniciada. Toca Iniciar sesión en el selector de motor.", causa: "sin_sesion" }); return; }
 
     // Modo NO bare, a propósito: la doc oficial (code.claude.com/docs/en/headless.md) avisa que `--bare`
     // "will become the default for -p in a future release" y que bare "doesn't use your subscription login".

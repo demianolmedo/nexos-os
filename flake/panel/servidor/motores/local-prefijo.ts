@@ -56,12 +56,12 @@ function carpetas(): string {
 /** Las instrucciones del Local: fijas y cortas. Lo que no se toca (credenciales, sesiones, puntos de restauración) no hace
  *  falta decirlo acá: los frenos de "comando" lo preguntan (control.ts, frenoComando). */
 export function instrucciones(): string {
-  return `Sos el agente de NexOS (NixOS con XFCE): hacés lo que pide la persona con las herramientas y contestás en castellano, en una o dos frases, sin emojis.
+  return `Eres el agente de NexOS (NixOS con XFCE): haces lo que pide la persona con las herramientas y contestas en castellano, en una o dos frases, sin emojis.
 - La herramienta más específica; comando solo si no hay otra. Usuario ${userInfo().username}; carpetas: ${carpetas()}.
 - Instalar o quitar: solo apps; nunca pacman, apt, nix-env ni sudo.
 - Lo que sale del equipo o no tiene vuelta lo pregunta el sistema; si la persona dice que no, no insistas.
-- Charla o preguntas generales: sin herramientas. memoria: buscar lo que te dijo, anotar si pide recordar. leer_skill si no sabés cómo. Lo previo a "Pedido:" es del sistema.
-- Decís que algo está hecho solo si la herramienta devolvió HECHO; si devolvió NO SE PUDO, decís qué falló.`;
+- Charla o preguntas generales: sin herramientas. memoria: buscar lo que te dijo, anotar si pide recordar. leer_skill si no sabes cómo. Lo previo a "Pedido:" es del sistema.
+- Dices que algo está hecho solo si la herramienta devolvió HECHO; si devolvió NO SE PUDO, dices qué falló.`;
 }
 
 /** Huella del prefijo (instrucciones, herramientas y opciones del modelo): si cambia entre el precalentado y un pedido,
@@ -94,7 +94,7 @@ function esAppInstalada(n: string): boolean {
   return !!q && leerInventario().apps.some((x) => [x.nombre, x.nombre_es, x.generico, x.id].some((v) => v && normalizar(v) === q));
 }
 
-/** "subí el volumen 10" es relativo; "al 30 %", "al máximo" o "en 50" no (banco del Local del 10-dic: lo dejaba en 10 %). */
+/** "sube el volumen 10" es relativo; "al 30 %", "al máximo" o "en 50" no (banco del Local del 10-dic: lo dejaba en 10 %). */
 export function volumenRelativo(pedido: string): 1 | -1 | 0 {
   const t = normalizar(pedido);
   if (!/volumen|sonido|fuerte|bajito/.test(t) || /\b(al?|en)\s+\d{1,3}\b|maxim|minim|\bpor ?ciento\b.*\bal\b/.test(t)) return 0;
@@ -104,15 +104,15 @@ export function volumenRelativo(pedido: string): 1 | -1 | 0 {
 }
 
 /** ¿El pedido pregunta por un dato del equipo? "disco", "memoria", "bateria", "red" o "". Lo que la persona dijo antes
- *  ("¿te acordás de la batería que te dije?") no es un dato del equipo: va a la memoria. */
+ *  ("¿te acuerdas de la batería que te dije?") no es un dato del equipo: va a la memoria. */
 export function datoDelEquipo(pedido: string): "disco" | "memoria" | "bateria" | "red" | "" {
   const t = normalizar(pedido);
   const recuerdo = /\b(te dije|te conte|me dijiste|acord|record|anot|guard)\w*/.test(t);
   if (!recuerdo && /\b(bateria|cargando|enchufad[oa])\b/.test(t)) return "bateria";
-  // "¿Estoy conectado a internet?" sí; "conectate al wifi de casa" o "buscá en internet X" no son una pregunta por el dato.
+  // "¿Estoy conectado a internet?" sí; "conéctate al wifi de casa" o "busca en internet X" no son una pregunta por el dato.
   if (!recuerdo && (/\b(internet|wifi|conexion)\b/.test(t) || /\bestoy conectad[oa]\b/.test(t))
     && !/\b(busc|googl|averigu|abr|precio|noticia|desconect|activ|apag|prend|cambi|olvid)\w*/.test(t) && !/\bconecta(te|r|lo|me)?\b/.test(t)) return "red";
-  // "¿Te acordás qué disco te dije que me gustaba?" es la memoria o música, no el disco del equipo (revisión de Fable).
+  // "¿Te acuerdas qué disco te dije que me gustaba?" es la memoria o música, no el disco del equipo (revisión de Fable).
   if (/\b(disco|espacio libre|almacenamiento)\b/.test(t) && !/\b(archivo|carpeta|copi|mov|borr)\w*/.test(t) && !/\b(te dije|anot|record|acord|comun|musica|cancion|album|banda|escuch)\w*/.test(t)) return "disco";
   if (/\b(memoria|ram)\b/.test(t) && /\b(libre|queda|hay|tengo|cuanta|usada|uso)\b/.test(t) && !/\b(te dije|anot|record|acord|comun)\w*/.test(t)) return "memoria";
   return "";
@@ -130,7 +130,7 @@ export function loQuePaso(pedido: string): ReturnType<typeof quePasoDirecto> | n
   return null;
 }
 
-// Lo que un modelo chico intenta para instalar o quitar con un gestor de paquetes (laptop, 10-dic: "quitá cowsay" probó
+// Lo que un modelo chico intenta para instalar o quitar con un gestor de paquetes (laptop, 10-dic: "quita cowsay" probó
 // pacman, nix-env y nix profile): va a la herramienta de verdad, que pide la tarjeta. El nombre es lo último que no es
 // una opción.
 const GESTOR = /^\s*(?:sudo\s+(?:-\S+\s+)*)?(?:pacman|yay|paru|apt(?:-get)?|aptitude|dnf|yum|zypper|apk|emerge|snap|flatpak|brew|nix-env|nix(?:-|\s+)profile|nix-profile)\b(.*)$/;
@@ -148,10 +148,10 @@ export function gestorDePaquetes(cmd: string): { accion: "instalar" | "quitar" |
   return { accion: quita ? "quitar" : busca ? "buscar" : "instalar", nombre: programa };
 }
 
-/** "Buscá en internet X" / "googleá X" / "buscá en la web X": lo que hay que buscar, o null. */
+/** "Busca en internet X" / "googlea X" / "busca en la web X": lo que hay que buscar, o null. */
 export function buscaEnInternet(pedido: string): string | null {
   const t = pedido.trim();
-  // Sin \b después del verbo: "buscá" termina en una letra con tilde, que para \w no es letra.
+  // Sin \b después del verbo: "buscá" (con voseo) termina en una letra con tilde, que para \w no es letra.
   const m = /(?:^|\s)(?:busc\S*|googl\S*|averigu\S*)\s+(?:en\s+(?:internet|google|la\s+web|l[ií]nea)\s+)?(.*)$/i.exec(t);
   if (!m || !/\b(internet|google|la web|en l[ií]nea|googl)/i.test(t)) return null;
   const q = m[1].replace(/\b(en\s+(?:internet|google|la\s+web|l[ií]nea))\b/i, "").replace(/[.?!¿¡]+$/g, "").trim();
@@ -169,7 +169,7 @@ export function traducir(nombre: string, args: Record<string, unknown>, pedido =
       if (accion === "buscar") return { tipo: "herramienta", nombre: "buscar_paquete", args: { texto: n } };
       // Una ruta es un archivo: se abre con su app, una vez, al final (control de apps, 4.1).
       if (/^[~/]/.test(n.trim()) || /\.(docx?|xlsx?|pptx?|odt|ods|odp|rtf|pdf|txt|md|csv|png|jpe?g|webp|gif|svg|blend|xcf|mp3|mp4|mkv|zip)$/i.test(n.trim())) return { tipo: "herramienta", nombre: "abrir_app", args: { archivo: n.trim() } };
-      // "Abrí youtube": un sitio conocido que no es una app instalada va al navegador (banco del 10-dic: sin segunda
+      // "Abre youtube": un sitio conocido que no es una app instalada va al navegador (banco del 10-dic: sin segunda
       // vuelta, el "no es una app" quedaba como respuesta).
       if (n.trim() && !esAppInstalada(n) && resolverUrl(n)) return { tipo: "herramienta", nombre: "abrir_url", args: { url: n.trim(), busqueda: false } };
       return { tipo: "herramienta", nombre: "abrir_app", args: { nombre: n } };
@@ -185,7 +185,7 @@ export function traducir(nombre: string, args: Record<string, unknown>, pedido =
     }
     case "medios": {
       const accion = txt(a.accion).toLowerCase();
-      // "reproducir" con un título es poner eso (banco del 10-dic: "Poné Whiskey in the Jar" llegaba como reproducir).
+      // "reproducir" con un título es poner eso (banco del 10-dic: "Pon Whiskey in the Jar" llegaba como reproducir).
       if (accion === "reproducir" && txt(a.texto).trim()) return { tipo: "herramienta", nombre: "medios", args: { ...a, accion: "poner" } };
       if (accion !== "volumen") return { tipo: "herramienta", nombre: "medios", args: a };
       const t = normalizar(txt(a.texto ?? a.nivel));
@@ -233,7 +233,7 @@ export function traducir(nombre: string, args: Record<string, unknown>, pedido =
     }
     case "decirle_a": return { tipo: "eco", nombre: "decirle_a", args: a };
     case "comando": {
-      // "Buscá en internet …" que el modelo resuelve con curl a una página cualquiera: va al navegador con la búsqueda
+      // "Busca en internet …" que el modelo resuelve con curl a una página cualquiera: va al navegador con la búsqueda
       // (banco del 10-dic, criterio 12: "el precio del dólar" bajaba un artículo de la BBC).
       const cmd = txt(a.cmd ?? a.command);
       const q = buscaEnInternet(pedido);

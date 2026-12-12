@@ -240,7 +240,7 @@ export function skillsDelTurno(trabajo: string, p: Permitidas): string[] {
   return prepararSkillsDelTurno(trabajo, p.skills, join(homedir(), ".agents", "skills"), sistema);
 }
 
-/** "No lo tenés": el texto para la herramienta cuando el agente pide algo que no le dieron. */
+/** "No lo tienes": el texto para la herramienta cuando el agente pide algo que no le dieron. */
 export function noLoTiene(p: Permitidas, que: string): string {
   return `NO SE PUDO: ${p.agente} no tiene ${que}. Se lo da la persona en Agentes > Capacidades ("Dar a…").`;
 }

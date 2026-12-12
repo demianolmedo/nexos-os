@@ -1,7 +1,7 @@
 // Pruebas sin pantalla de "Ajustes de NexOS" y de "Más" de la isla (docs/ecosistema-isla-agentes-spec.md, sección 4b,
 // criterios 20 a 28), con una casa, un estado y programas de mentira (wpctl, nexos-oido) en el PATH: qué queda en la
 // isla y qué en Ajustes, un solo valor, la prueba del micrófono sin guardar audio, los dispositivos del sistema, la
-// cancelación de eco sin interruptor, "Nexo, apagá la escucha" y "prendé la cámara" con la tarjeta, y que nada se perdió.
+// cancelación de eco sin interruptor, "Nexo, apaga la escucha" y "prende la cámara" con la tarjeta, y que nada se perdió.
 //   node --test flake/panel/pruebas/ajustes.test.ts
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -210,15 +210,15 @@ test("26: la cancelación de eco no pide nada: sin interruptor, con su estado y 
   assert.match(fila, /id="eco-texto"/);
 });
 
-test("27: «Nexo, apagá la escucha» la apaga; «Nexo, prendé la cámara» pide confirmación a la persona", async () => {
+test("27: «Nexo, apaga la escucha» la apaga; «Nexo, prende la cámara» pide confirmación a la persona", async () => {
   const o = (t: string) => { const x = ordenDirecta(t) as { herramienta?: string; args?: Record<string, unknown> } | null; return [x?.herramienta, x?.args]; };
-  assert.deepEqual(o("Nexo, apagá la escucha"), ["escucha", { accion: "apagar" }]);
-  assert.deepEqual(o("dejá de escuchar"), ["escucha", { accion: "apagar" }]);
-  assert.deepEqual(o("pausá la escucha"), ["escucha", { accion: "pausar" }]);
-  assert.deepEqual(o("prendé la escucha"), ["escucha", { accion: "prender" }]);
-  assert.deepEqual(o("Nexo, prendé la cámara"), ["gestos", { accion: "prender" }]);
-  assert.deepEqual(o("apagá los gestos"), ["gestos", { accion: "apagar" }]);
-  assert.deepEqual(o("pausá la cámara"), ["gestos", { accion: "pausar" }]);
+  assert.deepEqual(o("Nexo, apaga la escucha"), ["escucha", { accion: "apagar" }]);
+  assert.deepEqual(o("deja de escuchar"), ["escucha", { accion: "apagar" }]);
+  assert.deepEqual(o("pausa la escucha"), ["escucha", { accion: "pausar" }]);
+  assert.deepEqual(o("prende la escucha"), ["escucha", { accion: "prender" }]);
+  assert.deepEqual(o("Nexo, prende la cámara"), ["gestos", { accion: "prender" }]);
+  assert.deepEqual(o("apaga los gestos"), ["gestos", { accion: "apagar" }]);
+  assert.deepEqual(o("pausa la cámara"), ["gestos", { accion: "pausar" }]);
   // La herramienta existe para Claude y Codex (MCP) y no suma fichas al Local: va por orden directa.
   const herr = leer("../servidor/herramientas.ts");
   assert.match(herr, /nombre: "escucha",/);

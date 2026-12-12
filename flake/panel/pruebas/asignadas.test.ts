@@ -26,7 +26,7 @@ process.env.ECO_RAIZ = nucleo;
 process.env.PATH = `${bin}:${process.env.PATH}`;
 writeFileSync(join(raiz, "rt", "nexos", "token"), "clave");
 writeFileSync(join(nucleo, "config.json"), "{}");
-writeFileSync(join(sistemaSkills, "documentos", "SKILL.md"), "---\nname: documentos\ndescription: Crea documentos.\n---\nUsá nexos-documento.\n");
+writeFileSync(join(sistemaSkills, "documentos", "SKILL.md"), "---\nname: documentos\ndescription: Crea documentos.\n---\nUsa nexos-documento.\n");
 symlinkSync(join(sistemaSkills, "documentos"), join(casa, ".agents", "skills", "documentos"));
 writeFileSync(join(casa, ".agents", "skills", "mi-receta", "SKILL.md"), "---\nname: mi-receta\ndescription: Una receta propia.\n---\nTexto.\n");
 writeFileSync(join(sistemaSkills, "otra", "SKILL.md"), "---\nname: otra\ndescription: Otra receta.\n---\nTexto.\n");
@@ -234,7 +234,7 @@ test("el Local: una skill que no le dieron al agente no se lee, y el índice mue
   const correr = async (agente: string, nombre: string) => {
     const eventos: Array<Record<string, unknown>> = [];
     guion = [{ role: "assistant", content: "", tool_calls: [{ function: { name: "leer_skill", arguments: { nombre } } }] }, { role: "assistant", content: "listo" }];
-    await local.ejecutar({ texto: `usá la skill ${nombre}`, pedido: `usá la skill ${nombre}`, agente, emitir: (e: unknown) => eventos.push(e as Record<string, unknown>), señal: new AbortController().signal, confirmar: async () => false } as never);
+    await local.ejecutar({ texto: `usa la skill ${nombre}`, pedido: `usa la skill ${nombre}`, agente, emitir: (e: unknown) => eventos.push(e as Record<string, unknown>), señal: new AbortController().signal, confirmar: async () => false } as never);
     return String(eventos.find((e) => e.tipo === "paso_fin")?.salida ?? "");
   };
   const negada = await correr("investigador", "mi-receta");

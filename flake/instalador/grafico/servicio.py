@@ -117,7 +117,7 @@ def aviso_memoria(total: int) -> str:
     if not total or total >= RAM_CORTE:
         return ""
     gb = max(1, round(total / 1024**3))
-    return (f"Este equipo tiene {gb} GB de memoria y NexOS pide {MIN_RAM_GB} GB. Podés instalar igual, pero va a tardar "
+    return (f"Este equipo tiene {gb} GB de memoria y NexOS pide {MIN_RAM_GB} GB. Puedes instalar igual, pero va a tardar "
             "mucho más y puede quedarse quieto un buen rato.")
 
 
@@ -129,8 +129,8 @@ def aviso_quieto(segundos: float) -> str:
     if segundos < QUIETO_LIMITE:
         return (f"Hace {minutos} minutos que no hay novedades. Puede estar bajando algo grande o la conexión puede estar "
                 "lenta. No apagues el equipo.")
-    return (f"Hace {minutos} minutos que la instalación no avanza. Revisá el cable o el WiFi. Si en 10 minutos sigue igual, "
-            "reiniciá el equipo con el instalador puesto y volvé a instalar.")
+    return (f"Hace {minutos} minutos que la instalación no avanza. Revisa el cable o el WiFi. Si en 10 minutos sigue igual, "
+            "reinicia el equipo con el instalador puesto y vuelve a instalar.")
 
 
 # ---------- Las preguntas ----------
@@ -149,12 +149,12 @@ def validar(d: dict) -> list[str]:
     """Lo que falta o está mal en lo que eligió la persona (en palabras de persona)."""
     errores = []
     if not any(i["id"] == d.get("idioma") for i in IDIOMAS):
-        errores.append("Elegí el idioma y el país.")
+        errores.append("Elige el idioma y el país.")
     if not any(t["id"] == d.get("teclado") for t in TECLADOS):
-        errores.append("Elegí el teclado.")
+        errores.append("Elige el teclado.")
     nombre = str(d.get("nombre", "")).strip()
     if not nombre or len(nombre) > 60 or any(c in nombre for c in "\":;\\\n"):
-        errores.append("Escribí tu nombre (sin comillas ni dos puntos).")
+        errores.append("Escribe tu nombre (sin comillas ni dos puntos).")
     clave = str(d.get("clave", ""))
     if len(clave) < 6:
         errores.append("La contraseña tiene que tener al menos 6 caracteres.")
@@ -163,15 +163,15 @@ def validar(d: dict) -> list[str]:
     if "\n" in clave or "\r" in clave:
         errores.append("La contraseña no puede tener saltos de línea.")
     if d.get("modo") not in ("todo", "libre"):
-        errores.append("Elegí cómo usar el disco.")
+        errores.append("Elige cómo usar el disco.")
     if not str(d.get("disco", "")).startswith("/dev/"):
-        errores.append("Elegí el disco.")
+        errores.append("Elige el disco.")
     # Borrar un disco: la confirmación trae la huella de ese mismo disco (modelo, serie, tamaño y particiones tal como
     # los mostró la pantalla); empezar() la compara con el disco que hay ahora. No alcanza un "sí" suelto.
     if not d.get("huella"):
-        errores.append("Elegí el disco.")
+        errores.append("Elige el disco.")
     elif d.get("modo") == "todo" and d.get("confirmoBorrar") != d.get("huella"):
-        errores.append("Confirmá que se borra todo lo que hay en ese disco.")
+        errores.append("Confirma que se borra todo lo que hay en ese disco.")
     return errores
 
 
@@ -279,7 +279,7 @@ def conexion_wifi(ssid: str, clave: str, tipo: str, uid: str) -> str:
     if any(ord(c) < 32 or c == "\x7f" for c in clave):
         raise ValueError("La contraseña del WiFi tiene caracteres que no se pueden usar.")
     if "802.1X" in tipo:
-        raise ValueError("Esa red pide usuario de empresa: conectá un cable de red para instalar.")
+        raise ValueError("Esa red pide usuario de empresa: conecta un cable de red para instalar.")
     seguridad = ""
     if "WEP" in tipo:
         if not clave:
@@ -505,7 +505,7 @@ class Equipo:
         r = subprocess.run(["nmcli", "--wait", "60", "connection", "up", "uuid", uid], capture_output=True, text=True, timeout=80)
         if r.returncode != 0:
             subprocess.run(["nmcli", "connection", "delete", "uuid", uid], capture_output=True, timeout=30)
-            return False, "No se pudo conectar. Revisá la contraseña del WiFi."
+            return False, "No se pudo conectar. Revisa la contraseña del WiFi."
         return True, f"Conectado a {ssid}."
 
     def uuid(self, nodo: str) -> str:
@@ -657,7 +657,7 @@ class Instalacion:
         # El disco se revisa acá, del lado del servicio, contra lo que hay conectado ahora.
         disco = next((x for x in self.equipo.discos() if x["path"] == d.get("disco")), None)
         if not disco or not hmac.compare_digest(str(disco["huella"]), str(d.get("huella", ""))):
-            return ["El disco cambió desde que lo elegiste. Volvé a elegirlo."]
+            return ["El disco cambió desde que lo elegiste. Vuelve a elegirlo."]
         if d.get("modo") == "libre" and not disco["puedeLibre"]:
             return ["Ese disco no tiene espacio libre suficiente."]
         self.hilo = threading.Thread(target=self._instalar, args=(dict(d),), daemon=True)
@@ -672,7 +672,7 @@ class Instalacion:
             discos = {x["path"]: x for x in e.discos()}
             disco = discos.get(d["disco"])
             if not disco or disco["huella"] != d.get("huella"):
-                raise RuntimeError("Ese disco ya no está. Volvé a elegirlo.")
+                raise RuntimeError("Ese disco ya no está. Vuelve a elegirlo.")
             if d["modo"] == "libre" and not disco["puedeLibre"]:
                 raise RuntimeError("Ese disco no tiene espacio libre suficiente.")
             uefi = e.uefi()

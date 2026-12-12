@@ -23,7 +23,7 @@ Sin gasto (solo este equipo):
   python3 $B banco-local [--bajar]                criterio 22: tabla de los candidatos (herramientas de 20, velocidad, memoria)
   python3 $B teclado                              criterios 8 y 23: los pasos para mirar la etiqueta y el teclado (a mano)
 
-Con la suscripción (un pedido corto cada uno, "Respondé solo: listo"):
+Con la suscripción (un pedido corto cada uno, "Responde solo: listo"):
   python3 $B fabrica                              criterio 1: Predeterminado, sin --model ni -m en ps; el Local en qwen3.5:4b
   python3 $B claude                               criterio 2: sonnet y haiku (opus va con --gasto-ok, al final)
   python3 $B codex [--modelo gpt-6.2-sol]         criterio 4: -m en ps, y "Otro…" inventado da el error y ofrece Predeterminado
@@ -64,7 +64,7 @@ PUERTO = 8765
 OLLAMA = "http://127.0.0.1:11434"
 ESTADO = os.path.join(HOME, ".local", "state", "nexos")
 BANCO = os.path.join(ESTADO, "banco-modelos")          # solo datos del banco, nunca la clave
-PEDIDO_CORTO = "Respondé solo con la palabra: listo."
+PEDIDO_CORTO = "Responde solo con la palabra: listo."
 
 
 def _cargar_claves():
@@ -321,9 +321,9 @@ def c_charla(a) -> int:
             numero = str(secrets.randbelow(9000) + 1000)
             api("/api/conversacion/nueva", {"motor": motor})
             api("/api/modelo", {"motor": motor, "modelo": m1})
-            pedido(f"Acordate de este número: {numero}. Respondé solo: anotado.", motor)
+            pedido(f"Acuérdate de este número: {numero}. Responde solo: anotado.", motor)
             api("/api/modelo", {"motor": motor, "modelo": m2})
-            p, _ = pedido("¿Qué número te pedí que recordaras? Respondé solo el número.", motor)
+            p, _ = pedido("¿Qué número te pedí que recordaras? Responde solo el número.", motor)
             bien = numero in (p.get("respuesta") or "")
             ok &= bien
             detalles.append(f"{motor} {m1} -> {m2}: {'recuerda' if bien else 'NO recuerda'} ({(p.get('respuesta') or p.get('error') or '')[:60]})")
@@ -368,7 +368,7 @@ def c_bajar(a) -> int:
     ev = Eventos()
     nombre = a.modelo
     if any(n == nombre for n, _ in ollama_list()):
-        return veredicto("10", False, f"{nombre} ya está instalado: borralo primero (python3 $B borrar --modelo {nombre})")
+        return veredicto("10", False, f"{nombre} ya está instalado: bórralo primero (python3 $B borrar --modelo {nombre})")
     previa = api("/api/local/previa", {"modelo": nombre})
     nota(f"antes de bajar: {previa.get('texto')}")
     r = api("/api/local/bajar", {"modelo": nombre})
@@ -598,7 +598,7 @@ def c_sobrevive(a) -> int:
         api("/api/servidor/tarjeta", {"id": g["id"]})
         # Solo la huella de la clave (sha256): después del reinicio el intermediario reconoce la clave sin guardarla.
         json.dump({"id": g["id"], "huella": hashlib.sha256(clave.encode()).hexdigest()}, open(datos, "w"))
-        print(f"Listo. Reiniciá el equipo (con inicio de sesión automático) y corré: python3 {sys.argv[0]} sobrevive --comprobar")
+        print(f"Listo. Reinicia el equipo (con inicio de sesión automático) y corre: python3 {sys.argv[0]} sobrevive --comprobar")
         return 0
     d = json.load(open(datos))
     proxy = Intermediario(None, huella=d["huella"], puerto=18431)
@@ -698,9 +698,9 @@ def c_banco_local(a) -> int:
 
 def c_teclado(a) -> int:
     print("""Criterio 8 (la etiqueta), a mano:
-  1. Elegí Codex y en "Otro…" escribí: un-modelo-con-nombre-largo-para-probar-la-etiqueta
+  1. Elige Codex y en "Otro…" escribe: un-modelo-con-nombre-largo-para-probar-la-etiqueta
   2. La etiqueta de la barra recorta con puntos suspensivos, la caja de texto sigue usable y al pasar el mouse el
-     título dice el nombre completo. Después volvé Codex a Predeterminado.
+     título dice el nombre completo. Después vuelve Codex a Predeterminado.
 Criterio 23 (teclado y lector), a mano, con Orca prendido (Super+Alt+S):
   1. Super+Espacio, Tab hasta la etiqueta del motor, Enter.
   2. Tab recorre los motores; Enter despliega uno; Tab entra a sus modelos; las flechas eligen (Fable no: pide Enter).

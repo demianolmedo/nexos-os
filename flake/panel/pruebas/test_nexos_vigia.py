@@ -530,7 +530,7 @@ class DiscoYBateria(Base):
                 f.write("1")
             self.v.revisar_bateria()
         self.assertNotIn("bateria", self.v.pendientes.d)
-        self.assertEqual(self.enviados, ["La batería está al 9 %. Enchufá el cargador."])
+        self.assertEqual(self.enviados, ["La batería está al 9 %. Enchufa el cargador."])
         self.assertEqual([e["que"] for e in self.escribir()][:2], ["batería al 19 % sin enchufe", "batería al 9 % sin enchufe"])
 
 

@@ -75,7 +75,7 @@ test("bucle: una llamada idéntica no se repite, y a la segunda se termina con l
   llamadasAlModelo = 0;
   const c = llamada("comando", { cmd: "echo hola-del-banco" });
   guion = [c, c, c, { role: "assistant", content: "no debería llegar acá" }];
-  const r = await correr("decime hola por la terminal");
+  const r = await correr("dime hola por la terminal");
   assert.equal(llamadasAlModelo, 3, "tres vueltas: la llamada, la repetida y la segunda repetida (que corta)");
   assert.deepEqual(r.pasos.slice(1), ["Ya hecho en este pedido", "Ya hecho en este pedido"]);
   assert.match(r.final ?? "", /hola-del-banco|código de salida 0/i);
@@ -90,30 +90,30 @@ test("bucle: al agente que preguntó no se le escribe aparte; lo que le quería 
   assert.deepEqual(r.pasos, ["Respuesta para nexo"]);
   // A otro agente sí se le escribe (sin memoria común, el bucle dice que no está lista).
   guion = [llamada("equipo", { accion: "decir", agente: "viajes", texto: "hola" }), { role: "assistant", content: "No pude." }];
-  const r2 = await correr("nexo → investigador: avisale a viajes", "nexo → investigador: avisale a viajes", "investigador");
+  const r2 = await correr("nexo → investigador: avísale a viajes", "nexo → investigador: avísale a viajes", "investigador");
   assert.equal(r2.final, "No pude.");
 });
 
 test("traducir sin fichas nuevas: reproducir con título, sitios que no son apps y el volumen relativo", () => {
-  // "Poné Whiskey in the Jar": reproducir con un título es poner.
+  // "Pon Whiskey in the Jar": reproducir con un título es poner.
   assert.deepEqual(pre.traducir("medios", { accion: "reproducir", texto: "Whiskey in the Jar - Metallica" }), { tipo: "herramienta", nombre: "medios", args: { accion: "poner", texto: "Whiskey in the Jar - Metallica" } });
   assert.deepEqual(pre.traducir("medios", { accion: "reproducir" }), { tipo: "herramienta", nombre: "medios", args: { accion: "reproducir" } }, "sin título sigue siendo seguir lo pausado");
-  // "Abrí youtube": un sitio que no es una app instalada va al navegador; una app instalada, a la app.
+  // "Abre youtube": un sitio que no es una app instalada va al navegador; una app instalada, a la app.
   assert.deepEqual(pre.traducir("apps", { accion: "abrir", nombre: "youtube" }), { tipo: "herramienta", nombre: "abrir_url", args: { url: "youtube", busqueda: false } });
   assert.equal((pre.traducir("apps", { accion: "abrir", nombre: "calculadora" }) as { nombre: string }).nombre, "abrir_app");
   mkdirSync(dirname(rutas.inventarioJson), { recursive: true });
   writeFileSync(rutas.inventarioJson, JSON.stringify({ apps: [{ id: "spotify", nombre: "Spotify", nombre_es: "", generico: "", comentario: "", claves: "", exec: "spotify", categorias: "" }], carpetas: {}, equipo: {} }));
   assert.equal((pre.traducir("apps", { accion: "abrir", nombre: "Spotify" }) as { nombre: string }).nombre, "abrir_app", "Spotify instalada: la app, no el sitio");
-  // El volumen: "subí el volumen 10" sube 10; "al 30 por ciento", "al máximo" o "en 50" fijan el nivel.
-  assert.equal(pre.volumenRelativo("subí el volumen 10"), 1);
-  assert.equal(pre.volumenRelativo("bajá un poco el volumen, 5"), -1);
-  assert.equal(pre.volumenRelativo("Bajá el volumen al 30 por ciento"), 0);
-  assert.equal(pre.volumenRelativo("Subí el volumen al máximo"), 0);
-  assert.equal(pre.volumenRelativo("poné el volumen en 50"), 0);
-  assert.deepEqual(pre.traducir("medios", { accion: "volumen", texto: "10" }, "subí el volumen 10"), { tipo: "herramienta", nombre: "volumen", args: { cambio: 10 } });
-  assert.deepEqual(pre.traducir("medios", { accion: "volumen", texto: "10" }, "bajá el volumen 10"), { tipo: "herramienta", nombre: "volumen", args: { cambio: -10 } });
-  assert.deepEqual(pre.traducir("medios", { accion: "volumen", texto: "30" }, "Bajá el volumen al 30 por ciento"), { tipo: "herramienta", nombre: "volumen", args: { nivel: 30 } });
-  assert.deepEqual(pre.traducir("medios", { accion: "volumen", texto: "100" }, "Subí el volumen al máximo"), { tipo: "herramienta", nombre: "volumen", args: { nivel: 100 } });
+  // El volumen: "sube el volumen 10" sube 10; "al 30 por ciento", "al máximo" o "en 50" fijan el nivel.
+  assert.equal(pre.volumenRelativo("sube el volumen 10"), 1);
+  assert.equal(pre.volumenRelativo("baja un poco el volumen, 5"), -1);
+  assert.equal(pre.volumenRelativo("Baja el volumen al 30 por ciento"), 0);
+  assert.equal(pre.volumenRelativo("Sube el volumen al máximo"), 0);
+  assert.equal(pre.volumenRelativo("pon el volumen en 50"), 0);
+  assert.deepEqual(pre.traducir("medios", { accion: "volumen", texto: "10" }, "sube el volumen 10"), { tipo: "herramienta", nombre: "volumen", args: { cambio: 10 } });
+  assert.deepEqual(pre.traducir("medios", { accion: "volumen", texto: "10" }, "baja el volumen 10"), { tipo: "herramienta", nombre: "volumen", args: { cambio: -10 } });
+  assert.deepEqual(pre.traducir("medios", { accion: "volumen", texto: "30" }, "Baja el volumen al 30 por ciento"), { tipo: "herramienta", nombre: "volumen", args: { nivel: 30 } });
+  assert.deepEqual(pre.traducir("medios", { accion: "volumen", texto: "100" }, "Sube el volumen al máximo"), { tipo: "herramienta", nombre: "volumen", args: { nivel: 100 } });
   assert.deepEqual(pre.traducir("medios", { accion: "volumen", texto: "+15" }), { tipo: "herramienta", nombre: "volumen", args: { cambio: 15 } });
 });
 
@@ -169,31 +169,31 @@ test("criterio 5: el que preguntó llega con `de` (o con la cabecera después de
 test("criterio 3: en una charla, leer una skill o buscar en la memoria en la primera vuelta no corre", async () => {
   guion = [llamada("leer_skill", { nombre: "ingesta-cerebro" }), { role: "assistant", content: "Linux es un sistema operativo libre." }];
   llamadasAlModelo = 0;
-  const r = await correr("Explicame en una frase qué es Linux.");
+  const r = await correr("Explícame en una frase qué es Linux.");
   assert.equal(r.final, "Linux es un sistema operativo libre.");
   assert.deepEqual(r.pasos, [], "no se leyó ninguna skill");
-  assert.match(cuerpos.at(-1)!.messages!.at(-1)!.content, /Contestá directo/);
+  assert.match(cuerpos.at(-1)!.messages!.at(-1)!.content, /Contesta directo/);
   // Con una acción, la skill se lee.
   guion = [llamada("leer_skill", {}), { role: "assistant", content: "Listo." }];
-  const r2 = await correr("Abrí la calculadora y sumá dos números");
+  const r2 = await correr("Abre la calculadora y suma dos números");
   assert.deepEqual(r2.pasos, ["Mirar las skills"]);
   // Lo que la persona dijo antes sí va a la memoria (sin memoria común en la prueba: el paso se intenta).
   guion = [llamada("memoria", { accion: "buscar", texto: "color" }), { role: "assistant", content: "No lo sé." }];
   const r3 = await correr("¿Cuál es mi color favorito?");
   assert.equal(r3.pasos.length, 1);
   assert.equal(modLocal.esCharla("¿Qué es Linux?"), true);
-  assert.equal(modLocal.esCharla("contame un chiste corto"), true);
+  assert.equal(modLocal.esCharla("cuéntame un chiste corto"), true);
   assert.equal(modLocal.esCharla("¿Cuánto disco me queda?"), false, "un dato del equipo no es charla: sin herramienta se inventa");
   assert.equal(modLocal.esCharla("¿Qué hora es?"), false);
   assert.equal(modLocal.esCharla("¿Cuánta memoria libre hay?"), false);
   assert.equal(modLocal.esCharla("¿Qué te dije de mi impresora?"), false);
-  assert.equal(modLocal.esCharla("Abrí youtube"), false);
-  assert.equal(modLocal.esCharla("Instalá GIMP"), false);
+  assert.equal(modLocal.esCharla("Abre youtube"), false);
+  assert.equal(modLocal.esCharla("Instala GIMP"), false);
 });
 
 test("criterio 8: el precalentado lleva la historia de la charla activa", async () => {
-  guion = [{ role: "assistant", content: "Hola, ¿qué necesitás?" }];
-  await correr("hola, ¿cómo andás?");
+  guion = [{ role: "assistant", content: "Hola, ¿qué necesitas?" }];
+  await correr("hola, ¿cómo andas?");
   const historia = modLocal.historiaParaPrecalentar();
   assert.ok(historia.length >= 2, "la charla tiene el pedido y la respuesta");
   cuerpos.length = 0;
@@ -201,15 +201,15 @@ test("criterio 8: el precalentado lleva la historia de la charla activa", async 
   const c = cuerpos.at(-1)!;
   assert.equal(c.messages![0].role, "system");
   assert.equal(c.messages!.at(-1)!.content, "hola");
-  assert.ok(c.messages!.some((m) => m.content === "Hola, ¿qué necesitás?"), "la historia va entre el sistema y el hola");
+  assert.ok(c.messages!.some((m) => m.content === "Hola, ¿qué necesitas?"), "la historia va entre el sistema y el hola");
 });
 
 test("criterio 12: buscar en internet con curl va al navegador con la búsqueda", () => {
-  assert.equal(pre.buscaEnInternet("Buscá en internet el precio del dólar hoy"), "el precio del dólar hoy");
-  assert.equal(pre.buscaEnInternet("googleá recetas de sopa de maní"), "recetas de sopa de maní");
-  assert.equal(pre.buscaEnInternet("Buscá mis archivos que tengan la palabra factura"), null);
-  assert.deepEqual(pre.traducir("comando", { cmd: "curl https://www.bbc.com/news/business" }, "Buscá en internet el precio del dólar hoy"), { tipo: "herramienta", nombre: "abrir_url", args: { url: "el precio del dólar hoy", busqueda: true } });
-  assert.deepEqual(pre.traducir("comando", { cmd: "df -h" }, "Buscá en internet el precio del dólar hoy"), { tipo: "herramienta", nombre: "comando", args: { cmd: "df -h" } });
+  assert.equal(pre.buscaEnInternet("Busca en internet el precio del dólar hoy"), "el precio del dólar hoy");
+  assert.equal(pre.buscaEnInternet("googlea recetas de sopa de maní"), "recetas de sopa de maní");
+  assert.equal(pre.buscaEnInternet("Busca mis archivos que tengan la palabra factura"), null);
+  assert.deepEqual(pre.traducir("comando", { cmd: "curl https://www.bbc.com/news/business" }, "Busca en internet el precio del dólar hoy"), { tipo: "herramienta", nombre: "abrir_url", args: { url: "el precio del dólar hoy", busqueda: true } });
+  assert.deepEqual(pre.traducir("comando", { cmd: "df -h" }, "Busca en internet el precio del dólar hoy"), { tipo: "herramienta", nombre: "comando", args: { cmd: "df -h" } });
   assert.deepEqual(pre.traducir("comando", { cmd: "curl -s wttr.in" }, "¿Qué clima hace?"), { tipo: "herramienta", nombre: "comando", args: { cmd: "curl -s wttr.in" } });
 });
 
@@ -236,7 +236,7 @@ test("disco y memoria: orden directa sin modelo, y por el modelo sin la memoria 
   assert.match(r.final ?? "", /^En el disco quedan /);
   // Un registro de la memoria no se abre como archivo.
   guion = [llamada("apps", { accion: "abrir", nombre: "conversaciones/nexo/2026-12-09.md" }), { role: "assistant", content: "No pude." }];
-  const r2 = await correr("abrí la conversación de ayer");
+  const r2 = await correr("abre la conversación de ayer");
   assert.deepEqual(r2.pasos, ["No es un archivo para abrir"]);
 });
 
@@ -252,7 +252,7 @@ test("bucle: un pedido de instalar no termina en un plan (se le pide una vez que
       llamada("apps", { accion: "instalar", nombre: "gimp" }),
       { role: "assistant", content: "No lo instalé: dijiste que ahora no." },
     ];
-    let r = await correr("Instalame un programa para editar fotos");
+    let r = await correr("Instálame un programa para editar fotos");
     assert.equal(llamadasAlModelo, 4);
     const empujon = cuerpos[2].messages?.at(-1);
     assert.equal(empujon?.role, "user");
@@ -262,7 +262,7 @@ test("bucle: un pedido de instalar no termina en un plan (se le pide una vez que
     // Dos veces sin intentarlo: el final no es el plan, es un "no instalé" claro.
     llamadasAlModelo = 0;
     guion = [{ role: "assistant", content: "Voy a instalar GIMP." }, { role: "assistant", content: "Primero buscaré el paquete." }];
-    r = await correr("instalame gimp");
+    r = await correr("instálame gimp");
     assert.equal(llamadasAlModelo, 2);
     assert.match(r.final ?? "", /^No instalé nada: no llegué a saber qué programa instalar/);
     // Un pedido que no es de instalar contesta como siempre.
@@ -278,13 +278,13 @@ test("bucle: un pedido de instalar no termina en un plan (se le pide una vez que
 
 test("revisión de Fable, punto 2: en una charla se corta solo leer_skill; la memoria pasa", async () => {
   // Preguntas por lo que la persona dijo, por ella misma o por el mundo de afuera: la búsqueda en la memoria corre.
-  for (const t of ["¿te acordás qué te conté ayer?", "¿qué te pedí recién?", "¿quién soy?", "¿está lloviendo?", "¿precio del dólar?", "¿qué noticias hay?"]) {
+  for (const t of ["¿te acuerdas qué te conté ayer?", "¿qué te pedí recién?", "¿quién soy?", "¿está lloviendo?", "¿precio del dólar?", "¿qué noticias hay?"]) {
     guion = [llamada("memoria", { accion: "buscar", texto: t }), { role: "assistant", content: "No lo encontré." }];
     llamadasAlModelo = 0;
     const r = await correr(t);
     assert.equal(r.pasos.length, 1, `la memoria se consultó: ${t}`);
     assert.notEqual(r.pasos[0], "La memoria no sabe eso", t);
-    assert.ok(!cuerpos.at(-1)!.messages!.some((m) => /Contestá directo/.test(m.content)), `sin el corte: ${t}`);
+    assert.ok(!cuerpos.at(-1)!.messages!.some((m) => /Contesta directo/.test(m.content)), `sin el corte: ${t}`);
   }
   // "¿Estoy conectado?" es un dato del equipo: no es charla (no hay corte) y la memoria pasa igual.
   assert.equal(modLocal.esCharla("¿estoy conectado?"), false);
@@ -300,7 +300,7 @@ test("revisión de Fable, punto 2: en una charla se corta solo leer_skill; la me
 });
 
 test("bucle: el empujón de instalar no pisa un pedido compuesto, un paso hecho, una pregunta ni un «no se puede»", async () => {
-  // Revisión de Fable a e3ad3a2: "Instalá GIMP y abrilo" terminaba en "No instalé nada" después de haberlo instalado.
+  // Revisión de Fable a e3ad3a2: "Instala GIMP y ábrelo" terminaba en "No instalé nada" después de haberlo instalado.
   const bin = mkdtempSync(join(tmpdir(), "nexos-bucle-bin-"));
   writeFileSync(join(bin, "nix"), "#!/bin/sh\necho '{}'\n", { mode: 0o755 }); // nix search sin red ni espera
   const pathAntes = process.env.PATH;
@@ -315,44 +315,44 @@ test("bucle: el empujón de instalar no pisa un pedido compuesto, un paso hecho,
   };
   try {
     // Compuesto, con la tarjeta del catálogo ya instalada antes del motor.
-    let r = await caso("Instalá GIMP y abrilo", [{ role: "assistant", content: "Abrí GIMP." }],
-      "[capacidad] ya quedó instalado GIMP con el sí de la persona: no lo instales de nuevo; seguí con el pedido.\n\n---\nPedido: Instalá GIMP y abrilo");
+    let r = await caso("Instala GIMP y ábrelo", [{ role: "assistant", content: "Abrí GIMP." }],
+      "[capacidad] ya quedó instalado GIMP con el sí de la persona: no lo instales de nuevo; sigue con el pedido.\n\n---\nPedido: Instala GIMP y ábrelo");
     assert.deepEqual([r.final, r.llamadas, r.empujado], ["Abrí GIMP.", 1, false]);
     // Compuesto, con GIMP ya instalado (sin tarjeta ni renglón).
-    r = await caso("Instalá GIMP y abrí la foto playa.jpg", [{ role: "assistant", content: "GIMP ya estaba; abrí la foto." }]);
+    r = await caso("Instala GIMP y abre la foto playa.jpg", [{ role: "assistant", content: "GIMP ya estaba; abrí la foto." }]);
     assert.deepEqual([r.final, r.llamadas, r.empujado], ["GIMP ya estaba; abrí la foto.", 1, false]);
     // Solo instalar, pero el panel ya resolvió la tarjeta (sus renglones lo dicen).
-    r = await caso("instalame gimp", [{ role: "assistant", content: "No lo instalé: nadie contestó." }],
-      "[capacidad] Nadie contestó la pregunta para instalar GIMP en 2 minutos: no se instaló nada.\n\n---\nPedido: instalame gimp");
+    r = await caso("instálame gimp", [{ role: "assistant", content: "No lo instalé: nadie contestó." }],
+      "[capacidad] Nadie contestó la pregunta para instalar GIMP en 2 minutos: no se instaló nada.\n\n---\nPedido: instálame gimp");
     assert.deepEqual([r.final, r.empujado], ["No lo instalé: nadie contestó.", false]);
     // Ya hizo algo con HECHO: su final no se reemplaza.
-    r = await caso("instalame un editor de fotos", [llamada("comando", { cmd: "echo 'HECHO: abrí el editor' # nexos-documento" }), { role: "assistant", content: "Listo." }]);
+    r = await caso("instálame un editor de fotos", [llamada("comando", { cmd: "echo 'HECHO: abrí el editor' # nexos-documento" }), { role: "assistant", content: "Listo." }]);
     assert.deepEqual([r.final, r.empujado], ["Listo.", false]);
     // Buscó y pregunta cuál: la respuesta útil no se pierde.
-    r = await caso("instalame un reproductor de video", [llamada("apps", { accion: "buscar", nombre: "vlc" }), { role: "assistant", content: "Encontré vlc y vlc-bin, ¿cuál querés?" }]);
-    assert.deepEqual([r.final, r.llamadas, r.empujado], ["Encontré vlc y vlc-bin, ¿cuál querés?", 2, false]);
+    r = await caso("instálame un reproductor de video", [llamada("apps", { accion: "buscar", nombre: "vlc" }), { role: "assistant", content: "Encontré vlc y vlc-bin, ¿cuál quieres?" }]);
+    assert.deepEqual([r.final, r.llamadas, r.empujado], ["Encontré vlc y vlc-bin, ¿cuál quieres?", 2, false]);
     // Pregunta de entrada: tampoco es un plan.
-    r = await caso("instalame un programa para editar fotos", [{ role: "assistant", content: "¿Cuál querés: GIMP o Krita?" }]);
-    assert.deepEqual([r.final, r.llamadas, r.empujado], ["¿Cuál querés: GIMP o Krita?", 1, false]);
+    r = await caso("instálame un programa para editar fotos", [{ role: "assistant", content: "¿Cuál quieres: GIMP o Krita?" }]);
+    assert.deepEqual([r.final, r.llamadas, r.empujado], ["¿Cuál quieres: GIMP o Krita?", 1, false]);
     // Después del empujón, un "no se puede" con su porqué se respeta.
-    r = await caso("instalame photoshop", [{ role: "assistant", content: "Voy a ver qué hay." }, { role: "assistant", content: "No se puede: Photoshop no existe para Linux; GIMP hace lo mismo." }]);
+    r = await caso("instálame photoshop", [{ role: "assistant", content: "Voy a ver qué hay." }, { role: "assistant", content: "No se puede: Photoshop no existe para Linux; GIMP hace lo mismo." }]);
     assert.deepEqual([r.final, r.llamadas, r.empujado], ["No se puede: Photoshop no existe para Linux; GIMP hace lo mismo.", 2, true]);
   } finally {
     process.env.PATH = pathAntes;
   }
 });
 
-test("Fable 6: «¿te acordás qué disco te dije?» no es el disco del equipo: la búsqueda en la memoria pasa", async () => {
-  assert.equal(pre.datoDelEquipo("¿Te acordás qué disco te dije que me gustaba?"), "");
-  assert.equal(pre.datoDelEquipo("Poné el disco nuevo de esa banda"), "");
+test("Fable 6: «¿te acuerdas qué disco te dije?» no es el disco del equipo: la búsqueda en la memoria pasa", async () => {
+  assert.equal(pre.datoDelEquipo("¿Te acuerdas qué disco te dije que me gustaba?"), "");
+  assert.equal(pre.datoDelEquipo("Pon el disco nuevo de esa banda"), "");
   assert.equal(pre.datoDelEquipo("¿Cuánto disco libre me queda?"), "disco", "el dato del equipo sigue");
   llamadasAlModelo = 0;
   guion = [llamada("memoria", { accion: "buscar", texto: "disco que me gustaba" }), { role: "assistant", content: "No lo tengo anotado." }];
-  const r = await correr("¿Te acordás qué disco te dije que me gustaba?");
+  const r = await correr("¿Te acuerdas qué disco te dije que me gustaba?");
   assert.ok(!r.pasos.includes("La memoria no sabe eso"), `la memoria no se cortó: ${r.pasos.join(" | ")}`);
 });
 
-test("batería y red: orden directa sin modelo con el dato de /sys, por el modelo igual, y «¿te acordás de la batería que te dije?» va a la memoria", async () => {
+test("batería y red: orden directa sin modelo con el dato de /sys, por el modelo igual, y «¿te acuerdas de la batería que te dije?» va a la memoria", async () => {
   const { ordenDirecta } = await import("../servidor/ordenes.ts");
   const { fraseBateria, fraseRed, fraseDeEquipo, queHayATexto } = await import("../servidor/control.ts");
   const orden = (t: string) => { const o = ordenDirecta(t) as { herramienta?: string; args?: Record<string, unknown>; frase?: string } | null; return [o?.herramienta, o?.args, o?.frase]; };
@@ -363,7 +363,7 @@ test("batería y red: orden directa sin modelo con el dato de /sys, por el model
   for (const t of ["¿Estoy conectado a internet?", "¿Tengo internet?", "¿Hay internet?", "¿A qué red estoy conectado?", "¿Qué wifi estoy usando?", "¿estoy conectado?"]) {
     assert.deepEqual(orden(t), ["que_hay", { solo: "red" }, "que_hay"], t);
   }
-  for (const t of ["¿Te acordás de la batería que te dije?", "Conectate al wifi de casa", "¿Qué app gasta más batería y cerrala?"]) {
+  for (const t of ["¿Te acuerdas de la batería que te dije?", "Conéctate al wifi de casa", "¿Qué app gasta más batería y ciérrala?"]) {
     assert.notDeepEqual(orden(t)[1], { solo: "bateria" }, t);
     assert.notDeepEqual(orden(t)[1], { solo: "red" }, t);
   }
@@ -401,9 +401,9 @@ test("batería y red: orden directa sin modelo con el dato de /sys, por el model
   assert.equal(pre.datoDelEquipo("¿Cuánta batería tengo?"), "bateria");
   assert.equal(pre.datoDelEquipo("¿Está cargando?"), "bateria");
   assert.equal(pre.datoDelEquipo("¿Estoy conectado a internet?"), "red");
-  assert.equal(pre.datoDelEquipo("Buscá en internet el precio del dólar"), "");
-  assert.equal(pre.datoDelEquipo("Conectate al wifi de casa"), "");
-  assert.equal(pre.datoDelEquipo("¿Te acordás de la batería que te dije?"), "");
+  assert.equal(pre.datoDelEquipo("Busca en internet el precio del dólar"), "");
+  assert.equal(pre.datoDelEquipo("Conéctate al wifi de casa"), "");
+  assert.equal(pre.datoDelEquipo("¿Te acuerdas de la batería que te dije?"), "");
   assert.deepEqual(pre.traducir("que_hay", {}, "¿Cuánta batería tengo?"), { tipo: "herramienta", nombre: "que_hay", args: { solo: "bateria" } });
   assert.equal(pre.esAccionSimple("que_hay", { solo: "bateria" }), true);
   for (const t of ["¿Cuánta batería tengo?", "¿Está cargando?", "¿Estoy conectado a internet?"]) assert.equal(modLocal.esCharla(t), false, `un dato del equipo no es charla: ${t}`);
@@ -413,15 +413,15 @@ test("batería y red: orden directa sin modelo con el dato de /sys, por el model
   assert.equal(llamadasAlModelo, 2, "la búsqueda cortada y que_hay: dos vueltas, sin una tercera");
   assert.equal(r.pasos[0], "La memoria no sabe eso");
   assert.match(r.final ?? "", /^(La batería está al \d+ %|Este equipo no tiene batería\.)/, r.final);
-  // «¿Te acordás de la batería que te dije?» es la memoria: la búsqueda pasa.
+  // «¿Te acuerdas de la batería que te dije?» es la memoria: la búsqueda pasa.
   llamadasAlModelo = 0;
   guion = [llamada("memoria", { accion: "buscar", texto: "batería" }), { role: "assistant", content: "Me dijiste que la cambiaste en marzo." }];
-  const r2 = await correr("¿Te acordás de la batería que te dije?");
+  const r2 = await correr("¿Te acuerdas de la batería que te dije?");
   assert.ok(!r2.pasos.includes("La memoria no sabe eso"), `la memoria no se cortó: ${r2.pasos.join(" | ")}`);
   assert.equal(r2.final, "Me dijiste que la cambiaste en marzo.");
 });
 
-// ---------- El Local: «¿qué pasó en la máquina?» y «quitá cowsay» (laptop, 10-dic) ----------
+// ---------- El Local: «¿qué pasó en la máquina?» y «quita cowsay» (laptop, 10-dic) ----------
 
 test("«¿Qué pasó en la máquina?» por el Local: la bitácora del vigía, sin el modelo y sin buscar en la memoria", async () => {
   guion = [llamada("memoria", { accion: "buscar", texto: "2026-12-10 cerebro/sistema/maquina" }), { role: "assistant", content: "En la última hora se quitó el conector de Firefox." }];
@@ -444,7 +444,7 @@ test("«¿Qué pasó en la máquina?» por el Local: la bitácora del vigía, si
   const r3 = await correr("¿Qué pasó en la máquina?", "¿Qué pasó en la máquina?", "investigador");
   assert.equal(llamadasAlModelo, 1);
   assert.equal(r3.final, "Eso lo sabe Nexo.");
-  guion = [{ role: "assistant", content: "Preguntale a la persona." }];
+  guion = [{ role: "assistant", content: "Pregúntale a la persona." }];
   llamadasAlModelo = 0;
   const r4 = await correr("investigador → nexo: ¿qué pasó en la máquina?", "investigador → nexo: ¿qué pasó en la máquina?", "nexo", "investigador");
   assert.equal(llamadasAlModelo, 1);
@@ -454,7 +454,7 @@ test("«¿Qué pasó en la máquina?» por el Local: la bitácora del vigía, si
 test("el Local: que_hay con «¿qué pasó?» es la bitácora, y la memoria no la tiene", async () => {
   assert.deepEqual(pre.traducir("que_hay", {}, "¿Qué pasó en el equipo ayer?"), { tipo: "herramienta", nombre: "que_paso", args: { desde: "ayer" } });
   assert.deepEqual(pre.traducir("que_hay", {}, "¿Cuánta memoria libre hay?"), { tipo: "herramienta", nombre: "que_hay", args: { solo: "memoria" } });
-  assert.equal(pre.loQuePaso("¿Te acordás de qué pasó con la compu que te conté?"), null, "lo que contó la persona es la memoria");
+  assert.equal(pre.loQuePaso("¿Te acuerdas de qué pasó con la compu que te conté?"), null, "lo que contó la persona es la memoria");
   assert.match(pre.instrucciones(), /Instalar o quitar: solo apps; nunca pacman, apt, nix-env ni sudo\./);
 });
 
@@ -475,12 +475,12 @@ test("el Local: pacman, apt, nix-env o nix profile van a la herramienta de verda
   // En el bucle: el paso es quitar_app (con la tarjeta del núcleo en el equipo; acá, sin nexos-apply, falla rápido).
   guion = [llamada("comando", { cmd: "nix-env -e cowsay" }), { role: "assistant", content: "no debería llegar" }];
   llamadasAlModelo = 0;
-  const r = await correr("Sacame cowsay de la compu, por favor, que no lo uso más y ocupa lugar");
+  const r = await correr("Sácame cowsay de la compu, por favor, que no lo uso más y ocupa lugar");
   assert.deepEqual(r.pasos, ["Quitando cowsay"]);
   assert.equal(llamadasAlModelo, 1, "una sola acción: su resultado es la respuesta");
 });
 
-test("«Quitá cowsay» se resuelve en el panel, sin motor: quitar_app con su tarjeta; «quitá la pausa» o un archivo, no", async () => {
+test("«Quita cowsay» se resuelve en el panel, sin motor: quitar_app con su tarjeta; «quita la pausa» o un archivo, no", async () => {
   const appsJson = join(base, "apps.json");
   writeFileSync(appsJson, JSON.stringify(["cowsay"]));
   process.env.NEXOS_APPS_JSON = appsJson;
@@ -488,25 +488,25 @@ test("«Quitá cowsay» se resuelve en el panel, sin motor: quitar_app con su ta
   const pasos: Array<[string, string]> = [];
   const comoPaso = (nombre: string, f: (x: string) => Promise<{ ok: boolean; texto: string }>) => async (x: string) => { pasos.push([nombre, x]); return f(x); };
   const ctx = { confirmar: async () => false, imagenAlModelo: false } as never;
-  const q = await pedidos.quitarSinMotor("Quitá cowsay.", ctx, comoPaso);
+  const q = await pedidos.quitarSinMotor("Quita cowsay.", ctx, comoPaso);
   assert.deepEqual(pasos, [["quitar_app", "cowsay"]]);
   assert.match(q?.final ?? "", /^No se pudo quitar cowsay: /, "sin nexos-apply en la prueba: lo dice, sin inventar");
   // Lo que no es un programa instalado por NexOS, con quitar/sacar/borrar: no es un pedido de quitar (sigue el motor).
   pasos.length = 0;
-  for (const t of ["quitá la pausa", "sacá una captura", "borrá el archivo informe.pdf", "quitalo", "no quites cowsay"]) assert.equal(await pedidos.quitarSinMotor(t, ctx, comoPaso), null, t);
+  for (const t of ["quita la pausa", "saca una captura", "borra el archivo informe.pdf", "quítalo", "no quites cowsay"]) assert.equal(await pedidos.quitarSinMotor(t, ctx, comoPaso), null, t);
   assert.deepEqual(pasos, []);
   // Desinstalar sin un nombre claro, o con algo más: el motor, con el renglón (quitar_app, nunca pacman ni nix-env).
-  const r = await pedidos.quitarSinMotor("Desinstalá cowsay con la herramienta apps (accion quitar).", ctx, comoPaso);
+  const r = await pedidos.quitarSinMotor("Desinstala cowsay con la herramienta apps (accion quitar).", ctx, comoPaso);
   assert.equal(r?.final, undefined);
   assert.match(r?.renglones ?? "", /quitar_app.*Nunca pacman, apt, nix-env, nix profile ni sudo/);
-  const c = await pedidos.quitarSinMotor("quitá cowsay y abrí la calculadora", ctx, comoPaso);
+  const c = await pedidos.quitarSinMotor("quita cowsay y abre la calculadora", ctx, comoPaso);
   assert.equal(c?.final, undefined);
   assert.equal(c?.renglones, pedidos.RENGLON_QUITAR);
   assert.deepEqual(pasos, []);
   // De punta a punta por la cola: el Local (su modelo de mentira) no se llama.
   llamadasAlModelo = 0;
   guion = [llamada("comando", { cmd: "sudo pacman -R cowsay" })];
-  const p = pedidos.encolar("Quitá cowsay.", "local", false, undefined, true);
+  const p = pedidos.encolar("Quita cowsay.", "local", false, undefined, true);
   for (let i = 0; i < 400; i++) {
     const x = pedidos.recientes(30).find((y) => y.id === p.id);
     if (x && ["hecho", "error", "parado"].includes(x.estado)) break;

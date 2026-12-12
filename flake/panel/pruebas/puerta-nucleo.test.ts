@@ -68,7 +68,7 @@ test("sin el núcleo, NO SE PUDO en palabras simples y sin vuelta a la tarjeta v
   const r = await puerta.porElNucleo({ accion: "instalar", capacidades: ["gimp"] }, "GIMP", ctx());
   assert.match(r.texto, /^NO SE PUDO: el sistema de agentes no responde, así que no se puede pedir la confirmación/);
   // Y dice dónde se reinicia (Ajustes de NexOS, sección Sistema).
-  assert.match(r.texto, /Se reinicia en Ajustes de NexOS, en la sección Sistema, con «Reiniciar el sistema de agentes»\. Decíselo a la persona/);
+  assert.match(r.texto, /Se reinicia en Ajustes de NexOS, en la sección Sistema, con «Reiniciar el sistema de agentes»\. Díselo a la persona/);
   deps({ pedir: () => ({ ok: false, motivo: "ya está instalada" }) });
   assert.equal((await puerta.porElNucleo({ accion: "instalar", capacidades: ["gimp"] }, "GIMP", ctx())).texto, "NO SE PUDO: ya está instalada");
   deps({ ejecuciones: [{ id: "s-00000000aa01", estado: "fallo", error: "la orden no coincide con lo que se confirmó" }] });

@@ -27,20 +27,20 @@ test("esEco: lo oído está en lo que NexOS estaba diciendo (criterio 9)", () =>
   assert.ok(!esEco("", dicho));
 });
 
-test("esOrdenDeParar: pará y nada más (criterio 12)", () => {
-  for (const t of ["pará", "Pará.", "cancelá eso", "basta, por favor", "detenete", "pará ya", "Stop"]) assert.ok(esOrdenDeParar(t), t);
-  for (const t of ["pará la música", "abrí la terminal", "para qué sirve esto", ""]) assert.ok(!esOrdenDeParar(t), t);
+test("esOrdenDeParar: para y nada más (criterio 12)", () => {
+  for (const t of ["para", "Para.", "cancela eso", "basta, por favor", "detente", "para ya", "Stop"]) assert.ok(esOrdenDeParar(t), t);
+  for (const t of ["para la música", "abre la terminal", "para qué sirve esto", ""]) assert.ok(!esOrdenDeParar(t), t);
 });
 
 test("decidirOrden: eco, falso, parar, ocupado, pedido y caja", () => {
-  const dicho = "Podés decir hola nexo y después tu pedido.";
+  const dicho = "Puedes decir hola nexo y después tu pedido.";
   assert.deepEqual(decidirOrden("hola nexo y después tu pedido", { hablado: dicho, pedidoEnCurso: false }), { tipo: "eco" });
   assert.deepEqual(decidirOrden("hola anexo", { hablado: null, pedidoEnCurso: false }), { tipo: "descartado" });
-  assert.deepEqual(decidirOrden("Hola Nexo, pará", { hablado: null, pedidoEnCurso: true }), { tipo: "parar" });
-  assert.deepEqual(decidirOrden("Hola Nexo, pará", { hablado: dicho, pedidoEnCurso: false }), { tipo: "callar" });
-  // Sin pedido y con NexOS callado, "pará eso" es para lo que suena (el control total lo pausa).
-  assert.deepEqual(decidirOrden("Hola Nexo, pará eso", { hablado: null, pedidoEnCurso: false }), { tipo: "pedido", texto: "pará eso" });
-  assert.deepEqual(decidirOrden("Hola Nexo, abrí la terminal", { hablado: null, pedidoEnCurso: true }), { tipo: "ocupado" });
+  assert.deepEqual(decidirOrden("Hola Nexo, para", { hablado: null, pedidoEnCurso: true }), { tipo: "parar" });
+  assert.deepEqual(decidirOrden("Hola Nexo, para", { hablado: dicho, pedidoEnCurso: false }), { tipo: "callar" });
+  // Sin pedido y con NexOS callado, "para eso" es para lo que suena (el control total lo pausa).
+  assert.deepEqual(decidirOrden("Hola Nexo, para eso", { hablado: null, pedidoEnCurso: false }), { tipo: "pedido", texto: "para eso" });
+  assert.deepEqual(decidirOrden("Hola Nexo, abre la terminal", { hablado: null, pedidoEnCurso: true }), { tipo: "ocupado" });
   assert.deepEqual(decidirOrden("Hola Nexo", { hablado: null, pedidoEnCurso: true }), { tipo: "ocupado" });
   assert.deepEqual(decidirOrden("Hola Nexo, ¿qué hora es?", { hablado: dicho, pedidoEnCurso: false }), { tipo: "pedido", texto: "qué hora es?" });
   assert.deepEqual(decidirOrden("Hola Nexo.", { hablado: null, pedidoEnCurso: false }), { tipo: "caja" });

@@ -81,6 +81,6 @@ export async function cancelarCambio(cual: { id?: string; orden?: string }, para
     c.ctrl.abort();
     return { ok: true, texto: `Cancelado: ${c.que} (no había empezado).` };
   }
-  if (!c.trabajo) return { ok: false, texto: "Ese cambio todavía no tiene trabajo; probá de nuevo en unos segundos." };
+  if (!c.trabajo) return { ok: false, texto: "Ese cambio todavía no tiene trabajo; prueba de nuevo en unos segundos." };
   return pararTrabajo(c.trabajo);
 }

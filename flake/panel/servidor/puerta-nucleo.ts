@@ -79,7 +79,7 @@ export async function pedirConIds(accion: PedidoCapacidades["accion"], idsCatalo
   if (!deps) return { ok: false, texto: `${NO}la puerta del núcleo no está activa.` };
   const ids = deps.idsDelArchivo(idsCatalogo);
   const falta = ids.findIndex((x) => !x);
-  if (falta >= 0) return { ok: false, texto: `${NO}${idsCatalogo[falta]} no aparece en Capacidades; probá de nuevo en unos segundos.` };
+  if (falta >= 0) return { ok: false, texto: `${NO}${idsCatalogo[falta]} no aparece en Capacidades; prueba de nuevo en unos segundos.` };
   return porElNucleo({ accion, capacidades: [...new Set(ids as string[])].sort(), ...(programa ? { programa } : {}) }, que, ctx, delDueno);
 }
 
@@ -90,14 +90,14 @@ export async function porElNucleo(p: Omit<PedidoCapacidades, "pide">, que: strin
   if (!d) return { ok: false, texto: `${NO}la puerta del núcleo no está activa.` };
   const claves = p.capacidades.map((c) => c.toLowerCase());
   if (p.accion === "instalar" && d.decision(claves) === "no") {
-    return { ok: false, respuesta: "no", texto: `${NO}no se instaló ${que}: la persona ya dijo que no en este pedido; en este pedido no se instala nada más. Hacé el pedido sin esa app o decí el límite; no lo instales por otra vía.` };
+    return { ok: false, respuesta: "no", texto: `${NO}no se instaló ${que}: la persona ya dijo que no en este pedido; en este pedido no se instala nada más. Haz el pedido sin esa app o di el límite; no lo instales por otra vía.` };
   }
   // El núcleo acepta solo lo que ve en capacidades.json (actualizar, además, su version_nueva).
   if (p.accion === "instalar" || p.accion === "actualizar") await d.escribirCapacidades().catch(() => {});
   const r = await d.pedir({ ...p, pide: delDueno ? "dueño" : ctx.agente || "nexo" });
   if (!r.ok) {
     return { ok: false, texto: r.noResponde
-      ? `${NO}${r.motivo}, así que no se puede pedir la confirmación. Se reinicia en ${REINICIAR_EN}. Decíselo a la persona con esas palabras; no lo intentes por otra vía.`
+      ? `${NO}${r.motivo}, así que no se puede pedir la confirmación. Se reinicia en ${REINICIAR_EN}. Díselo a la persona con esas palabras; no lo intentes por otra vía.`
       : `${NO}${r.motivo}` };
   }
   ctx.progreso?.("Esperando la confirmación en la isla...");
@@ -130,5 +130,5 @@ export async function porElNucleo(p: Omit<PedidoCapacidades, "pide">, que: strin
     }
     await dormir(espera);
   }
-  return { ok: false, texto: `${NO}${que} no terminó a tiempo; mirá Capacidades en la app Agentes.` };
+  return { ok: false, texto: `${NO}${que} no terminó a tiempo; mira Capacidades en la app Agentes.` };
 }

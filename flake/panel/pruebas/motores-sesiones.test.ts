@@ -75,7 +75,7 @@ test("motores: la tarjeta de instalar un motor la pide solo el dueño, con el pe
   assert.equal(t.titulo, "Instalar Codex");
   assert.match(t.detalle.join("\n"), /Codex \(motor, del fabricante\)/);
   assert.match(t.detalle.join("\n"), /Pesa 256 MB para bajar y 1040 MB en el disco/);
-  assert.match(t.detalle.join("\n"), /Después iniciás sesión en Codex con tu cuenta de OpenAI/);
+  assert.match(t.detalle.join("\n"), /Después inicias sesión en Codex con tu cuenta de OpenAI/);
   assert.equal(t.noOfrecer, false);
   // Un agente no pide un motor: sin tarjeta.
   assert.equal(tarjetaDe(solicitud("instalar", { accion: "instalar", capacidades: ["motor-claude"], pide: "nexo" }), nombres), null);

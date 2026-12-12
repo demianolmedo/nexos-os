@@ -84,10 +84,10 @@ export function respuestaDeQuePaso(texto: string): string {
     .replace(/^lo que pasó en el equipo (entre .*?) \(\d+ eventos?:[^\n]*\)\.$/m, "Esto pasó en el equipo $1:");
 }
 
-/** "Escribí: …", "escribe …", "poné: …" (docs/control-de-apps-spec.md, sección 6): el texto tal cual, para la ventana
+/** "Escribe: …", "escribe …", "pon: …" (docs/control-de-apps-spec.md, sección 6): el texto tal cual, para la ventana
  *  que estaba activa antes de la isla, sin pasar por el modelo. Con dos puntos (o coma) después del verbo siempre es
- *  dictado; sin ellos, solo si lo que sigue no es un pedido ("escribí un correo a…", "escribí hola en el editor").
- *  "Poné" solo con dos puntos: sin ellos es música, volumen u otra orden. */
+ *  dictado; sin ellos, solo si lo que sigue no es un pedido ("escribe un correo a…", "escribe hola en el editor").
+ *  "Pon" solo con dos puntos: sin ellos es música, volumen u otra orden. */
 export function dictado(texto: string): string | null {
   const sinSaludo = texto.trim().replace(/^[\s¿¡]*((hola|oye|che)[\s,]+)?(nexos?\b)?[\s,:]*/i, "");
   const m = /^(escribime|escr[ií]beme|escribir|escrib[ií]|escribe|tipear|tipe[aá]|pon[eé]|pon)(?=[\s:,])\s*([:,])?\s*([\s\S]+)$/i.exec(sinSaludo);
@@ -127,7 +127,7 @@ export function ordenDirecta(texto: string, buscar = buscarApp): Orden | null {
   if (/^(que (dia|fecha) es( hoy)?|que dia estamos|decime la fecha|dime la fecha|la fecha|fecha de hoy)$/.test(t)) {
     return { tipo: "respuesta", texto: `Hoy es ${new Intl.DateTimeFormat("es", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(ahora)}.` };
   }
-  // Volumen: subir o bajar con un número es relativo; "poné/dejá el volumen en 30" o "volumen 30" lo fija.
+  // Volumen: subir o bajar con un número es relativo; "pon/deja el volumen en 30" o "volumen 30" lo fija.
   let m = /^(subi|sube|subir|subime|subile|aumenta)( el| un poco el)? (volumen|sonido)( un poco)?( (\d{1,3})( ?%| por ciento)?)?$/.exec(t);
   if (m) return { tipo: "herramienta", herramienta: "volumen", args: {}, relativo: m[6] ? Number(m[6]) : 10 };
   m = /^(baja|bajar|bajame|bajale)( el| un poco el)? (volumen|sonido)( un poco)?( (\d{1,3})( ?%| por ciento)?)?$/.exec(t);

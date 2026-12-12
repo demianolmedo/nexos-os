@@ -51,11 +51,11 @@ export async function responder(ajuste: Ajuste, si: boolean, entorno: NodeJS.Pro
   if (ajuste === "vidrio") {
     writeFileSync(join(rutas.home, ".config", "nexos", "vidrio"), "nunca\n");
     await correr("nexos-vidrio", [], { timeoutMs: 20_000, env: entorno });
-    return "Listo: vidrio en Nunca. Lo cambiás en Más.";
+    return "Listo: vidrio en Nunca. Lo cambias en Más.";
   }
   writeFileSync(join(rutas.home, ".config", "nexos", "escucha"), "apagada\n");
   await correr("systemctl", ["--user", "stop", "nexos-oido.service"], { timeoutMs: 10_000 });
-  return "Listo: escucha apagada. La prendés en Más.";
+  return "Listo: escucha apagada. La prendes en Más.";
 }
 
 // ---------- Mediciones ----------

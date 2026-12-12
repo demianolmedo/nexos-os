@@ -108,7 +108,7 @@ async function principal(id: string): Promise<number> {
         return;
       }
       if (e2.permisos?.[id]?.[herramienta] === "apagada") {
-        aMotor({ jsonrpc: "2.0", id: m.id, result: { content: [{ type: "text", text: `NO SE PUDO: la persona apagó ${herramienta} de ${e.nombre} para todos los agentes. No lo intentes por otra vía; si hace falta, decile que la puede volver a prender en Capacidades de la app Agentes.` }], isError: true } });
+        aMotor({ jsonrpc: "2.0", id: m.id, result: { content: [{ type: "text", text: `NO SE PUDO: la persona apagó ${herramienta} de ${e.nombre} para todos los agentes. No lo intentes por otra vía; si hace falta, dile que la puede volver a prender en Capacidades de la app Agentes.` }], isError: true } });
         return;
       }
       const pregunta = hayQuePreguntar(e, herramienta, e2.permisos?.[id]?.[herramienta], e2.conectores[id]?.danino ?? e.danino);

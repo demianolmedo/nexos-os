@@ -29,7 +29,7 @@
         { "id": "qwen3.5:2b-q4_K_M", "lee": "Más rápido y liviano, para equipos de 8 GB", "nombre": "qwen3.5 2b", "peso": 1900000000, "sinMedir": true },
         { "id": "qwen3.5:9b", "lee": "Más calidad, para equipos de 16 GB o más", "nombre": "qwen3.5 9b", "peso": 6600000000, "sinMedir": true },
         { "id": "lfm3", "lee": "Hecho para agentes locales; no es para razonar en varios pasos", "nombre": "lfm3", "peso": 1700000000, "sinMedir": true,
-          "licencia": { "texto": "Licencia propia de Liquid AI, no Apache: leela antes de bajarlo", "url": "https://ollama.com/library/lfm3" } }
+          "licencia": { "texto": "Licencia propia de Liquid AI, no Apache: léela antes de bajarlo", "url": "https://ollama.com/library/lfm3" } }
       ]
     }
   }

@@ -93,7 +93,7 @@ export function pideConfirmar(motor: string, id: string, c: Catalogo, confirmado
   // El Local no tiene "opciones" en la lista (tiene "recomendados") y nunca gasta.
   const o = (c.motores[motor]?.opciones ?? []).find((x) => x.id === id);
   if (!o?.gasta || confirmados.includes(`${motor}:${id}`)) return null;
-  return `${o.nombre ?? o.id}: ${o.nota ?? "puede gastar créditos aparte de tu plan"}. ¿Lo elegís igual?`;
+  return `${o.nombre ?? o.id}: ${o.nota ?? "puede gastar créditos aparte de tu plan"}. ¿Lo eliges igual?`;
 }
 
 /** El modelo con el que corre un motor: el guardado; en el respaldo automático, nunca uno que gasta (regla 6.4). */

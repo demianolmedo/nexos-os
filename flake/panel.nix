@@ -107,7 +107,7 @@ let
     name = "nexos-panel";
     desktopName = "NexOS";
     genericName = "Asistente del sistema";
-    comment = "Hablá o escribí para manejar el equipo";
+    comment = "Habla o escribe para manejar el equipo";
     exec = "nexos-panel-toggle";
     icon = "nexos-panel";
     categories = [ "System" "Utility" ];

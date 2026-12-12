@@ -136,9 +136,9 @@ export async function elegirModelo(motor: string, modelo: string, confirmado = f
   if (pide) ajustes.confirmados.push(`${motor}:${modelo}`);
   const antes = motor === "local" ? modeloLocal() : (ajustes.modelos[motor] ?? "");
   if (motor === "local") {
-    if (!modelo) return { ok: false, error: "Elegí un modelo instalado." };
+    if (!modelo) return { ok: false, error: "Elige un modelo instalado." };
     const inst = await instalados(OLLAMA).catch(() => []);
-    if (!inst.some((m) => mismoModelo(m.id, modelo))) return { ok: false, error: `${modelo} no está instalado: bajalo primero.` };
+    if (!inst.some((m) => mismoModelo(m.id, modelo))) return { ok: false, error: `${modelo} no está instalado: bájalo primero.` };
   }
   guardarAjustes({ modelos: { ...ajustes.modelos, [motor]: modelo }, confirmados: ajustes.confirmados });
   emitir({ tipo: "modelos" });
@@ -209,7 +209,7 @@ export async function empezarBajar(nombre: string, forzar = false): Promise<{ ok
   const p = await previaBajar(nombre);
   if (!p.ok) return { ok: false, error: p.error };
   if (!p.cabe) return { ok: false, error: "No hay espacio en el disco para ese modelo." };
-  if (!p.entra && !forzar) return { ok: false, error: "No entra en la memoria de este equipo. Para bajarlo igual, confirmá otra vez." };
+  if (!p.entra && !forzar) return { ok: false, error: "No entra en la memoria de este equipo. Para bajarlo igual, confirma otra vez." };
   const d = { modelo: p.modelo!, completado: 0, total: p.peso ?? 0, control: new AbortController() };
   descarga = d;
   emitir({ tipo: "descarga", estado: "bajando", modelo: d.modelo, completado: 0, total: d.total });
@@ -243,7 +243,7 @@ export function cancelarBajar(): { ok: boolean } {
 
 /** Borra un modelo instalado, salvo el que está en uso (criterio 13). */
 export async function borrarModelo(nombre: string): Promise<{ ok: boolean; error?: string; texto?: string }> {
-  if (mismoModelo(nombre, modeloLocal())) return { ok: false, error: "Ese es el modelo en uso: elegí otro antes de borrarlo." };
+  if (mismoModelo(nombre, modeloLocal())) return { ok: false, error: "Ese es el modelo en uso: elige otro antes de borrarlo." };
   const inst = await instalados(OLLAMA).catch(() => []);
   const m = inst.find((x) => mismoModelo(x.id, nombre));
   if (!m) return { ok: false, error: `${nombre} no está instalado.` };
@@ -265,7 +265,7 @@ const PEM = /^-----BEGIN CERTIFICATE-----[\s\S]+-----END CERTIFICATE-----\s*$/;
 /** "Probar" (criterios 14, 15 y 18): la dirección, el certificado, la clave y el modelo, en ese orden. */
 export async function probarServidor(d: DatosServidor) {
   const tipo = tipoValido(d.tipo);
-  if (!tipo) return { ok: false, falla: "otro", texto: "Elegí el tipo de servidor." };
+  if (!tipo) return { ok: false, falla: "otro", texto: "Elige el tipo de servidor." };
   if (d.ca && !PEM.test(d.ca.trim())) return { ok: false, falla: "certificado", texto: "El certificado tiene que estar en formato PEM (-----BEGIN CERTIFICATE-----)." };
   const r = await revisarConDns(String(d.url ?? ""));
   if (!r.ok) return { ok: false, falla: "direccion", texto: r.error };
@@ -283,9 +283,9 @@ export async function guardarServidor(d: DatosServidor): Promise<{ ok: boolean; 
   const tipo = tipoValido(d.tipo);
   const nombre = String(d.nombre ?? "").trim().slice(0, 40);
   const modelo = String(d.modelo ?? "").trim();
-  if (!nombre) return { ok: false, error: "Ponele un nombre al servidor." };
-  if (!tipo) return { ok: false, error: "Elegí el tipo de servidor." };
-  if (!modelo || !MODELO_VALIDO.test(modelo)) return { ok: false, error: "Elegí o escribí el modelo." };
+  if (!nombre) return { ok: false, error: "Ponle un nombre al servidor." };
+  if (!tipo) return { ok: false, error: "Elige el tipo de servidor." };
+  if (!modelo || !MODELO_VALIDO.test(modelo)) return { ok: false, error: "Elige o escribe el modelo." };
   if (d.ca && !PEM.test(d.ca.trim())) return { ok: false, error: "El certificado tiene que estar en formato PEM." };
   const r = await revisarConDns(String(d.url ?? ""));
   if (!r.ok) return { ok: false, error: r.error };

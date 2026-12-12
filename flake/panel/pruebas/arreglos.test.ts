@@ -102,7 +102,7 @@ test("el peso que sale de nix build --dry-run", () => {
 });
 
 test("un pedido de instalar, una tarjeta: el catálogo e instalar_app comparten la respuesta y \"Ahora no\" corta todo", async () => {
-  // system-57, 10-dic: "Instalame GIMP" sacó la tarjeta del catálogo y después la de instalar_app (164 s).
+  // system-57, 10-dic: "Instálame GIMP" sacó la tarjeta del catálogo y después la de instalar_app (164 s).
   const pedidos = await import("../servidor/pedidos.ts");
   const { oir } = await import("../servidor/eventos.ts");
   const { antesDelPedido } = await import("../servidor/capacidades.ts");
@@ -120,7 +120,7 @@ test("un pedido de instalar, una tarjeta: el catálogo e instalar_app comparten 
     // 1. Sí en la tarjeta del catálogo: instala, el motor lo sabe y instalar_app no vuelve a preguntar.
     limpiar();
     const c1 = ctxDe("p-gimp-si");
-    const antes = await antesDelPedido("Instalame GIMP", "s-si", "local", c1.confirmar, inst);
+    const antes = await antesDelPedido("Instálame GIMP", "s-si", "local", c1.confirmar, inst);
     assert.deepEqual(tarjetas, ["Instalar GIMP 3.0.4"]);
     assert.deepEqual(instaladas, ["gimp"]);
     assert.match(antes.renglones, /\[capacidad\] ya quedó instalado GIMP con el sí de la persona: no lo instales de nuevo/);
@@ -139,7 +139,7 @@ test("un pedido de instalar, una tarjeta: el catálogo e instalar_app comparten 
     instaladas.length = 0;
     limpiar();
     const c3 = ctxDe("p-gimp-no");
-    const no = await antesDelPedido("Instalame GIMP", "s-no", "local", c3.confirmar, inst);
+    const no = await antesDelPedido("Instálame GIMP", "s-no", "local", c3.confirmar, inst);
     assert.match(no.renglones, /no quiso instalar GIMP/);
     const r3 = await h("instalar_app").ejecutar({ nombre: "gimp" }, c3);
     assert.equal(r3.ok, false);
@@ -171,17 +171,17 @@ test("un pedido de instalar, una tarjeta: el catálogo e instalar_app comparten 
 
 test("pedido de instalar: qué es y qué nombra", async () => {
   const { pedidoDeInstalar, entradasDeObjetivo } = await import("../servidor/capacidades.ts");
-  assert.deepEqual(pedidoDeInstalar("Instalame el programa GIMP para editar fotos"), { objetivo: "gimp", compuesto: false });
-  assert.deepEqual(pedidoDeInstalar("¿Me instalás Audacity, por favor?"), { objetivo: "audacity", compuesto: false });
-  assert.deepEqual(pedidoDeInstalar("instalá gimp y editá la foto"), { objetivo: "gimp", compuesto: true });
-  assert.deepEqual(pedidoDeInstalar("Instalame un programa para editar fotos"), { objetivo: "", compuesto: false });
-  for (const no of ["no instales nada", "desinstalá gimp", "¿cómo se instala gimp?", "abrí gimp", "qué hora es"]) assert.equal(pedidoDeInstalar(no), null, no);
+  assert.deepEqual(pedidoDeInstalar("Instálame el programa GIMP para editar fotos"), { objetivo: "gimp", compuesto: false });
+  assert.deepEqual(pedidoDeInstalar("¿Me instalas Audacity, por favor?"), { objetivo: "audacity", compuesto: false });
+  assert.deepEqual(pedidoDeInstalar("instala gimp y edita la foto"), { objetivo: "gimp", compuesto: true });
+  assert.deepEqual(pedidoDeInstalar("Instálame un programa para editar fotos"), { objetivo: "", compuesto: false });
+  for (const no of ["no instales nada", "desinstala gimp", "¿cómo se instala gimp?", "abre gimp", "qué hora es"]) assert.equal(pedidoDeInstalar(no), null, no);
   assert.deepEqual(entradasDeObjetivo("gimp").map((e) => e.id), ["gimp"]);
   assert.deepEqual(entradasDeObjetivo("suite de oficina").map((e) => e.id), ["libreoffice"]);
 });
 
 test("tarjeta de instalar sin respuesta: vence corto, no instala, la cola sigue y no cuenta como «Ahora no»", async () => {
-  // Banco del 10-dic, system-59: "Instalame el programa GIMP para editar fotos" dejó la tarjeta 10 minutos con la cola
+  // Banco del 10-dic, system-59: "Instálame el programa GIMP para editar fotos" dejó la tarjeta 10 minutos con la cola
   // frenada (el contestador de la prueba había perdido la clave al reiniciarse el panel).
   const pedidos = await import("../servidor/pedidos.ts");
   const { oir } = await import("../servidor/eventos.ts");
@@ -189,7 +189,7 @@ test("tarjeta de instalar sin respuesta: vence corto, no instala, la cola sigue 
   const ctxDe = (pid: string): Contexto => ({ confirmar: (a, d, op) => pedidos.pedirConfirmacion(pid, a, d, op), imagenAlModelo: false });
   const instaladas: string[] = [];
   const inst = { app: async (p: string) => { instaladas.push(p); return { ok: true, texto: `HECHO: instalé ${p}` }; }, quitarApp: async () => ({ ok: true, texto: "" }) };
-  const texto = "Instalame el programa GIMP para editar fotos";
+  const texto = "Instálame el programa GIMP para editar fotos";
   process.env.NEXOS_TOPE_INSTALAR_MS = "600"; // corto, pero más que lo que tarda en mostrarse la tarjeta
   const tarjetas: string[] = [];
   let contestar: boolean | null = null;
@@ -203,7 +203,7 @@ test("tarjeta de instalar sin respuesta: vence corto, no instala, la cola sigue 
     assert.deepEqual(instaladas, [], "sin respuesta no instala");
     assert.match(r.renglones, /Nadie contestó la pregunta para instalar GIMP/);
     // El pedido termina sin motor y lo dice claro.
-    assert.match(respuestaDeInstalar(pedidoDeInstalar(texto), r) ?? "", /^No instalé GIMP: nadie contestó la pregunta en 1 minuto\. Si lo querés, pedímelo de nuevo\.$/);
+    assert.match(respuestaDeInstalar(pedidoDeInstalar(texto), r) ?? "", /^No instalé GIMP: nadie contestó la pregunta en 1 minuto\. Si lo quieres, pídemelo de nuevo\.$/);
     // instalar_app en el mismo pedido tampoco pregunta (la tarjeta que venció corta).
     const r2 = await h("instalar_app").ejecutar({ nombre: "gimp" }, ctxDe("p-vence"));
     assert.equal(r2.ok, false);
@@ -215,9 +215,9 @@ test("tarjeta de instalar sin respuesta: vence corto, no instala, la cola sigue 
     assert.equal(tarjetas.length, 2);
     assert.match(respuestaDeInstalar(pedidoDeInstalar(texto), r3) ?? "", /^No instalé GIMP: dijiste que ahora no/);
     // Después de "Ahora no", pedirlo por su nombre lo ofrece otra vez; lo que el panel propone solo, no.
-    assert.equal((await antesDelPedido("instalá gimp", "s-vence", "local", ctxDe("p-vence-3").confirmar, inst)).tarjeta?.respuesta, "no");
+    assert.equal((await antesDelPedido("instala gimp", "s-vence", "local", ctxDe("p-vence-3").confirmar, inst)).tarjeta?.respuesta, "no");
     assert.equal(tarjetas.length, 3);
-    assert.equal((await antesDelPedido("retocá esta foto con gimp", "s-vence", "local", ctxDe("p-vence-4").confirmar, inst)).tarjeta, undefined);
+    assert.equal((await antesDelPedido("retoca esta foto con gimp", "s-vence", "local", ctxDe("p-vence-4").confirmar, inst)).tarjeta, undefined);
     assert.equal(tarjetas.length, 3);
     // Si la persona sigue con otro pedido, la tarjeta de instalar que espera se cierra sin instalar (la cola sigue);
     // otras tarjetas (un comando) no.
@@ -236,12 +236,12 @@ test("tarjeta de instalar sin respuesta: vence corto, no instala, la cola sigue 
     try {
       const cerrada = await antesDelPedido(texto, "s-otro", "local", ctxDe("p-otro-pedido").confirmar, inst);
       assert.equal(cerrada.tarjeta?.respuesta, "otro_pedido");
-      assert.equal(respuestaDeInstalar(pedidoDeInstalar(texto), cerrada), "No instalé GIMP: llegó otro pedido antes de que contestaras y la pregunta se cerró sin instalar. Si lo querés, pedímelo de nuevo.");
+      assert.equal(respuestaDeInstalar(pedidoDeInstalar(texto), cerrada), "No instalé GIMP: llegó otro pedido antes de que contestaras y la pregunta se cerró sin instalar. Si lo quieres, pídemelo de nuevo.");
       assert.match(cerrada.renglones, /La pregunta para instalar GIMP se cerró sin instalar porque llegó otro pedido/);
       const porHerramienta = await h("instalar_app").ejecutar({ nombre: "gimp" }, ctxDe("p-otro-pedido-2"));
       assert.match(porHerramienta.texto, /la pregunta se cerró sin instalar porque llegó otro pedido/);
-      const sinMotor = await pedidos.instalarSinMotor("instalame audacity", { renglones: "", instalado: [], avisos: [] }, ctxDe("p-otro-pedido-3"), (_n, f) => f);
-      assert.equal(sinMotor.final, "No instalé audacity: llegó otro pedido antes de que contestaras y la pregunta se cerró sin instalar. Si lo querés, pedímelo de nuevo.");
+      const sinMotor = await pedidos.instalarSinMotor("instálame audacity", { renglones: "", instalado: [], avisos: [] }, ctxDe("p-otro-pedido-3"), (_n, f) => f);
+      assert.equal(sinMotor.final, "No instalé audacity: llegó otro pedido antes de que contestaras y la pregunta se cerró sin instalar. Si lo quieres, pídemelo de nuevo.");
       assert.deepEqual(instaladas, [], "no instaló nada");
     } finally {
       cierra();
@@ -266,30 +266,30 @@ test("pedido de instalar sin motor: termina en la tarjeta o en un «no se puede�
   try {
     // Un paquete fuera del catálogo: instalar_app como paso, con su tarjeta; el final es lo que pasó.
     limpiar();
-    let r = await pedidos.instalarSinMotor("instalame audacity", vacio, ctxDe("p-audacity"), comoPaso);
-    assert.equal(r.final, "Listo: instalé audacity. Lo abrís desde el menú de apps.");
+    let r = await pedidos.instalarSinMotor("instálame audacity", vacio, ctxDe("p-audacity"), comoPaso);
+    assert.equal(r.final, "Listo: instalé audacity. Lo abres desde el menú de apps.");
     assert.match(readFileSync(marca("sudo"), "utf8"), /nexos-apply (--trabajo \S+ )?instalar audacity/);
     contestar = false;
     limpiar();
-    r = await pedidos.instalarSinMotor("instalame audacity", vacio, ctxDe("p-audacity-no"), comoPaso);
+    r = await pedidos.instalarSinMotor("instálame audacity", vacio, ctxDe("p-audacity-no"), comoPaso);
     assert.match(r.final ?? "", /^No instalé audacity: dijiste que ahora no/);
     assert.equal(existsSync(marca("sudo")), false);
     // Un nombre que NixOS no tiene: no se pregunta y se dice rápido, sin el modelo (banco del 10-dic, system-61:
-    // "instalame algoquenoexiste" pasó por el modelo 38 s). Con los parecidos que sugiere nix, si los hay.
+    // "instálame algoquenoexiste" pasó por el modelo 38 s). Con los parecidos que sugiere nix, si los hay.
     writeFileSync(join(bin, "nix"), `#!/bin/sh\necho "$@" >> ${marca("nix")}\necho "error: attribute 'algoquenoexiste' missing" >&2\nexit 1\n`);
     limpiar();
-    r = await pedidos.instalarSinMotor("instalame algoquenoexiste", vacio, ctxDe("p-ps"), comoPaso);
-    assert.equal(r.final, "No hay ningún programa «algoquenoexiste» para instalar en NixOS. Si me decís para qué lo querés, busco uno parecido.");
+    r = await pedidos.instalarSinMotor("instálame algoquenoexiste", vacio, ctxDe("p-ps"), comoPaso);
+    assert.equal(r.final, "No hay ningún programa «algoquenoexiste» para instalar en NixOS. Si me dices para qué lo quieres, busco uno parecido.");
     assert.equal(existsSync(marca("sudo")), false);
     writeFileSync(join(bin, "nix"), `#!/bin/sh\necho "error:\n       … while evaluating\n       error: attribute 'gimpp' missing\n       Did you mean one of gimp, gimp3 or gimpPlugins?" >&2\nexit 1\n`);
-    r = await pedidos.instalarSinMotor("instalame gimpp", vacio, ctxDe("p-gimpp"), comoPaso);
-    assert.equal(r.final, "No hay ningún programa «gimpp» para instalar en NixOS. Parecidos: gimp, gimp3, gimpPlugins; si es alguno, pedime «instalá gimp».");
+    r = await pedidos.instalarSinMotor("instálame gimpp", vacio, ctxDe("p-gimpp"), comoPaso);
+    assert.equal(r.final, "No hay ningún programa «gimpp» para instalar en NixOS. Parecidos: gimp, gimp3, gimpPlugins; si es alguno, pídeme «instala gimp».");
     // Sin nombre concreto: sigue el motor con el mismo renglón.
-    r = await pedidos.instalarSinMotor("Instalame un programa para editar fotos", vacio, ctxDe("p-fotos"), comoPaso);
+    r = await pedidos.instalarSinMotor("Instálame un programa para editar fotos", vacio, ctxDe("p-fotos"), comoPaso);
     assert.equal(r.final, undefined);
     assert.match(r.renglones, /es un pedido de instalar/);
     // Lo que no es instalar no se toca.
-    assert.deepEqual(await pedidos.instalarSinMotor("abrí gimp", { ...vacio, renglones: "x" }, ctxDe("p-abrir"), comoPaso), { renglones: "x", final: undefined });
+    assert.deepEqual(await pedidos.instalarSinMotor("abre gimp", { ...vacio, renglones: "x" }, ctxDe("p-abrir"), comoPaso), { renglones: "x", final: undefined });
   } finally {
     writeFileSync(join(bin, "nix"), nixOriginal);
     dejar();
@@ -297,18 +297,18 @@ test("pedido de instalar sin motor: termina en la tarjeta o en un «no se puede�
 });
 
 test("sí o no por voz con la tarjeta de instalar abierta: contesta esa tarjeta, con la seguridad del botón", async () => {
-  // Revisión de Fable a e3ad3a2, punto 4: "sí, instalalo" entraba como pedido nuevo y cerraba la tarjeta sin instalar.
+  // Revisión de Fable a e3ad3a2, punto 4: "sí, instálalo" entraba como pedido nuevo y cerraba la tarjeta sin instalar.
   const pedidos = await import("../servidor/pedidos.ts");
   const { oir } = await import("../servidor/eventos.ts");
   const { antesDelPedido, pedidoDeInstalar } = await import("../servidor/capacidades.ts");
   const op = () => ({ si: "Instalar", no: "Ahora no", instalar: ["gimp"] });
   // Las respuestas cortas, como las escribe la transcripción.
-  for (const si of ["Sí.", "Nexo, sí, instalalo.", "dale", "Sí, por favor", "ok", "Instalalo"]) assert.equal(pedidos.respuestaCorta(si), "si", si);
-  for (const no of ["No.", "Ahora no", "no, gracias", "Cancelá", "Todavía no"]) assert.equal(pedidos.respuestaCorta(no), "no", no);
-  for (const duda of ["sí, pero después", "sí o no", "instalá gimp", "abrí el navegador", "no sé"]) assert.equal(pedidos.respuestaCorta(duda), null, duda);
+  for (const si of ["Sí.", "Nexo, sí, instálalo.", "dale", "Sí, por favor", "ok", "Instálalo"]) assert.equal(pedidos.respuestaCorta(si), "si", si);
+  for (const no of ["No.", "Ahora no", "no, gracias", "Cancela", "Todavía no"]) assert.equal(pedidos.respuestaCorta(no), "no", no);
+  for (const duda of ["sí, pero después", "sí o no", "instala gimp", "abre el navegador", "no sé"]) assert.equal(pedidos.respuestaCorta(duda), null, duda);
   // Sí: instala; no: no instala.
   let t = pedidos.pedirConfirmacion("p-voz-si", "Instalar GIMP 3.0.4", "...", op());
-  assert.equal(pedidos.contestarTarjetaPorTexto("Nexo, sí, instalalo."), "contestada");
+  assert.equal(pedidos.contestarTarjetaPorTexto("Nexo, sí, instálalo."), "contestada");
   assert.equal(await t, true);
   t = pedidos.pedirConfirmacion("p-voz-no", "Instalar GIMP 3.0.4", "...", op());
   assert.equal(pedidos.contestarTarjetaPorTexto("ahora no"), "contestada");
@@ -332,9 +332,9 @@ test("sí o no por voz con la tarjeta de instalar abierta: contesta esa tarjeta,
   // La tarjeta del catálogo contestada por voz instala.
   const instaladas: string[] = [];
   const inst = { app: async (p: string) => { instaladas.push(p); return { ok: true, texto: `HECHO: instalé ${p}` }; }, quitarApp: async () => ({ ok: true, texto: "" }) };
-  const dejar = oir((ev) => { if (ev.tipo === "confirmacion") pedidos.contestarTarjetaPorTexto("sí, instalalo"); });
+  const dejar = oir((ev) => { if (ev.tipo === "confirmacion") pedidos.contestarTarjetaPorTexto("sí, instálalo"); });
   try {
-    const r = await antesDelPedido("Instalame GIMP", "s-voz", "local", (x, d, o) => pedidos.pedirConfirmacion("p-voz-cat", x, d, o), inst);
+    const r = await antesDelPedido("Instálame GIMP", "s-voz", "local", (x, d, o) => pedidos.pedirConfirmacion("p-voz-cat", x, d, o), inst);
     assert.equal(r.tarjeta?.respuesta, "si");
     assert.deepEqual(instaladas, ["gimp"]);
   } finally {
@@ -344,8 +344,8 @@ test("sí o no por voz con la tarjeta de instalar abierta: contesta esa tarjeta,
   const fuente = readFileSync(new URL("../servidor/pedidos.ts", import.meta.url), "utf8");
   assert.ok(/const contestada = actual \? contestarTarjetaPorTexto\(texto\) : null;[\s\S]{0,700}?if \(actual && contestada\) return actual;\n[^\n]*\n[^\n]*\n\s*cerrarTarjetasDeInstalar\(\);/.test(fuente), "encolar: primero contesta la tarjeta, después la cierra");
   // Lo que no es un programa no es un pedido de instalar (no gasta la búsqueda).
-  for (const no of ["quiero instalar una impresora", "instalá la actualización", "instalame el driver de la impresora", "instalá el idioma inglés"]) assert.equal(pedidoDeInstalar(no), null, no);
-  assert.deepEqual(pedidoDeInstalar("instalá redis"), { objetivo: "redis", compuesto: false });
+  for (const no of ["quiero instalar una impresora", "instala la actualización", "instálame el driver de la impresora", "instala el idioma inglés"]) assert.equal(pedidoDeInstalar(no), null, no);
+  assert.deepEqual(pedidoDeInstalar("instala redis"), { objetivo: "redis", compuesto: false });
 });
 
 test("el sí dicho o escrito solo contesta tarjetas de antes del motor; las de instalar_app en un turno de motor van con el botón", async () => {
@@ -363,7 +363,7 @@ test("el sí dicho o escrito solo contesta tarjetas de antes del motor; las de i
     const herramienta = h("instalar_app").ejecutar({ nombre: "gimp" }, ctxDe("p-motor-si"));
     const tarjeta = await esperarTarjeta();
     assert.equal(tarjeta.accion, "Instalar GIMP");
-    assert.equal(pedidos.contestarTarjetaPorTexto("Nexo, sí, instalalo."), "boton");
+    assert.equal(pedidos.contestarTarjetaPorTexto("Nexo, sí, instálalo."), "boton");
     assert.equal(pedidos.contestarTarjetaPorTexto("dale"), "boton");
     await new Promise((ok) => setTimeout(ok, 30));
     assert.equal(abiertas().length, 1, "la tarjeta sigue abierta");
@@ -385,14 +385,14 @@ test("el sí dicho o escrito solo contesta tarjetas de antes del motor; las de i
   // 3. La tarjeta del catálogo (antes del motor): el sí dicho instala; el no dicho, no.
   const instaladas: string[] = [];
   const inst = { app: async (p: string) => { instaladas.push(p); return { ok: true, texto: `HECHO: instalé ${p}` }; }, quitarApp: async () => ({ ok: true, texto: "" }) };
-  let decir = "sí, instalalo";
+  let decir = "sí, instálalo";
   const dejar = oir((ev) => { if (ev.tipo === "confirmacion") pedidos.contestarTarjetaPorTexto(decir); });
   try {
-    const si = await antesDelPedido("Instalame GIMP", "s-catalogo-si", "claude", ctxDe("p-cat-si").confirmar, inst);
+    const si = await antesDelPedido("Instálame GIMP", "s-catalogo-si", "claude", ctxDe("p-cat-si").confirmar, inst);
     assert.equal(si.tarjeta?.respuesta, "si");
     assert.deepEqual(instaladas, ["gimp"]);
     decir = "no";
-    const no = await antesDelPedido("Instalame GIMP", "s-catalogo-no", "claude", ctxDe("p-cat-no").confirmar, inst);
+    const no = await antesDelPedido("Instálame GIMP", "s-catalogo-no", "claude", ctxDe("p-cat-no").confirmar, inst);
     assert.equal(no.tarjeta?.respuesta, "no");
     assert.deepEqual(instaladas, ["gimp"], "el no dicho no instaló");
   } finally {
@@ -404,7 +404,7 @@ test("el sí dicho o escrito solo contesta tarjetas de antes del motor; las de i
   assert.ok(/if \(actual && contestada === "boton"\) \{[\s\S]{0,500}?return actual;\n\s*\}/.test(fuente), "con «boton» la tarjeta queda abierta");
 });
 
-test("«instalá GIMP y abrilo»: una sola instalación, abre la app de verdad y la respuesta no contradice a los pasos", async () => {
+test("«instala GIMP y ábrelo»: una sola instalación, abre la app de verdad y la respuesta no contradice a los pasos", async () => {
   // system-62 (bf1d473), con el Local: la tarjeta del catálogo instaló GIMP, el modelo instaló también gimp-with-plugins
   // (segunda tarjeta), abrir_app("gimp-with-plugins") falló y el final dijo "El sistema ya tenía GIMP instalado… Lo abrí".
   const pedidos = await import("../servidor/pedidos.ts");
@@ -425,13 +425,13 @@ test("«instalá GIMP y abrilo»: una sola instalación, abre la app de verdad y
     : f;
   const binFalso = mkdtempSync(join(tmpdir(), "nexos-bin-"));
   try {
-    assert.deepEqual(pedidoDeInstalar("Instalá GIMP y abrilo"), { objetivo: "gimp", compuesto: false, abrir: true });
-    assert.deepEqual(pedidoDeInstalar("instalá gimp y abrí gimp"), { objetivo: "gimp", compuesto: false, abrir: true });
-    assert.deepEqual(pedidoDeInstalar("Instalame GIMP y ponelo"), { objetivo: "gimp", compuesto: false, abrir: true });
-    assert.deepEqual(pedidoDeInstalar("instalá gimp y abrí la foto playa.jpg con gimp"), { objetivo: "gimp", compuesto: true });
+    assert.deepEqual(pedidoDeInstalar("Instala GIMP y ábrelo"), { objetivo: "gimp", compuesto: false, abrir: true });
+    assert.deepEqual(pedidoDeInstalar("instala gimp y abre gimp"), { objetivo: "gimp", compuesto: false, abrir: true });
+    assert.deepEqual(pedidoDeInstalar("Instálame GIMP y ponlo"), { objetivo: "gimp", compuesto: false, abrir: true });
+    assert.deepEqual(pedidoDeInstalar("instala gimp y abre la foto playa.jpg con gimp"), { objetivo: "gimp", compuesto: true });
     // 1. El catálogo instala y abre, en el panel y sin motor: una tarjeta, una instalación, la app del catálogo.
     limpiar();
-    const texto = "Instalá GIMP y abrilo";
+    const texto = "Instala GIMP y ábrelo";
     const r = await antesDelPedido(texto, "s-abrir", "local", ctxDe("p-abrir").confirmar, inst);
     const fin = await pedidos.instalarSinMotor(texto, r, ctxDe("p-abrir"), comoPaso);
     assert.equal(fin.final, "Listo: instalé GIMP y lo abrí.");
@@ -459,7 +459,7 @@ test("«instalá GIMP y abrilo»: una sola instalación, abre la app de verdad y
     // Aunque todavía no figure instalado: la tarjeta de GIMP ya dijo que sí en este pedido, así que no sale otra, y se
     // instala el GIMP del catálogo, no la variante.
     delete process.env.NEXOS_BIN;
-    const r4 = await antesDelPedido("Instalame GIMP", "s-variante", "local", ctxDe("p-variante-2").confirmar, { app: async () => ({ ok: true, texto: "HECHO: listo" }), quitarApp: inst.quitarApp });
+    const r4 = await antesDelPedido("Instálame GIMP", "s-variante", "local", ctxDe("p-variante-2").confirmar, { app: async () => ({ ok: true, texto: "HECHO: listo" }), quitarApp: inst.quitarApp });
     assert.equal(r4.tarjeta?.respuesta, "si");
     await h("instalar_app").ejecutar({ nombre: "gimp-with-plugins" }, ctxDe("p-variante-2"));
     assert.equal(tarjetas.length, 1, "una sola tarjeta en el pedido");
@@ -470,7 +470,7 @@ test("«instalá GIMP y abrilo»: una sola instalación, abre la app de verdad y
     const pasos = [
       { herramienta: "instalar_app", entrada: JSON.stringify({ nombre: "gimp" }), salida: "HECHO: gimp instalado (generación 62)" },
       { herramienta: "buscar_paquete", entrada: JSON.stringify({ texto: "gimp" }), salida: "Paquetes encontrados: gimp, gimp-with-plugins" },
-      { herramienta: "abrir_app", entrada: JSON.stringify({ nombre: "gimp-with-plugins" }), salida: "NO SE PUDO: no hay ninguna app instalada llamada «gimp-with-plugins». Ofrecé buscarla para instalarla." },
+      { herramienta: "abrir_app", entrada: JSON.stringify({ nombre: "gimp-with-plugins" }), salida: "NO SE PUDO: no hay ninguna app instalada llamada «gimp-with-plugins». Ofrece buscarla para instalarla." },
     ];
     const nombreDe = (n: string) => (n === "gimp" ? "GIMP" : n);
     assert.equal(corregirFinal("El sistema ya tenía GIMP instalado, así que no hizo falta instalarlo. Lo abrí directamente.", pasos, nombreDe),
@@ -510,7 +510,7 @@ test("Fable 1: corregirFinal no pisa lo que el agente resolvió por otra vía (u
 test("Fable 2: un sí dicho o escrito no contesta una tarjeta de un pedido que mandó otro programa", async () => {
   const pedidos = await import("../servidor/pedidos.ts");
   const t = pedidos.pedirConfirmacion("p-ajeno", "Instalar GIMP 3.0.4", "...", { si: "Instalar", no: "Ahora no", instalar: ["gimp"], deOtroPrograma: true });
-  assert.equal(pedidos.contestarTarjetaPorTexto("sí, instalalo"), "boton", "sigue esperando el botón");
+  assert.equal(pedidos.contestarTarjetaPorTexto("sí, instálalo"), "boton", "sigue esperando el botón");
   assert.equal(pedidos.contestarTarjetaPorTexto("no"), "contestada", "el no sí la corta");
   assert.equal(await t, false);
   // En el panel sale del pedido en curso (deAfuera u otro agente), no de lo que diga la herramienta.
@@ -534,7 +534,7 @@ test("Fable 4: corregirFinal corrige un «lo instalé» falso cuando instalar_ap
   const nombreDe = (n: string) => (n === "gimp" ? "GIMP" : n);
   const no = { herramienta: "instalar_app", entrada: JSON.stringify({ nombre: "gimp" }), salida: "NO SE PUDO: no se instaló GIMP: la persona dijo que ahora no (o ya lo había dicho en este pedido); en este pedido no se instala nada más." };
   assert.equal(corregirFinal("Listo, instalé GIMP.", [no], nombreDe), "No instalé GIMP: dijiste que ahora no.");
-  const noHay = { herramienta: "mcp__nexos__instalar_app", entrada: JSON.stringify({ nombre: "photoshop" }), salida: "NO SE PUDO: no hay ningún paquete «photoshop» en NixOS. Buscá el nombre real con buscar_paquete." };
+  const noHay = { herramienta: "mcp__nexos__instalar_app", entrada: JSON.stringify({ nombre: "photoshop" }), salida: "NO SE PUDO: no hay ningún paquete «photoshop» en NixOS. Busca el nombre real con buscar_paquete." };
   assert.equal(corregirFinal("Lo instalé y quedó listo.", [noHay]), "No instalé photoshop: no hay ningún programa «photoshop» en NixOS.");
   // Lo verdadero queda: "no lo instalé", o un instalar que después sí anduvo.
   assert.equal(corregirFinal("No lo instalé: dijiste que ahora no.", [no], nombreDe), null);
@@ -563,7 +563,7 @@ test("instalar_app de un programa con partes usa la tarjeta del programa entero 
   assert.equal(existsSync(marca("sudo")), false, "sin el sí no instala nada");
 });
 
-test("C3, una sola puerta: con el núcleo, «instalá X» va por él, sin la tarjeta propia ni el instalador del panel (10-dic)", async () => {
+test("C3, una sola puerta: con el núcleo, «instala X» va por él, sin la tarjeta propia ni el instalador del panel (10-dic)", async () => {
   const { antesDelPedido, respuestaDeInstalar, pedidoDeInstalar } = await import("../servidor/capacidades.ts");
   const propias: string[] = [];
   const instaladas: string[] = [];
@@ -572,7 +572,7 @@ test("C3, una sola puerta: con el núcleo, «instalá X» va por él, sin la tar
   const pedidos: Array<{ ids: string[]; programa?: string; nombre: string }> = [];
   let contesta: { ok: boolean; texto: string; respuesta?: "no" | "vencida" } = { ok: true, texto: "HECHO: se instaló GIMP (generación 7, se puede deshacer)." };
   const porNucleo = async (ids: string[], programa: string | undefined, nombre: string) => { pedidos.push({ ids, programa, nombre }); return contesta; };
-  const texto = "Instalame GIMP";
+  const texto = "Instálame GIMP";
   const final = (r: Awaited<ReturnType<typeof antesDelPedido>>) => respuestaDeInstalar(pedidoDeInstalar(texto), r) ?? "";
   // Confirmar en la tarjeta del núcleo: instalado, sin otra tarjeta.
   const r = await antesDelPedido(texto, "s-nucleo-1", "claude", confirmar, inst, undefined, porNucleo);
@@ -621,12 +621,12 @@ test("«No ofrecer más» en la tarjeta del núcleo (formato de 51): Nexo no vue
     return llamadas;
   };
   try {
-    assert.deepEqual(await propone("abrí blender y modelá un cubo", "s-nof-1"), [["blender", "blender-mcp"]], "sin el no, se propone");
+    assert.deepEqual(await propone("abre blender y modela un cubo", "s-nof-1"), [["blender", "blender-mcp"]], "sin el no, se propone");
     // El núcleo anota todas las capacidades de la solicitud que la persona marcó.
     lista = ["blender-app", "blender-mcp"];
     assert.equal(puerta.vetadaPorElNucleo("blender"), true);
-    assert.deepEqual(await propone("abrí blender y modelá un cubo", "s-nof-2"), [], "con «No ofrecer más», Nexo no lo propone");
-    assert.equal((await propone("Instalame Blender", "s-nof-3")).length, 1, "si la persona lo nombra para instalarlo, sí");
+    assert.deepEqual(await propone("abre blender y modela un cubo", "s-nof-2"), [], "con «No ofrecer más», Nexo no lo propone");
+    assert.equal((await propone("Instálame Blender", "s-nof-3")).length, 1, "si la persona lo nombra para instalarlo, sí");
     assert.deepEqual(nombrados, [false, true], "la propuesta va con el agente; lo nombrado, como pedido de la persona (pide «dueño»)");
   } finally { puerta.activarPuerta(null); rmSync(eco, { recursive: true, force: true }); }
 });

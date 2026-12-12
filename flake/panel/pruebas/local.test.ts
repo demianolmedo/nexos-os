@@ -45,7 +45,7 @@ test("prefijo corto: 10 herramientas agrupadas y por debajo del tope (2.4)", () 
   assert.deepEqual(nombres, ["comando", "apps", "abrir_url", "medios", "que_hay", "pantalla", "navegador", "leer_skill", "memoria", "equipo"]);
   // Medido con el tokenizador (tests/fichas_local.py): 1.278 fichas con 772 + 2.743 caracteres. El tope de caracteres
   // avisa antes de pasar las 1.300 fichas; la cuenta exacta va con el tokenizador.
-  assert.ok(pre.instrucciones().length + JSON.stringify(pre.HERRAMIENTAS_LOCAL).length <= 3560, "el prefijo creció: contalo con tests/fichas_local.py");
+  assert.ok(pre.instrucciones().length + JSON.stringify(pre.HERRAMIENTAS_LOCAL).length <= 3560, "el prefijo creció: cuéntalo con tests/fichas_local.py");
 });
 
 test("de la herramienta agrupada a la real", () => {
@@ -91,7 +91,7 @@ test("veraz: lo que afirma sin herramientas se marca, y lo que se guarda lleva l
 });
 
 test("más órdenes directas (2.5): las variantes que transcribe la voz", () => {
-  for (const t of ["dime qué hora es", "Hola Nexo, ¿qué ahora es?", "decime qué hora es"]) {
+  for (const t of ["dime qué hora es", "Hola Nexo, ¿qué ahora es?", "dime qué hora es"]) {
     assert.equal(ordenDirecta(t, () => ({ app: undefined, candidatas: [] }))?.tipo, "respuesta", t);
   }
 });

@@ -31,7 +31,7 @@ Con un micrófono virtual (la frase entra al micrófono sin pasar por los parlan
 cambia durante la prueba y se devuelve al terminar):
   $PY -I $B interrumpir --motor-ok             criterio 8: "Hola Nexo, ¿qué hora es?" mientras NexOS habla (hace un pedido)
   $PY -I $B solo-frase                         criterio 10: "Hola Nexo" y nada más mientras habla
-  $PY -I $B parar --motor-ok                   criterio 12: "pará" y otra orden con un pedido largo (hace pedidos)
+  $PY -I $B parar --motor-ok                   criterio 12: "para" y otra orden con un pedido largo (hace pedidos)
   $PY -I $B silenciar                          criterios 13, 14 y 17: silencio a mitad de la toma y al sacarlo
   $PY -I $B salidas                            criterio 15: pausa, bloqueo (lo desbloquea la persona), pw-record y servicio
   $PY -I $B guardian                           criterio 16: kill -9 a nexos-oido justo después de la detección
@@ -92,10 +92,10 @@ TASA_PIPER = 22050
 TASA_MIC = 16000
 
 FRASES = [  # 10 órdenes distintas para el banco (criterio 3)
-    "Hola Nexo, ¿qué hora es?", "Hola Nexo, abrí la terminal.", "Hola Nexo, subí el volumen.",
-    "Hola Nexo, buscá recetas de pan.", "Hola Nexo, cerrá esta ventana.", "Hola Nexo, poné música tranquila.",
-    "Hola Nexo, ¿cuánta batería queda?", "Hola Nexo, abrí el gestor de archivos.", "Hola Nexo, bajá el brillo.",
-    "Hola Nexo, mostrame las descargas.",
+    "Hola Nexo, ¿qué hora es?", "Hola Nexo, abre la terminal.", "Hola Nexo, sube el volumen.",
+    "Hola Nexo, busca recetas de pan.", "Hola Nexo, cierra esta ventana.", "Hola Nexo, pon música tranquila.",
+    "Hola Nexo, ¿cuánta batería queda?", "Hola Nexo, abre el gestor de archivos.", "Hola Nexo, baja el brillo.",
+    "Hola Nexo, muéstrame las descargas.",
 ]
 # Variaciones de la voz sintética (velocidad y entonación): con una sola voz instalada, es lo que da "10 grabaciones".
 VARIANTES = [(1.0, 0.667), (0.9, 0.5), (1.1, 0.8), (0.95, 0.6), (1.05, 0.7), (0.85, 0.55), (1.15, 0.75), (1.0, 0.4),
@@ -517,7 +517,7 @@ def c_nivel_persona(a) -> int:
     with escucha_en_pausa():
         time.sleep(3)
         g = Grabador()
-        nota("hablá ahora")
+        nota("habla ahora")
         time.sleep(15)
         x = g.parar()
     n = nivel_voz(x)
@@ -616,7 +616,7 @@ def c_apagada(a) -> int:
             except urllib.error.HTTPError as e:
                 if e.code != 403:
                     raise
-                anunciar("La prueba apagó 'Hola Nexo': volvé a prenderla en Más, Escucha", "isla")
+                anunciar("La prueba apagó 'Hola Nexo': vuelve a prenderla en Más, Escucha", "isla")
                 nota("la escucha quedó apagada: la persona la vuelve a prender en la isla (Más, Escucha)")
     return veredicto("1", not eco and not oido and not fuente,
                      f"pgrep nexos-oido-eco: {eco or 'nada'}; pgrep nexos-oido: {oido or 'nada'}; "
@@ -718,7 +718,7 @@ def c_caida(a) -> int:
 
 def preparar_motor(a):
     if not a.motor_ok and not motor_gratis():
-        raise SystemExit("esta prueba hace pedidos: elegí el motor Local en el panel o pasá --motor-ok")
+        raise SystemExit("esta prueba hace pedidos: elige el motor Local en el panel o pasa --motor-ok")
 
 
 def c_interrumpir(a) -> int:
@@ -807,7 +807,7 @@ def c_reproductor(a) -> int:
         sh("xdotool", "key", "XF86AudioPlay")
     detalle = (f"playerctl -l: {lista or 'nada'}; la isla {'APARECE' if isla else 'no aparece'}; tecla de pausa: la voz "
                f"{'sigue' if sigue else 'SE CORTÓ'}" + (f", el video {'se pausó' if pausado else 'NO se pausó'}" if video
-                                                       else " (sin video sonando: poné uno para ver que se pausa)"))
+                                                       else " (sin video sonando: pon uno para ver que se pausa)"))
     return veredicto("11", not isla and sigue and (pausado or not video), detalle)
 
 
@@ -817,7 +817,7 @@ def ids_de_pedidos() -> set:
 
 
 def pedido_largo() -> str:
-    r = api("/api/pedido", {"texto": "Escribí los números del uno al doscientos, uno por línea, despacio, y al final decí listo."})
+    r = api("/api/pedido", {"texto": "Escribe los números del uno al doscientos, uno por línea, despacio, y al final di listo."})
     return r.get("id", "")
 
 
@@ -827,7 +827,7 @@ def c_parar(a) -> int:
         pedido_largo()
         esperar(lambda: (api("/api/estado", metodo="GET").get("actual") or {}).get("estado") in ("pensando", "ejecutando"), 60, 1)
         desde = time.time()
-        oir_frase_virtual("Hola Nexo, pará.")
+        oir_frase_virtual("Hola Nexo, para.")
         v, s = esperar(lambda: (api("/api/estado", metodo="GET").get("actual") or {}).get("estado") in (None, "parado")
                        or lineas("nexos-panel", desde, "se detiene como con el botón Parar"), 30, 0.5)
         parado = bool(v)
@@ -835,12 +835,12 @@ def c_parar(a) -> int:
         esperar(lambda: (api("/api/estado", metodo="GET").get("actual") or {}).get("estado") in ("pensando", "ejecutando"), 60, 1)
         cola0 = len(api("/api/estado", metodo="GET").get("cola") or [])
         desde2 = time.time()
-        oir_frase_virtual("Hola Nexo, abrí la terminal.")
+        oir_frase_virtual("Hola Nexo, abre la terminal.")
         ocupado, _ = esperar(lambda: lineas("nexos-oido", desde2, "respuesta del panel: ocupado"), 30, 0.5)
         cola1 = len(api("/api/estado", metodo="GET").get("cola") or [])
         api("/api/parar", {})
     return veredicto("12", parado and bool(ocupado) and cola1 == cola0,
-                     f"'pará': pedido {'detenido' if parado else 'NO detenido'} ({s:.1f} s); 'abrí la terminal': "
+                     f"'para': pedido {'detenido' if parado else 'NO detenido'} ({s:.1f} s); 'abre la terminal': "
                      f"{'tono de ocupado' if ocupado else 'sin tono de ocupado'}, cola {cola0} -> {cola1}")
 
 
@@ -914,7 +914,7 @@ def c_salidas(a) -> int:
             if nombre == "pausa":
                 api("/api/escucha/pausa", {"pausa": False})
             elif nombre == "bloqueo":
-                input("Desbloqueá la pantalla y apretá Enter acá... ")
+                input("Desbloquea la pantalla y aprieta Enter acá... ")
             elif nombre == "servicio":
                 sh("systemctl", "--user", "start", "nexos-oido")
             esperar(lambda: estado_oido() in ("escuchando", "sin_eco"), 20, 0.3)
@@ -981,7 +981,7 @@ def c_persona(a) -> int:
     if not a.cada:
         for i in range(10):
             desde = time.time()
-            input(f"\n[{i + 1}/10] Apretá Enter y decí 'Hola Nexo'... ")
+            input(f"\n[{i + 1}/10] Aprieta Enter y di 'Hola Nexo'... ")
             ok = esperar_deteccion(desde, 8) is not None
             oidas += ok
             nota("oída" if ok else "NO oída")

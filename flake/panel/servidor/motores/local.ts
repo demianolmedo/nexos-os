@@ -21,8 +21,8 @@ import type { Parte } from "./transporte.ts";
 
 const TOPE_PASOS = 12;
 /** Pedido de instalar que el modelo contestó sin intentarlo (ver deInstalar en ejecutar). */
-const EMPUJON_INSTALAR = "[NexOS] Es un pedido de instalar y todavía no hiciste nada. Ahora: apps con accion instalar y el nombre del paquete (si no lo sabés, accion buscar). La herramienta le pregunta a la persona. Si no se puede, decí en una frase por qué. No describas un plan.";
-const NO_INSTALE = "No instalé nada: no llegué a saber qué programa instalar. Decime su nombre, por ejemplo «instalá gimp».";
+const EMPUJON_INSTALAR = "[NexOS] Es un pedido de instalar y todavía no hiciste nada. Ahora: apps con accion instalar y el nombre del paquete (si no lo sabes, accion buscar). La herramienta le pregunta a la persona. Si no se puede, di en una frase por qué. No describas un plan.";
+const NO_INSTALE = "No instalé nada: no llegué a saber qué programa instalar. Dime su nombre, por ejemplo «instala gimp».";
 // Tope de largo de cada respuesta del modelo (spec del Local rápido, 2.5): un poema de 132 fichas tardó 30 s. Alcanza para
 // un llamado a herramienta con un comando o una nota de varias líneas.
 const TOPE_RESPUESTA = 256;
@@ -60,7 +60,7 @@ function herramientasLocal(): unknown[] {
   return HERRAMIENTAS_LOCAL;
 }
 
-/** "Preguntale al investigador cuánta RAM…": va directo por la cola, sin pasar por el modelo (con el Local eran minutos). */
+/** "Pregúntale al investigador cuánta RAM…": va directo por la cola, sin pasar por el modelo (con el Local eran minutos). */
 function directoA2a(texto: string, yo: string): { agente: string; mensaje: string } | null {
   const nombres = agentes().map((a) => a.nombre).filter((n) => n && n !== yo);
   if (!nombres.length) return null;
@@ -213,7 +213,7 @@ export const local: Motor = {
     // (banco del 10-dic, system-59: leyó la skill imagenes y contestó "Primero leeré..., luego intentaré instalar GIMP"
     // sin hacer nada). Si contesta sin intentarlo, se le pide una vez que lo haga; si vuelve a contestar sin intentarlo,
     // el final es un "no instalé" claro.
-    // Solo un pedido que es nada más instalar (revisión de Fable a e3ad3a2): en "instalá GIMP y abrilo" la tarjeta del
+    // Solo un pedido que es nada más instalar (revisión de Fable a e3ad3a2): en "instala GIMP y ábrelo" la tarjeta del
     // catálogo ya instaló antes del motor y el Local sigue con lo demás. Tampoco si el panel ya resolvió la tarjeta
     // (sus renglones lo dicen) ni, más abajo, si el pedido ya tuvo un paso con HECHO o buscó el paquete.
     const pideInstalar = pedidoDeInstalar(pedido ?? (texto.split(/\nPedido:\s*/).pop() ?? texto));
@@ -311,7 +311,7 @@ export const local: Motor = {
         // ayer?" o "¿quién soy?" la necesitan: revisión de Fable, punto 2). El disco y la memoria del equipo siguen yendo
         // directo al dato (memoriaParaDato, más abajo).
         if (vuelta === 0 && charla && llamadas.length > 0 && llamadas.every((ll) => (ll.function?.name ?? "") === "leer_skill")) {
-          for (const ll of llamadas) historia.push({ role: "tool", tool_name: ll.function?.name ?? "", content: "No hace falta para esto: es charla o una pregunta general. Contestá directo, en una o dos frases. Un dato del equipo o del momento nunca se inventa: se pide a su herramienta." });
+          for (const ll of llamadas) historia.push({ role: "tool", tool_name: ll.function?.name ?? "", content: "No hace falta para esto: es charla o una pregunta general. Contesta directo, en una o dos frases. Un dato del equipo o del momento nunca se inventa: se pide a su herramienta." });
           continue;
         }
         let unicaAccion: string | null = null; // la frase de la única herramienta de acción del pedido (2.5)
@@ -345,7 +345,7 @@ export const local: Motor = {
           const abreRegistro = t.tipo === "herramienta" && t.nombre === "abrir_app" && /(^|\/)(conversaciones|registro|cerebro|agentes)\//.test(String(t.args.archivo ?? ""));
           if (memoriaParaDato || abreRegistro) {
             salida = memoriaParaDato
-              ? `NO HACE FALTA: ${datoEquipo ? `el ${datoEquipo} del equipo` : "lo que pasó en el equipo"} no está en la memoria. Usá que_hay (te da el dato real).`
+              ? `NO HACE FALTA: ${datoEquipo ? `el ${datoEquipo} del equipo` : "lo que pasó en el equipo"} no está en la memoria. Usa que_hay (te da el dato real).`
               : "NO SE PUDO: eso es un registro de la memoria de los agentes, no un archivo para abrir.";
             emitir({ tipo: "paso_inicio", id, herramienta: nombre, clase: clasePaso(nombre), titulo: memoriaParaDato ? "La memoria no sabe eso" : "No es un archivo para abrir", entrada: JSON.stringify(args, null, 2) });
             emitir({ tipo: "paso_fin", id, ok: false, salida });
@@ -355,8 +355,8 @@ export const local: Motor = {
           }
           if (previa !== undefined || alQuePregunto) {
             salida = alQuePregunto
-              ? `NO HACE FALTA: tu respuesta le llega sola a ${preguntante} cuando termines. Contestá en el mensaje, sin herramientas.`
-              : `YA LO HICISTE en este pedido: ${cortar(previa!, 400)}\nNo lo repitas: contestá con eso, sin herramientas.`;
+              ? `NO HACE FALTA: tu respuesta le llega sola a ${preguntante} cuando termines. Contesta en el mensaje, sin herramientas.`
+              : `YA LO HICISTE en este pedido: ${cortar(previa!, 400)}\nNo lo repitas: contesta con eso, sin herramientas.`;
             repetidas++;
             emitir({ tipo: "paso_inicio", id, herramienta: nombre, clase: clasePaso(nombre), titulo: alQuePregunto ? `No hace falta escribirle a ${preguntante}` : "Ya hecho en este pedido", entrada: JSON.stringify(args, null, 2) });
             emitir({ tipo: "paso_fin", id, ok: true, salida });
@@ -406,7 +406,7 @@ export const local: Motor = {
             const ag = String(t.args.nombre ?? "").toLowerCase().normalize("NFD").replace(/[^a-z0-9-]/g, "").slice(0, 25);
             emitir({ tipo: "paso_inicio", id, herramienta: real, clase: clasePaso(real), titulo: `Crear el agente ${ag}`, entrada: JSON.stringify(t.args, null, 2) });
             // La herramienta la ven todos (prefijo único), pero solo el coordinador crea agentes.
-            if ((agente ?? AGENTE) !== AGENTE) salida = "NO SE PUDO: solo el coordinador (nexo) crea agentes. Pedíselo con equipo (decir).";
+            if ((agente ?? AGENTE) !== AGENTE) salida = "NO SE PUDO: solo el coordinador (nexo) crea agentes. Pídeselo con equipo (decir).";
             else if (!memoria) salida = "NO SE PUDO: la memoria común todavía no está lista.";
             else {
               const r = await memoria.llamar("crear_agente", { ficha: { nombre: ag, rol: { tipo: "area", funcion: String(t.args.funcion ?? "").slice(0, 200) } } });
@@ -429,7 +429,7 @@ export const local: Motor = {
             if (real === "decirle_a" && (!argsReal.agente || !nombres.includes(String(argsReal.agente).toLowerCase()))) {
               // Sin agente (o uno que no existe): la lista del equipo, que ya no va en el prefijo (2.1).
               const lista = agentes().filter((x) => x.nombre !== (agente ?? AGENTE)).map((x) => `- ${x.nombre}${x.funcion ? `: ${x.funcion.split(/[.;]/)[0].slice(0, 80)}` : ""}`).join("\n");
-              salida = `${argsReal.agente ? `No hay ningún agente "${String(argsReal.agente)}". ` : ""}El equipo:\n${lista || "(solo vos)"}`;
+              salida = `${argsReal.agente ? `No hay ningún agente "${String(argsReal.agente)}". ` : ""}El equipo:\n${lista || "(solo tú)"}`;
               emitir({ tipo: "paso_fin", id, ok: !argsReal.agente, salida });
             } else if (!memoria) {
               salida = "NO SE PUDO: la memoria común todavía no está lista.";
@@ -479,7 +479,7 @@ export const local: Motor = {
         }
       }
       conversaciones.set(idSesion, historia);
-      emitir({ tipo: "final", texto: `Paré a los ${TOPE_PASOS} pasos sin terminar. Revisá los pasos y pedímelo de otra forma.` });
+      emitir({ tipo: "final", texto: `Paré a los ${TOPE_PASOS} pasos sin terminar. Revisa los pasos y pídemelo de otra forma.` });
     } catch (e) {
       if (señal.aborted) return;
       emitir({ tipo: "error", mensaje: `Motor Local: ${String((e as Error)?.message ?? e)}` });

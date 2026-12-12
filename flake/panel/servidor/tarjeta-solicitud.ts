@@ -97,7 +97,7 @@ export function tarjetaDe(s: SolicitudLeida, n: Nombres): Tarjeta | null {
     // Uno por vez: prender o apagar lo que anota el vigía, o los nombres de los archivos (M1).
     if (typeof d.nombres_archivos === "boolean") {
       return d.nombres_archivos
-        ? sin("Nexo anota los nombres de tus archivos", ["Los nombres de lo que bajás y guardás quedan en la bitácora y le llegan a Nexo (también a su motor, si es de la nube)"])
+        ? sin("Nexo anota los nombres de tus archivos", ["Los nombres de lo que bajas y guardas quedan en la bitácora y le llegan a Nexo (también a su motor, si es de la nube)"])
         : sin("Nexo deja de anotar los nombres de tus archivos", ["De los archivos nuevos queda la carpeta, el tipo y el tamaño, sin el nombre"]);
     }
     if (typeof d.activo !== "boolean") return null;
@@ -134,7 +134,7 @@ export function tarjetaDe(s: SolicitudLeida, n: Nombres): Tarjeta | null {
     const herramienta = String(d.herramienta ?? ""), nivel = String(d.nivel ?? "");
     if (ids.length !== 1 || !HERRAMIENTA.test(herramienta) || !PERMISO[nivel]) return null;
     const que = (caps[0].c?.herramientas?.find((h) => h.nombre === herramienta)?.que ?? "").replace(/\.$/, "");
-    const detalle = nivel === "apagada" ? ["Ningún agente va a poder usarla" + (que ? `: ${que.charAt(0).toLowerCase()}${que.slice(1)}` : ""), "La podés volver a prender cuando quieras"]
+    const detalle = nivel === "apagada" ? ["Ningún agente va a poder usarla" + (que ? `: ${que.charAt(0).toLowerCase()}${que.slice(1)}` : ""), "La puedes volver a prender cuando quieras"]
       : nivel === "siempre" ? ["Cada vez que un agente la quiera usar, te pregunta antes", ...(que ? [`Sirve para: ${que}`] : [])]
         : ["Pregunta antes solo si es algo importante, como viene de fábrica", ...(que ? [`Sirve para: ${que}`] : [])];
     return { titulo: corto(`${nombre(caps[0])}: «${herramienta}» ${PERMISO[nivel]}`, 120), detalle, noOfrecer: false };
@@ -166,7 +166,7 @@ export function tarjetaDe(s: SolicitudLeida, n: Nombres): Tarjeta | null {
     if (pide && pide !== "dueño") detalle.push(`Lo pide ${n.agente(pide)}`);
     if (motores.length) {
       // Un motor no se reparte entre agentes: se usa al elegirlo; después se inicia sesión con la cuenta del fabricante.
-      for (const x of motores) detalle.push(`Después iniciás sesión en ${nombre(x)} con tu cuenta de ${x.c?.de ?? "su fabricante"}`);
+      for (const x of motores) detalle.push(`Después inicias sesión en ${nombre(x)} con tu cuenta de ${x.c?.de ?? "su fabricante"}`);
       return { titulo: corto(`${ACCION[s.tipo]} ${queSe}`, 120), detalle: detalle.slice(0, 20), noOfrecer: false };
     }
     const para = d.para;
@@ -176,7 +176,7 @@ export function tarjetaDe(s: SolicitudLeida, n: Nombres): Tarjeta | null {
         : conector ? (caps.every((x) => x.c?.tipo === "conector") ? "solo Nexo (los conectores)" : "la app y la skill, todos; el conector, solo Nexo") : "todos los agentes";
     detalle.push(`Lo van a usar: ${usan}`);
   } else {
-    for (const x of caps) detalle.push(nombre(x) + (s.tipo === "quitar" && x.c?.tipo === "skill" && x.c.instalada_por === "por_fuera" ? ": queda guardada por si la querés de vuelta" : ""));
+    for (const x of caps) detalle.push(nombre(x) + (s.tipo === "quitar" && x.c?.tipo === "skill" && x.c.instalada_por === "por_fuera" ? ": queda guardada por si la quieres de vuelta" : ""));
     if (pide && pide !== "dueño") detalle.push(`Lo pide ${n.agente(pide)}`);
   }
   // "No ofrecer más" (formato de 51): solo en instalar, cuando no lo pidió el dueño (una propuesta de Nexo o de un agente).

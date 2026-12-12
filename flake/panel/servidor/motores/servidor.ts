@@ -45,7 +45,7 @@ export function motorServidor(s: Servidor, claves: Claves): Motor {
       const base = { id: s.id, nombre: s.nombre, version: s.tipo === "ollama" ? "Ollama" : "compatible con OpenAI" };
       let k: string | undefined;
       try { k = await clave(); } catch {
-        const e: EstadoMotor = { ...base, instalado: true, sesion: false, estado: "sin_sesion", detalle: "No se pudo leer la clave guardada: escribila de nuevo en el servidor." };
+        const e: EstadoMotor = { ...base, instalado: true, sesion: false, estado: "sin_sesion", detalle: "No se pudo leer la clave guardada: escríbela de nuevo en el servidor." };
         cache = { t: Date.now(), e };
         return e;
       }

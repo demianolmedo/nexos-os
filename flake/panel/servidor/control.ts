@@ -63,7 +63,7 @@ export function urlDeBusqueda(texto: string): string {
 /** Abre una dirección en el navegador de NexOS y comprueba la pestaña; si no está, con el navegador del sistema. */
 export async function abrirUrl(destino: string, opciones: { busqueda?: boolean; nueva?: boolean } = {}): Promise<{ ok: boolean; texto: string }> {
   const url = opciones.busqueda ? urlDeBusqueda(destino) : resolverUrl(destino);
-  if (!url) return resultado(false, `«${destino}» no es una dirección ni un sitio conocido.`, "Pasá una dirección (por ejemplo youtube.com) o usá busqueda para buscarlo.");
+  if (!url) return resultado(false, `«${destino}» no es una dirección ni un sitio conocido.`, "Pasa una dirección (por ejemplo youtube.com) o usa busqueda para buscarlo.");
   if (existsSync("/run/current-system/sw/bin/nexos-navegador") || process.env.NEXOS_NAVEGADOR_PRUEBA) {
     const r = await nav.abrir(url, opciones.nueva !== false);
     if (r.ok && r.normal) {
@@ -148,7 +148,7 @@ function recordar(id: string): void {
   try { writeFileSync(ULTIMO(), id); } catch { /* sin runtime */ }
 }
 
-/** Los reproductores que la escucha "Hola Nexo" acaba de pausar (para que "pausá" dicho por voz cuente). */
+/** Los reproductores que la escucha "Hola Nexo" acaba de pausar (para que "pausa" dicho por voz cuente). */
 function pausadosPorElOido(): string[] {
   try {
     const d = JSON.parse(readFileSync(OIDO_PAUSADOS(), "utf8")) as { t: number; reproductores: string[] };
@@ -207,10 +207,10 @@ export async function medios(accion: string, texto = "", alPaso?: (l: string) =>
     }
     return resultado(false, `${r.app} no cambió de tema (sigue «${r.titulo}»): ese reproductor no tiene ${a}.`);
   }
-  return resultado(false, `acción de medios desconocida: ${accion}. Usá estado, reproducir, pausar, siguiente, anterior o poner.`);
+  return resultado(false, `acción de medios desconocida: ${accion}. Usa estado, reproducir, pausar, siguiente, anterior o poner.`);
 }
 
-/** La frase de "poné …": sin anuncio, el título de MPRIS es el del video (la página puede tardar en cambiar el suyo). Con
+/** La frase de "pon …": sin anuncio, el título de MPRIS es el del video (la página puede tardar en cambiar el suyo). Con
  *  un anuncio que sigue (no se salta de fábrica), MPRIS dice el del anuncio: se nombra el video de la página y se dice
  *  que primero va el anuncio. */
 export function fraseDePuesto(r: { titulo?: string; anuncio?: boolean }, mpris?: { titulo: string }): string {
@@ -218,7 +218,7 @@ export function fraseDePuesto(r: { titulo?: string; anuncio?: boolean }, mpris?:
   return r.anuncio ? `suena un anuncio de YouTube; después sigue «${titulo}».` : `suena «${titulo}» en YouTube.`;
 }
 
-/** "Poné <algo> en YouTube": busca, clic en el primer video y comprueba por la página y por MPRIS que suena. */
+/** "Pon <algo> en YouTube": busca, clic en el primer video y comprueba por la página y por MPRIS que suena. */
 export async function poner(texto: string, alPaso?: (l: string) => void): Promise<{ ok: boolean; texto: string }> {
   const q = texto.trim();
   if (!q) return resultado(false, "falta qué poner.");
@@ -530,8 +530,8 @@ export function queHayAFrase(q: QueHay, solo = ""): string {
   const pest = q.pestañas ?? [];
   const lista = (xs: string[]) => xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")} y ${xs.at(-1)}`;
   const fVentanas = q.ventanas.length
-    ? `Tenés ${q.ventanas.length === 1 ? "una ventana" : `${q.ventanas.length} ventanas`}: ${lista(q.ventanas.slice(0, 6).map((v) => v.app === v.titulo || !v.titulo ? v.app : `${v.app} («${corto(v.titulo, 40)}»)`))}.`
-    : "No tenés ventanas abiertas.";
+    ? `Tienes ${q.ventanas.length === 1 ? "una ventana" : `${q.ventanas.length} ventanas`}: ${lista(q.ventanas.slice(0, 6).map((v) => v.app === v.titulo || !v.titulo ? v.app : `${v.app} («${corto(v.titulo, 40)}»)`))}.`
+    : "No tienes ventanas abiertas.";
   const partesPest: string[] = [];
   // Títulos sin el " - YouTube" del final y agrupados: "3 de «Metallica - Whiskey In The Jar»".
   const agrupar = (titulos: string[]) => {

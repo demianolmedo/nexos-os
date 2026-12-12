@@ -151,13 +151,13 @@ export async function listarModelos(cx: Omit<Conexion, "modelo">, tiempoMs = 10_
 export async function probar(cx: Conexion): Promise<{ ok: boolean; modelos: string[]; falla?: Falla; texto: string }> {
   const l = await listarModelos(cx);
   if (!l.ok) return { ok: false, modelos: [], falla: l.falla, texto: l.texto };
-  if (!cx.modelo) return { ok: true, modelos: l.modelos, texto: `Conecta. ${l.modelos.length ? `Tiene ${l.modelos.length} modelo${l.modelos.length === 1 ? "" : "s"}: elegí uno.` : "No dio la lista de modelos: escribí el nombre."}` };
+  if (!cx.modelo) return { ok: true, modelos: l.modelos, texto: `Conecta. ${l.modelos.length ? `Tiene ${l.modelos.length} modelo${l.modelos.length === 1 ? "" : "s"}: elige uno.` : "No dio la lista de modelos: escribe el nombre."}` };
   let texto = "";
   let error: Parte | null = null;
   const control = new AbortController();
   const reloj = setTimeout(() => control.abort(), 120_000);
   try {
-    for await (const p of chatear(cx, { mensajes: [{ role: "user", content: "Respondé solo: ok" }], señal: control.signal })) {
+    for await (const p of chatear(cx, { mensajes: [{ role: "user", content: "Responde solo: ok" }], señal: control.signal })) {
       if (p.error) { error = p; break; }
       if (p.texto) texto += p.texto;
       if (texto.length > 40) { control.abort(); break; }

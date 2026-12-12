@@ -17,7 +17,7 @@ let
 ## Skill:
 $(cat "$sk")"; fi
     # Claude Code no viene en la base (motor a pedido): se usa si la persona lo instaló desde Agentes.
-    command -v claude >/dev/null || { echo "Claude Code no está instalado: elegilo en la app Agentes, en Conexiones."; exit 1; }
+    command -v claude >/dev/null || { echo "Claude Code no está instalado: elígelo en la app Agentes, en Conexiones."; exit 1; }
     claude -p "$*" --append-system-prompt "$sys"
   '';
 in {
@@ -139,17 +139,17 @@ in {
 
   # Claude Code y Codex no vienen en la base ni se bajan al instalar: son motores a pedido (panel/servidor/motores-a-pedido.ts).
   # Un solo navegador en la imagen: el de NexOS (Chromium, panel.nix), que el agente puede manejar. Firefox se suma
-  # pidiéndolo ("instalá Firefox"): con él andan abrir direcciones y lo que suena, no leer páginas ni hacer clic.
+  # pidiéndolo ("instala Firefox"): con él andan abrir direcciones y lo que suena, no leer páginas ni hacer clic.
   environment.systemPackages = with pkgs; [
     git gh fastfetch curl wget htop ripgrep jq python3 tmux
     xfce.xfce4-terminal
     ask-local agent
   ];
 
-  environment.etc."nexos/agents/coder.md".text = "Sos CODER de NexOS: programás/depurás con calidad, seguridad y simplicidad. Conciso. Español, técnicos en inglés.";
-  environment.etc."nexos/agents/ops.md".text = "Sos OPS de NexOS (NixOS): instalás/configurás/monitoreás. Todo reversible (rollback), least privilege, declarativo.";
-  environment.etc."nexos/agents/researcher.md".text = "Sos RESEARCHER de NexOS: investigás con rigor, citás fuentes, distinguís hecho de especulación.";
-  environment.etc."nexos/agents/content.md".text = "Sos CONTENT de NexOS: claro y profesional, NUNCA emojis. No firmás por nadie.";
+  environment.etc."nexos/agents/coder.md".text = "Eres CODER de NexOS: programas/depuras con calidad, seguridad y simplicidad. Conciso. Español neutro de «tú», técnicos en inglés.";
+  environment.etc."nexos/agents/ops.md".text = "Eres OPS de NexOS (NixOS): instalas/configuras/monitoreas. Todo reversible (rollback), least privilege, declarativo.";
+  environment.etc."nexos/agents/researcher.md".text = "Eres RESEARCHER de NexOS: investigas con rigor, citas fuentes, distingues hecho de especulación.";
+  environment.etc."nexos/agents/content.md".text = "Eres CONTENT de NexOS: claro y profesional, NUNCA emojis. No firmas por nadie.";
   environment.etc."nexos/skills/nixos-best-practices.md".text = "Cambios via configuration.nix. nixos-rebuild test antes de switch. Rollback si falla. Secretos como variables fuera del repo.";
 
   system.stateVersion = "25.11";

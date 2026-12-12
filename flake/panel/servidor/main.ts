@@ -78,7 +78,7 @@ const modoPrueba = crearModoPrueba({
 // Un canje fallido del código de la isla es alarma (revisión 2, punto 4): alguien pudo leer el código (va en la línea de
 // comandos de la isla) y canjearlo antes. Se cambian las claves de la ventana y de lectura, se cortan los flujos abiertos,
 // las tarjetas pendientes se cierran como "no", se avisa en pantalla y la isla se reabre con un código nuevo.
-const TEXTO_REANUDAR = "Para volver a escuchar \"Hola Nexo\", tocá el micrófono de la isla.";
+const TEXTO_REANUDAR = "Para volver a escuchar \"Hola Nexo\", toca el micrófono de la isla.";
 const esperarMs = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
 const TEXTO_ALARMA = "Alarma: alguien intentó usar la clave de la isla. NexOS cambió la clave y cerró las preguntas pendientes como \"no\".";
 let alarma: { texto: string; cuando: number } | null = null;
@@ -134,12 +134,12 @@ function prepararAgente(): void {
   try { unlinkSync(join(rutas.agente, "claude-ajustes.json")); } catch { /* no estaba */ }
   writeFileSync(join(rutas.agente, "panel.md"),
     "Estás corriendo dentro del panel de NexOS: el usuario ve cada paso en vivo y tiene Deshacer. " +
-    "Usá las herramientas del servidor MCP nexos cuando correspondan: abrir_url (sitios y links, nunca teclado), medios (qué suena, pausar, reproducir, siguiente, poner algo en YouTube), " +
+    "Usa las herramientas del servidor MCP nexos cuando correspondan: abrir_url (sitios y links, nunca teclado), medios (qué suena, pausar, reproducir, siguiente, poner algo en YouTube), " +
     "que_hay (ventanas, pestañas, lo que suena, lo de segundo plano, y el disco, la memoria, la batería y la conexión a internet), navegador (las páginas por dentro: leer y clic), abrir_app (también un archivo, al final), app (los controles de cualquier ventana como texto), conector (capacidades a pedido), instalar_app, quitar_app, volumen, fondo, gestos y escucha (apagar o pausar la cámara o el micrófono; prenderlos lo confirma la persona en la isla), ventanas, mouse, teclado, captura y pedir_confirmacion. " +
     "Para manejar una app, la escalera de las instrucciones: primero por archivo (nexos-documento, nexos-imagen, nexos-blender), después app, después atajos, al final captura y mouse. " +
     "La pantalla corre como la persona, fuera de tu jaula: no escribe ni hace clic en una terminal, el diálogo de ejecutar ni lo que crea atajos o lanzadores; tus comandos van en tu propia terminal. " +
-    "Solo decís que algo está hecho si la herramienta devolvió HECHO; si devolvió NO SE PUDO, decís qué falló y probás otra vía. Nunca digas que algo está abierto o sonando sin comprobarlo con que_hay o medios. " +
-    "Respondé en castellano, en una o dos frases, sin emojis.\n" + (eco ? INSTRUCCION_ECO + "\n" : ""));
+    "Solo dices que algo está hecho si la herramienta devolvió HECHO; si devolvió NO SE PUDO, dices qué falló y pruebas otra vía. Nunca digas que algo está abierto o sonando sin comprobarlo con que_hay o medios. " +
+    "Responde en español latino neutro, de «tú» (sin voseo ni «usted»), en una o dos frases, sin emojis.\n" + (eco ? INSTRUCCION_ECO + "\n" : ""));
 }
 
 // ---------- Seguridad ----------
@@ -478,7 +478,7 @@ async function cambiarEscucha(preferencia: string): Promise<{ preferencia: strin
   return escucha();
 }
 
-/** Gestos: "prendidos" (el interruptor de "Más" y "Nexo, prendé la cámara") vuelve al último valor prendido. */
+/** Gestos: "prendidos" (el interruptor de "Más" y "Nexo, prende la cámara") vuelve al último valor prendido. */
 function cambiarGestos(cuerpo: Record<string, unknown>) {
   const c = cuerpo.accion === "preferencia" ? { ...cuerpo, valor: ajustesNexos.resolverPrendido("gestos", String(cuerpo.valor ?? "")) } : cuerpo;
   if (c.accion === "preferencia") ajustesNexos.recordarPrendido("gestos", estadoGestos().preferencia);
@@ -487,7 +487,7 @@ function cambiarGestos(cuerpo: Record<string, unknown>) {
   return r;
 }
 
-/** "Nexo, prendé la escucha" o "la cámara" (criterio 27): una tarjeta en la isla; solo con el botón de la persona. */
+/** "Nexo, prende la escucha" o "la cámara" (criterio 27): una tarjeta en la isla; solo con el botón de la persona. */
 async function prenderDesdePedido(que: "escucha" | "camara") {
   return ajustesNexos.prenderConPermiso(que, {
     pedido: pedidoActualId(),
@@ -496,7 +496,7 @@ async function prenderDesdePedido(que: "escucha" | "camara") {
       if (que === "escucha") {
         if (escucha().preferencia === "apagada") await cambiarEscucha("prendida");
         try { unlinkSync(join(rutas.estado, "oido-pausa")); } catch { /* no estaba en pausa */ }
-        return "Escucha prendida: decí «Hola Nexo» cuando quieras.";
+        return "Escucha prendida: di «Hola Nexo» cuando quieras.";
       }
       const g = estadoGestos();
       if (g.preferencia === "apagados") cambiarGestos({ accion: "preferencia", valor: "prendidos" });
@@ -642,7 +642,7 @@ async function api(req: IncomingMessage, res: ServerResponse, u: URL, tipo: Tipo
       return;
     }
     case "/api/interno/encender": {
-      // "Nexo, prendé la escucha" o "la cámara", desde un pedido (herramientas escucha y gestos, y órdenes directas):
+      // "Nexo, prende la escucha" o "la cámara", desde un pedido (herramientas escucha y gestos, y órdenes directas):
       // pregunta en la isla y solo prende con el botón de la persona (criterio 27).
       const que = cuerpo.que === "camara" ? "camara" : cuerpo.que === "escucha" ? "escucha" : null;
       if (!que) { json(res, 400, { error: "que: escucha o camara" }); return; }
@@ -1006,7 +1006,7 @@ const servidor = createServer(async (req, res) => {
       const vencido = acceso.vencido(codigo);
       const r = acceso.canjear(codigo);
       if (!r) {
-        json(res, 403, { error: "código gastado o vencido: abrí Ajustes de NexOS de nuevo desde la isla" });
+        json(res, 403, { error: "código gastado o vencido: abre Ajustes de NexOS de nuevo desde la isla" });
         if (codigo && !vencido) await alarmaDeCanje();
         return;
       }
@@ -1095,7 +1095,7 @@ function pedidoEnCurso(): boolean {
 }
 
 /** Con una grabación manual en curso, "Hola Nexo" no se atiende. Hablar ya no cuenta (la frase corta la voz) y con un
- *  pedido en curso solo vale "pará" (spec de la voz, 3.2 y 3.4). */
+ *  pedido en curso solo vale "para" (spec de la voz, 3.2 y 3.4). */
 function oidoOcupado(): boolean {
   return grabando();
 }
@@ -1185,7 +1185,7 @@ async function deOido(req: IncomingMessage, res: ServerResponse): Promise<void> 
     soltarVoz(false);
     if (d.tipo === "parar") {
       parar();
-      console.log("oido: «pará» con un pedido en curso: se detiene como con el botón Parar");
+      console.log("oido: «para» con un pedido en curso: se detiene como con el botón Parar");
       await listo();
       json(res, 200, { accion: "parar" });
       return;
@@ -1203,7 +1203,7 @@ async function deOido(req: IncomingMessage, res: ServerResponse): Promise<void> 
     if (d.tipo === "pedido") {
       // La ventana lo trata como un dictado: lo manda, o lo deja en la caja si está "Revisar el texto dictado".
       emitir({ tipo: "microfono", estado: "fin", motivo: "oido", texto: d.texto });
-      // "Hola Nexo, pausá" (o "poné otra cosa"): lo que la escucha pausó al oír "Nexo" queda en pausa (control total, 6).
+      // "Hola Nexo, pausa" (o "pon otra cosa"): lo que la escucha pausó al oír "Nexo" queda en pausa (control total, 6).
       const o = ordenDirecta(d.texto);
       const reanudar = !(o?.tipo === "herramienta" && o.herramienta === "medios" && (o.args.accion === "pausar" || o.args.accion === "poner"));
       json(res, 200, { accion: "pedido", reanudar });

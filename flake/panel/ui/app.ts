@@ -104,7 +104,7 @@ async function api<T = unknown>(ruta: string, cuerpo?: unknown): Promise<T> {
     headers: { "X-Nexos-Token": TOKEN, ...(cuerpo !== undefined && !(cuerpo instanceof Blob) ? { "Content-Type": "application/json" } : {}) },
     body: cuerpo === undefined ? undefined : cuerpo instanceof Blob ? cuerpo : JSON.stringify(cuerpo),
   });
-  if (r.status === 401) { estado.desconectado = "El panel se reinició: tocá la burbuja o Super+Espacio."; pintarEstado(); throw new Error("token"); }
+  if (r.status === 401) { estado.desconectado = "El panel se reinició: toca la burbuja o Super+Espacio."; pintarEstado(); throw new Error("token"); }
   const d = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error((d as { error?: string; texto?: string }).error ?? (d as { texto?: string }).texto ?? `HTTP ${r.status}`);
   return d as T;
@@ -267,7 +267,7 @@ function pedidoActivo(): Pedido | undefined {
 function textoEstado(): { clave: string; texto: string } {
   const activo = pedidoActivo();
   if (estado.desconectado) return { clave: "error", texto: estado.desconectado };
-  if (estado.grabando) return { clave: "escuchando", texto: estado.automatico ? "Escuchando: hablá (corta solo al callar)" : "Escuchando: hablá" };
+  if (estado.grabando) return { clave: "escuchando", texto: estado.automatico ? "Escuchando: habla (corta solo al callar)" : "Escuchando: habla" };
   if (estado.transcribiendo) return { clave: "transcribiendo", texto: "Transcribiendo" };
   // "Hola Nexo": mientras nexos-oido graba el pedido y mientras whisper confirma que se dijo "nexo".
   if (estado.escucha.estado === "grabando") return { clave: "escuchando", texto: "Te escucho" };
@@ -500,7 +500,7 @@ async function mostrarConfirmacion(c: Confirmacion & { pantallaCompleta?: boolea
   }
   // Con botones propios (por ejemplo Instalar / Ahora no), el título es la acción tal cual.
   const titulo = c.si ? c.accion : `El agente pregunta: ${c.accion}`;
-  const si = await preguntar(titulo, c.detalle || "¿Lo permitís?", c.si ?? "Permitir", c.no ?? "Cancelar", { enfocar: false, nunca: c.nunca });
+  const si = await preguntar(titulo, c.detalle || "¿Lo permites?", c.si ?? "Permitir", c.no ?? "Cancelar", { enfocar: false, nunca: c.nunca });
   const nunca = !si && modalNunca;
   estado.confirmaciones = estado.confirmaciones.filter((x) => x.id !== c.id);
   pintarEstado();
@@ -673,7 +673,7 @@ function htmlFormServidor(f: FormServidor): string {
       : `<label>Clave, si hace falta <input id="srv-clave" type="password" value="" autocomplete="new-password" spellcheck="false"></label>`}
     <details${f.ca ? " open" : ""}><summary>Certificado propio de la empresa</summary>
       <label class="solo-lector" for="srv-ca">Certificado (PEM)</label><textarea id="srv-ca" rows="3" placeholder="-----BEGIN CERTIFICATE-----" spellcheck="false">${esc(f.ca)}</textarea></details>
-    <label>Modelo ${modelos}<input id="srv-modelo" type="text" value="${esc(f.modelo)}" placeholder="${f.modelos.length ? "o escribilo" : "Tocá Probar para ver la lista, o escribilo"}" autocomplete="off" spellcheck="false"></label>
+    <label>Modelo ${modelos}<input id="srv-modelo" type="text" value="${esc(f.modelo)}" placeholder="${f.modelos.length ? "o escríbelo" : "Toca Probar para ver la lista, o escríbelo"}" autocomplete="off" spellcheck="false"></label>
     ${f.resultado ? `<p class="${f.ok ? "ok-linea" : "error-linea"}" role="status">${esc(f.resultado)}</p>` : ""}
     ${f.aviso ? `<p class="aviso-opcion" role="note">${esc(f.aviso)}</p>` : ""}
     <div class="fila-botones"><button type="button" class="boton chico" data-probar-servidor="1">Probar</button>
@@ -806,7 +806,7 @@ async function verPrevia(modelo: string): Promise<void> {
 
 async function bajarModelo(modelo: string, forzar: boolean): Promise<void> {
   // Sin espacio en la memoria: una segunda confirmación (criterio 11).
-  if (forzar && !(await preguntar("No entra en la memoria", `${modelo} no entra en la memoria de este equipo: puede no arrancar o dejarlo muy lento. ¿Lo bajás igual?`, "Bajar igual", "No"))) return;
+  if (forzar && !(await preguntar("No entra en la memoria", `${modelo} no entra en la memoria de este equipo: puede no arrancar o dejarlo muy lento. ¿Lo bajas igual?`, "Bajar igual", "No"))) return;
   try {
     const r = await api<{ ok: boolean; error?: string; texto?: string }>("/api/local/bajar", { modelo, forzar });
     if (!r.ok) { avisar(r.error ?? "No se pudo bajar."); return; }
@@ -817,7 +817,7 @@ async function bajarModelo(modelo: string, forzar: boolean): Promise<void> {
 }
 
 async function borrarModelo(modelo: string): Promise<void> {
-  if (!(await preguntar("Borrar el modelo", `Se borra ${modelo} de este equipo. Lo podés volver a bajar después.`, "Borrar", "Cancelar"))) return;
+  if (!(await preguntar("Borrar el modelo", `Se borra ${modelo} de este equipo. Lo puedes volver a bajar después.`, "Borrar", "Cancelar"))) return;
   try {
     const r = await api<{ ok: boolean; error?: string; texto?: string }>("/api/local/borrar", { modelo });
     avisar(r.ok ? r.texto ?? "Borrado." : r.error ?? "No se pudo borrar.");
@@ -987,8 +987,8 @@ function pintarSesion(motor: string, r: SesionMotor): void {
   ponerModo("respuesta");
   clearTimeout(estado.relojAviso);
   const t = $("tostada");
-  const texto = r.codigo_usuario ? `Abrí la página de ${nombre} y escribí este código:`
-    : r.pide_codigo ? `Iniciá sesión en la página de ${nombre}. Si te muestra un código, pegalo acá:`
+  const texto = r.codigo_usuario ? `Abre la página de ${nombre} y escribe este código:`
+    : r.pide_codigo ? `Inicia sesión en la página de ${nombre}. Si te muestra un código, pégalo acá:`
       : `Iniciando sesión en ${nombre}…`;
   const enCaja = document.activeElement?.id === "sesion-codigo" ? ($("sesion-codigo") as HTMLInputElement).value : "";
   t.innerHTML = `<div class="sesion-motor" role="group" aria-label="Iniciar sesión en ${esc(nombre)}">
@@ -1081,7 +1081,7 @@ function textoDictado(texto: string, error?: string): void {
   estado.grabando = false;
   pintarEstado();
   if (error) { avisar(error, 6000); return; }
-  if (!texto) { avisar("No se escuchó nada. Mantené apretado el micrófono mientras hablás."); return; }
+  if (!texto) { avisar("No se escuchó nada. Mantén apretado el micrófono mientras hablas."); return; }
   const caja = $<HTMLTextAreaElement>("caja");
   if (estado.revisarVoz) { caja.value = texto; crecerCaja(); if (modoActual() === "reposo" || modoActual() === "actividad") ponerModo("caja", { enfocar: true }); caja.focus(); return; }
   void enviar(texto, true);
@@ -1139,7 +1139,7 @@ async function enviarAudioNavegador(): Promise<void> {
   const audio = new Blob(trozos, { type: grabador?.mimeType || "audio/webm" });
   grabador = null;
   if (descartarNavegador) { estado.transcribiendo = false; pintarEstado(); return; }
-  if (audio.size < 2000) { textoDictado("", "No se escuchó nada. Mantené apretado el micrófono mientras hablás."); return; }
+  if (audio.size < 2000) { textoDictado("", "No se escuchó nada. Mantén apretado el micrófono mientras hablas."); return; }
   try {
     const r = await api<{ texto: string }>("/api/audio", audio);
     textoDictado(r.texto);
@@ -1294,7 +1294,7 @@ function pintarEscucha(): void {
   $("mas-escucha").setAttribute("aria-checked", String(preferencia !== "apagada"));
   $("escucha-estado").textContent = preferencia === "apagada" ? "apagada" : ESTADO_CORTO[e] ?? NOMBRE_ESCUCHA[preferencia] ?? preferencia;
   $("bv-escucha-texto").textContent = preferencia === "apagada"
-    ? "Escucha con “Hola Nexo”: apagada. Prendela si querés hablarle sin tocar nada."
+    ? "Escucha con “Hola Nexo”: apagada. Préndela si quieres hablarle sin tocar nada."
     : `Escucha con “Hola Nexo”: ${NOMBRE_ESCUCHA[preferencia]}. ${preferencia === "automatica" ? "Con batería se pausa sola." : "También con batería."}`;
   const b = $<HTMLButtonElement>("oido");
   b.hidden = preferencia === "apagada";
@@ -1455,12 +1455,12 @@ const GESTOS_GUIA: GestoGuia[] = [
   { id: "abajo", familia: "Palma", nombre: "Barrido hacia abajo", corto: "Abajo", que: "Minimiza la ventana activa.", gestos: ["minimizar"] },
   { id: "dos", familia: "Dos dedos", nombre: "Dos dedos quietos", corto: "Quietos", que: "Pausa o sigue la música o el video.", gestos: ["play_pausa"] },
   { id: "dos_barrido", familia: "Dos dedos", nombre: "Dos dedos a los lados", corto: "A los lados", que: "Pista siguiente o anterior.", gestos: ["pista_siguiente", "pista_anterior"] },
-  { id: "pulgar", familia: "Pulgar", nombre: "Pulgar arriba o abajo", corto: "Arriba o abajo", que: "Sube o baja el volumen mientras lo sostenés.", gestos: ["volumen_sube", "volumen_baja"] },
-  { id: "puno", familia: "Puño", nombre: "Puño sostenido", corto: "Sostenido", que: "Cierra la ventana activa. Abrí la mano para cancelar.", gestos: ["cerrar_ventana"] },
+  { id: "pulgar", familia: "Pulgar", nombre: "Pulgar arriba o abajo", corto: "Arriba o abajo", que: "Sube o baja el volumen mientras lo sostienes.", gestos: ["volumen_sube", "volumen_baja"] },
+  { id: "puno", familia: "Puño", nombre: "Puño sostenido", corto: "Sostenido", que: "Cierra la ventana activa. Abre la mano para cancelar.", gestos: ["cerrar_ventana"] },
   // "Más gestos" (spec 13.7): después de los siete básicos. Se practican aunque estén apagados en Ajustar.
-  { id: "pinza", familia: "Pinza", nombre: "Pinza, como el gesto de OK", corto: "Mover", que: "Pulgar e índice juntos y los otros tres dedos estirados, como el OK. Quieto medio segundo hasta que diga Agarrada, mové la mano y abrila para soltar.", gestos: [], mas: true },
+  { id: "pinza", familia: "Pinza", nombre: "Pinza, como el gesto de OK", corto: "Mover", que: "Pulgar e índice juntos y los otros tres dedos estirados, como el OK. Quieto medio segundo hasta que diga Agarrada, mueve la mano y ábrela para soltar.", gestos: [], mas: true },
   { id: "borde", familia: "Pinza", nombre: "Soltar en un borde", corto: "A un borde", que: "A un lado: media pantalla. Arriba: maximiza.", gestos: [], mas: true },
-  { id: "desplazar", familia: "Dos dedos", nombre: "Dos dedos arriba o abajo", corto: "Desplazar", que: "Desplaza la ventana activa. Sostené lejos para seguir.", gestos: ["desplazar_arriba", "desplazar_abajo"], mas: true },
+  { id: "desplazar", familia: "Dos dedos", nombre: "Dos dedos arriba o abajo", corto: "Desplazar", que: "Desplaza la ventana activa. Sostén lejos para seguir.", gestos: ["desplazar_arriba", "desplazar_abajo"], mas: true },
   { id: "contar", familia: "Contar", nombre: "Contar dedos", corto: "1, 3 o 4", que: "Uno, tres o cuatro dedos sostenidos: los atajos de Ajustar.", gestos: ["atajo_1", "atajo_3", "atajo_4"], mas: true },
 ];
 const NOMBRE_GESTO: Record<string, string> = {
@@ -1471,12 +1471,12 @@ const NOMBRE_GESTO: Record<string, string> = {
   atajo_1: "Atajo de un dedo", atajo_3: "Atajo de tres dedos", atajo_4: "Atajo de cuatro dedos",
 };
 const CASI: Record<string, string> = {
-  sin_armar: "Faltó armar con la palma: mostrala quieta primero",
-  corto: "Muy corto: llevá la mano más lejos",
-  lento: "Muy lento: hacelo de un solo movimiento",
+  sin_armar: "Faltó armar con la palma: muéstrala quieta primero",
+  corto: "Muy corto: lleva la mano más lejos",
+  lento: "Muy lento: hazlo de un solo movimiento",
   soltaste: "Soltaste antes de tiempo",
 };
-const AVISO_VISOR: Record<string, string> = { sin_mano: "No veo ninguna mano", acercar: "Acercá la mano", alejar: "Alejá la mano", luz: "Poca luz" };
+const AVISO_VISOR: Record<string, string> = { sin_mano: "No veo ninguna mano", acercar: "Acerca la mano", alejar: "Aleja la mano", luz: "Poca luz" };
 // Conexiones de los 21 puntos de MediaPipe (muñeca, pulgar, índice, medio, anular, meñique y la palma).
 const HUESOS = [[0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [5, 6], [6, 7], [7, 8], [5, 9], [9, 10], [10, 11], [11, 12], [9, 13], [13, 14], [14, 15], [15, 16], [13, 17], [17, 18], [18, 19], [19, 20], [0, 17]];
 
@@ -1620,7 +1620,7 @@ function practica(d: { que: string; gesto?: string; motivo?: string; fase?: stri
   if (modoActual() !== "guia") return;
   // v2: en la práctica no se mueve ninguna ventana ni se abre ningún atajo; solo se cuenta si salió.
   if (d.que === "arrastre") {
-    if (d.fase === "inicio") { resultadoGuia("Agarrada: mové la mano y abrila para soltar", false); return; }
+    if (d.fase === "inicio") { resultadoGuia("Agarrada: mueve la mano y ábrela para soltar", false); return; }
     if (d.fase !== "fin") return;
     if (d.motivo === "perdida") { resultadoGuia("Se perdió la mano: la ventana quedaría donde estaba", false); return; }
     marcarGuia("pinza", d.motivo === "puno" ? "Soltaste con el puño: no cierra nada" : "Soltaste la ventana");
@@ -1629,7 +1629,7 @@ function practica(d: { que: string; gesto?: string; motivo?: string; fase?: stri
     return;
   }
   if (d.que === "atajo") {
-    if (d.fase === "inicio") resultadoGuia(`Contando ${d.dedos === 1 ? "un dedo" : `${d.dedos} dedos`}: sostené`, false);
+    if (d.fase === "inicio") resultadoGuia(`Contando ${d.dedos === 1 ? "un dedo" : `${d.dedos} dedos`}: sostén`, false);
     else if (d.fase === "cancelado") resultadoGuia(CASI.soltaste, false);
     return;
   }
@@ -2118,7 +2118,7 @@ function enlazar(): void {
 
 enlazar();
 void obtenerClaves().then((ok) => {
-  if (!ok) { estado.desconectado = "Abrí el panel con Super+Espacio (la isla necesita reabrirse)."; pintarEstado(); return; }
+  if (!ok) { estado.desconectado = "Abre el panel con Super+Espacio (la isla necesita reabrirse)."; pintarEstado(); return; }
   conectar();
   cargarTodo().catch(() => {});
 });

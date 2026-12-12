@@ -26,7 +26,7 @@ export type ClasePaso = "comando" | "archivo" | "app" | "pantalla" | "busqueda" 
 /** Los botones de la tarjeta (por defecto Permitir y Cancelar). `nunca` agrega un tercero ("No ofrecer más"). */
 export type OpcionesConfirmar = {
   si?: string; no?: string; nunca?: string; alNunca?: () => void;
-  /** Una tarjeta por pedido al instalar (10-dic: "Instalame GIMP" sacó la del catálogo y la de instalar_app): lo que esta
+  /** Una tarjeta por pedido al instalar (10-dic: "Instálame GIMP" sacó la del catálogo y la de instalar_app): lo que esta
    *  tarjeta instala, por su id del catálogo o su paquete. Si en el mismo pedido ya se dijo que sí a todo eso, no se vuelve a
    *  preguntar; si se dijo que no (o nadie contestó) a una instalación, no se pregunta ninguna otra y es no. */
   instalar?: string[];
@@ -59,7 +59,7 @@ export type Contexto = {
   /** Ejecuta sin pasar por el núcleo: solo la orden ya confirmada en la isla (ejecutar-ordenes.ts). */
   directo?: boolean;
   /** La orden la dio la persona en la isla, directa (escrita o dictada, sin motor ni agente de por medio): solo la pone
-   *  atenderDirecto de pedidos.ts, nunca un motor, el MCP ni otro programa. Con ella, "escribí …" escribe también en una
+   *  atenderDirecto de pedidos.ts, nunca un motor, el MCP ni otro programa. Con ella, "escribe …" escribe también en una
    *  terminal (manos.ts); lo demás de las manos vale igual. */
   ordenDeLaPersona?: true;
   alEmpezarSistema?: () => void;
@@ -252,7 +252,7 @@ async function preguntaPendiente(): Promise<boolean> {
 }
 
 async function pausaSiUsuario(ctx: Contexto): Promise<ResultadoHerramienta | null> {
-  if (await preguntaPendiente()) return { ok: false, texto: "NO SE PUDO: la persona tiene una pregunta por contestar en la isla. Esperá su respuesta; no uses el mouse ni el teclado mientras tanto." };
+  if (await preguntaPendiente()) return { ok: false, texto: "NO SE PUDO: la persona tiene una pregunta por contestar en la isla. Espera su respuesta; no uses el mouse ni el teclado mientras tanto." };
   if (await usuarioIntervino(ctx)) {
     const seguir = await ctx.confirmar("¿Sigo?", "Moviste el mouse mientras manejaba la pantalla. ¿Sigo con lo que estaba haciendo?");
     if (!seguir) return { ok: false, texto: "El usuario tomó el control y pidió no seguir. No vuelvas a usar mouse ni teclado en este pedido." };
@@ -309,7 +309,7 @@ const motorDePaquete = (p: string) => MOTORES_A_PEDIDO.find((m) => m.paquete ===
 export const NEXOS_APPLY_CAMBIO = /nexos-apply["']?\s+(?:--trabajo\s+\S+\s+)?["']?(instalar|quitar|volver|aplicar|traer|_unidad)\b/;
 // Mirar lo que hace nexos-apply (la lista, la generación, si está ocupado, seguir un trabajo) no cambia nada.
 const MIRAR_APPLY = /(?:\bsudo\s+(?:-\S+\s+)*)?(?:\S*\/)?nexos-apply["']?\s+["']?(?:lista|generacion|ocupado|seguir)\b/g;
-export const NO_POR_LA_TERMINAL = "instalar o quitar desde la terminal no está permitido: usá instalar_app o quitar_app, que piden la confirmación en la isla (lo demás que pide administrador lo hace la persona). No lo intentes por otra vía.";
+export const NO_POR_LA_TERMINAL = "instalar o quitar desde la terminal no está permitido: usa instalar_app o quitar_app, que piden la confirmación en la isla (lo demás que pide administrador lo hace la persona). No lo intentes por otra vía.";
 
 /** M2 de la auditoría final: con la puerta única, sudo y los ayudantes de administrador desde la terminal de un agente se
  *  niegan sin preguntar (con el sí de la tarjeta vieja se instalaba sin la solicitud del núcleo). Mirar sigue con su
@@ -458,7 +458,7 @@ async function accionNavegador(a: Record<string, unknown>, ctx: Contexto): Promi
   const c = await nav.conectar();
   if (!c) {
     if (accion === "pestañas") return { ok: true, texto: `${HECHO}el navegador de NexOS está cerrado: no hay pestañas.` };
-    return { ok: false, texto: `${NO_SE_PUDO}el navegador de NexOS está cerrado. Abrí la página con abrir_url.` };
+    return { ok: false, texto: `${NO_SE_PUDO}el navegador de NexOS está cerrado. Abre la página con abrir_url.` };
   }
   try {
     const lista = await nav.pestañas(c, accion === "pestañas");
@@ -518,7 +518,7 @@ async function accionNavegador(a: Record<string, unknown>, ctx: Contexto): Promi
     if (accion === "clic" || accion === "escribir") {
       if (!n && !texto) return { ok: false, texto: `${NO_SE_PUDO}falta n (el número según leer) o texto (el nombre del elemento).` };
       const el = await nav.ubicar(c, pestaña.id, n, texto);
-      if (!el) return { ok: false, texto: `${NO_SE_PUDO}no encontré ${n ? `el elemento ${n}` : `«${texto}»`} en «${pestaña.titulo}». Usá leer para ver los elementos.` };
+      if (!el) return { ok: false, texto: `${NO_SE_PUDO}no encontré ${n ? `el elemento ${n}` : `«${texto}»`} en «${pestaña.titulo}». Usa leer para ver los elementos.` };
       if (accion === "escribir") {
         if (el.contraseña) return { ok: false, texto: `${NO_SE_PUDO}es un campo de contraseña: NexOS no escribe contraseñas. Que la escriba la persona.` };
         const valor = txt(a.valor ?? a.value);
@@ -549,7 +549,7 @@ async function accionNavegador(a: Record<string, unknown>, ctx: Contexto): Promi
       }
       const nuevas = (await nav.pestañas(c, false)).filter((p) => !lista.some((y) => y.id === p.id));
       if (despues.url === antes.url && despues.titulo === antes.titulo && despues.suena === antes.suena && !nuevas.length) {
-        return { ok: true, texto: `${HECHO}hice clic en «${el.nombre}»; la página no cambió de dirección ni de título (puede haber abierto un menú). Leé de nuevo para ver.` };
+        return { ok: true, texto: `${HECHO}hice clic en «${el.nombre}»; la página no cambió de dirección ni de título (puede haber abierto un menú). Lee de nuevo para ver.` };
       }
       const que = nuevas.length ? `se abrió una pestaña nueva: «${tituloSeguro(nuevas[0].titulo)}»` : despues.suena && !antes.suena ? `ahora suena «${tituloSeguro(despues.titulo)}»` : `la página pasó a «${tituloSeguro(despues.titulo)}»`;
       return { ok: true, texto: `${HECHO}hice clic en «${el.nombre}»: ${que}.` };
@@ -580,7 +580,7 @@ export const herramientas: Herramienta[] = [
       if (niegaSudo(cmd, motivo)) return { ok: false, texto: `${NO_SE_PUDO}${NO_POR_LA_TERMINAL}` };
       // Con una tarjeta ya esperando, lo que maneja el mouse o el teclado no corre: podría contestarla (revisión 3, 3.2).
       if (motivo?.includes(MOTIVO_ENTRADA) && (await preguntaPendiente())) {
-        return { ok: false, texto: `${NO_SE_PUDO}la persona tiene una pregunta por contestar en la isla y este comando ${motivo}. Esperá su respuesta.` };
+        return { ok: false, texto: `${NO_SE_PUDO}la persona tiene una pregunta por contestar en la isla y este comando ${motivo}. Espera su respuesta.` };
       }
       // Si en este pedido ya se dijo que no a instalar, nexos-apply instalar por la terminal tampoco pasa (sin otra tarjeta).
       // Un sí anterior no salta este freno: el comando puede traer algo más.
@@ -604,7 +604,7 @@ export const herramientas: Herramienta[] = [
       const nombre = txt(a.nombre ?? a.name).trim();
       if (!nombre) return { ok: false, texto: `${NO_SE_PUDO}falta el nombre del paquete.` };
       // Instalar SIEMPRE pregunta, con el nombre y el peso, con cualquier motor (decisión del 10-dic, tras la prueba en el
-      // equipo: el Local instaló LibreOffice para "creá un Word" sin que nadie contestara nada). Sin respuesta (la tarjeta
+      // equipo: el Local instaló LibreOffice para "crea un Word" sin que nadie contestara nada). Sin respuesta (la tarjeta
       // vence a los 10 minutos) o con "Ahora no", no se instala. La pregunta la hace la herramienta: vale igual por el MCP
       // de Claude y Codex y por el Local.
       const e = entradaDePaquete(nombre);
@@ -619,9 +619,9 @@ export const herramientas: Herramienta[] = [
         if (e) return pedirAccionPorElNucleo("instalar", e, ctx);
         ctx.progreso?.(`Viendo cuánto pesa ${nombre}...`);
         const m = await medirPaquete(nombre, ctx);
-        if (m.noExiste) return { ok: false, texto: `${NO_SE_PUDO}no hay ningún paquete «${nombre}» en NixOS${m.parecidos.length ? ` (parecidos: ${m.parecidos.join(", ")})` : ""}. Buscá el nombre real con buscar_paquete y volvé a llamar a instalar_app; si no hay ninguno parecido, decilo.` };
+        if (m.noExiste) return { ok: false, texto: `${NO_SE_PUDO}no hay ningún paquete «${nombre}» en NixOS${m.parecidos.length ? ` (parecidos: ${m.parecidos.join(", ")})` : ""}. Busca el nombre real con buscar_paquete y vuelve a llamar a instalar_app; si no hay ninguno parecido, dilo.` };
         const id = idDePaquete(nombre);
-        if (!id) return { ok: false, texto: `${NO_SE_PUDO}el nombre «${nombre}» es demasiado largo para ofrecerlo; buscá otro con buscar_paquete.` };
+        if (!id) return { ok: false, texto: `${NO_SE_PUDO}el nombre «${nombre}» es demasiado largo para ofrecerlo; busca otro con buscar_paquete.` };
         anotarSinRevisar({ id, paquete: nombre, nombre, version: m.version ?? "", descarga_mb: m.mb?.descarga ?? -1, disco_mb: m.mb?.disco ?? -1 });
         return porElNucleo({ accion: "instalar", capacidades: [id] }, nombre, ctx);
       }
@@ -633,14 +633,14 @@ export const herramientas: Herramienta[] = [
       ctx.progreso?.(`Viendo cuánto pesa ${nombre}...`);
       const medido = e ? { peso: pesoTexto(e), noExiste: false, parecidos: [] as string[] } : await medirPaquete(nombre, ctx);
       // Un nombre que NixOS no tiene no se pregunta (no hay nada que instalar): se dice, con los parecidos que sugiere nix.
-      if (medido.noExiste) return { ok: false, texto: `${NO_SE_PUDO}no hay ningún paquete «${nombre}» en NixOS${medido.parecidos.length ? ` (parecidos: ${medido.parecidos.join(", ")})` : ""}. Buscá el nombre real con buscar_paquete y volvé a llamar a instalar_app; si no hay ninguno parecido, decilo.` };
+      if (medido.noExiste) return { ok: false, texto: `${NO_SE_PUDO}no hay ningún paquete «${nombre}» en NixOS${medido.parecidos.length ? ` (parecidos: ${medido.parecidos.join(", ")})` : ""}. Busca el nombre real con buscar_paquete y vuelve a llamar a instalar_app; si no hay ninguno parecido, dilo.` };
       const titulo = `Instalar ${e?.nombre ?? nombre}`;
       const detalle = `${e?.puede?.length ? `${e.puede.join("; ")}. ` : ""}Peso: ${medido.peso}. Queda como una generación nueva de NexOS y se puede quitar después.`;
       let vencio = "" as "tiempo" | "otro_pedido" | "";
       if (!(await ctx.confirmar(titulo, detalle, { si: "Instalar", no: "Ahora no", instalar: [clave], alVencer: (m) => { vencio = m ?? "tiempo"; } }))) {
         const porque = vencio === "otro_pedido" ? "la pregunta se cerró sin instalar porque llegó otro pedido"
           : vencio ? "nadie contestó la pregunta a tiempo" : "la persona dijo que ahora no (o ya lo había dicho en este pedido)";
-        return { ok: false, texto: `${NO_SE_PUDO}no se instaló ${e?.nombre ?? nombre}: ${porque}; en este pedido no se instala nada más. Hacé el pedido sin esa app (por archivo, con su skill) o decí el límite; no lo instales por otra vía.` };
+        return { ok: false, texto: `${NO_SE_PUDO}no se instaló ${e?.nombre ?? nombre}: ${porque}; en este pedido no se instala nada más. Haz el pedido sin esa app (por archivo, con su skill) o di el límite; no lo instales por otra vía.` };
       }
       const r = await nexosApply(["instalar", e?.paquete ?? nombre], ctx);
       if (e && r.ok) anotar("alta", e.id, { version: e.version, aprobo: "persona", por: "instalar_app" });
@@ -681,12 +681,12 @@ export const herramientas: Herramienta[] = [
         .sort((p, q) => Number(q.attr === texto) - Number(p.attr === texto) || p.attr.length - q.attr.length)
         .slice(0, 12)
         .map((d) => `- ${d.attr} (${d.version}): ${d.description}`);
-      return { ok: true, texto: filas.length ? `Paquetes encontrados (usá el nombre de la izquierda con instalar_app):\n${filas.join("\n")}` : `No hay paquetes que coincidan con "${texto}".` };
+      return { ok: true, texto: filas.length ? `Paquetes encontrados (usa el nombre de la izquierda con instalar_app):\n${filas.join("\n")}` : `No hay paquetes que coincidan con "${texto}".` };
     },
   },
   {
     nombre: "abrir_app",
-    descripcion: "Abre una app instalada por su nombre o función (por ejemplo: calculadora, gestor de archivos, terminal, editor de texto, navegador). Con archivo (una ruta), abre ese archivo con su app, una sola vez y al final, y comprueba la ventana; si falta la app (oficina, Blender, GIMP) pregunta una vez si instalarla. Para un sitio web (YouTube, Gmail, un dominio) usá abrir_url.",
+    descripcion: "Abre una app instalada por su nombre o función (por ejemplo: calculadora, gestor de archivos, terminal, editor de texto, navegador). Con archivo (una ruta), abre ese archivo con su app, una sola vez y al final, y comprueba la ventana; si falta la app (oficina, Blender, GIMP) pregunta una vez si instalarla. Para un sitio web (YouTube, Gmail, un dominio) usa abrir_url.",
     parametros: { type: "object", properties: { nombre: S, archivo: { ...S, description: "Ruta de un archivo o carpeta para abrir con su app" } } },
     async ejecutar(a, ctx) {
       let archivo = txt(a.archivo ?? a.ruta ?? a.path).trim();
@@ -708,9 +708,9 @@ export const herramientas: Herramienta[] = [
       // Un nombre de paquete con variante ("gimp-with-plugins") busca la app por su nombre de verdad (system-62).
       if (!app) app = appDeVariante(nombre);
       if (!app) {
-        if (esSitioConocido(nombre)) return { ok: false, texto: `${NO_SE_PUDO}«${nombre}» no es una app instalada: es un sitio web. Abrilo con abrir_url.` };
+        if (esSitioConocido(nombre)) return { ok: false, texto: `${NO_SE_PUDO}«${nombre}» no es una app instalada: es un sitio web. Ábrelo con abrir_url.` };
         const todas = leerInventario().apps.map((x) => x.nombre).slice(0, 60).join(", ");
-        return { ok: false, texto: `${NO_SE_PUDO}no hay ninguna app instalada llamada «${nombre}». Ofrecé buscarla para instalarla (buscar_paquete e instalar_app).\nInstaladas: ${todas}.` };
+        return { ok: false, texto: `${NO_SE_PUDO}no hay ninguna app instalada llamada «${nombre}». Ofrece buscarla para instalarla (buscar_paquete e instalar_app).\nInstaladas: ${todas}.` };
       }
       const binario = (app.exec.split(" ")[0].split("/").pop() ?? "").toLowerCase();
       // Las manos (manos.ts): el diálogo de ejecutar y lo que crea atajos, lanzadores o arranques con una orden no los abre
@@ -785,10 +785,10 @@ export const herramientas: Herramienta[] = [
   {
     nombre: "que_paso",
     soloCoordinador: true,
-    descripcion: "Lo que pasó en el equipo, anotado por el vigía aunque nadie te lo haya pedido: apps abiertas y cerradas, errores del sistema, servicios caídos, apps que se cerraron solas, falta de memoria, USB, red, suspensión, instalaciones a mano, archivos nuevos; más los pedidos de la isla y lo que hizo el equipo de agentes. desde y hasta: '1h', '30 min', 'hoy', 'ayer', '2026-12-10 14:00'. tipo: apps, archivos, aparatos, red, errores, instalaciones, energia o pedidos. texto: filtra. por_que: el nombre de una app o un servicio; junta la evidencia de su último cierre (señal, hora, memoria libre, últimas líneas y qué más pasó en ese minuto). Usala antes de suponer qué pasó.",
+    descripcion: "Lo que pasó en el equipo, anotado por el vigía aunque nadie te lo haya pedido: apps abiertas y cerradas, errores del sistema, servicios caídos, apps que se cerraron solas, falta de memoria, USB, red, suspensión, instalaciones a mano, archivos nuevos; más los pedidos de la isla y lo que hizo el equipo de agentes. desde y hasta: '1h', '30 min', 'hoy', 'ayer', '2026-12-10 14:00'. tipo: apps, archivos, aparatos, red, errores, instalaciones, energia o pedidos. texto: filtra. por_que: el nombre de una app o un servicio; junta la evidencia de su último cierre (señal, hora, memoria libre, últimas líneas y qué más pasó en ese minuto). Úsala antes de suponer qué pasó.",
     parametros: { type: "object", properties: { desde: S, hasta: S, tipo: S, texto: S, por_que: S } },
     async ejecutar(a, ctx) {
-      if (!esCoordinador(ctx.agente ?? coordinador())) return { ok: false, texto: `${NO_SE_PUDO}lo que pasa en el equipo lo sabe solo el coordinador (${coordinador()}): pedíselo a él.` };
+      if (!esCoordinador(ctx.agente ?? coordinador())) return { ok: false, texto: `${NO_SE_PUDO}lo que pasa en el equipo lo sabe solo el coordinador (${coordinador()}): pídeselo a él.` };
       return quePaso(a);
     },
   },
@@ -822,7 +822,7 @@ export const herramientas: Herramienta[] = [
   },
   {
     nombre: "gestos",
-    descripcion: "Gestos de la mano con la cámara. accion: pausar, seguir, apagar, prender (pregunta a la persona en la isla) o guia (abre la guía con el visor y la práctica en la isla). Para pedidos como 'apagá los gestos', 'pausá la cámara', 'prendé la cámara' o 'mostrame los gestos'.",
+    descripcion: "Gestos de la mano con la cámara. accion: pausar, seguir, apagar, prender (pregunta a la persona en la isla) o guia (abre la guía con el visor y la práctica en la isla). Para pedidos como 'apaga los gestos', 'pausa la cámara', 'prende la cámara' o 'muéstrame los gestos'.",
     parametros: { type: "object", properties: { accion: S }, required: ["accion"] },
     async ejecutar(a) {
       const accion = txt(a.accion).toLowerCase();
@@ -846,7 +846,7 @@ export const herramientas: Herramienta[] = [
   },
   {
     nombre: "escucha",
-    descripcion: "La escucha «Hola Nexo» (el micrófono que espera la frase). accion: apagar, pausar, prender (pregunta a la persona en la isla) o estado. Para pedidos como 'apagá la escucha', 'dejá de escuchar' o 'prendé la escucha'.",
+    descripcion: "La escucha «Hola Nexo» (el micrófono que espera la frase). accion: apagar, pausar, prender (pregunta a la persona en la isla) o estado. Para pedidos como 'apaga la escucha', 'deja de escuchar' o 'prende la escucha'.",
     parametros: { type: "object", properties: { accion: S }, required: ["accion"] },
     async ejecutar(a) {
       const accion = txt(a.accion).toLowerCase();
@@ -1049,7 +1049,7 @@ export const herramientas: Herramienta[] = [
   },
   {
     nombre: "captura",
-    descripcion: "Saca una captura de la pantalla completa y la guarda en ~/Pictures/Capturas. Usala solo si no hay otra vía para saber qué hay en pantalla.",
+    descripcion: "Saca una captura de la pantalla completa y la guarda en ~/Pictures/Capturas. Úsala solo si no hay otra vía para saber qué hay en pantalla.",
     parametros: { type: "object", properties: {} },
     async ejecutar(_a, ctx) {
       mkdirSync(rutas.capturas, { recursive: true });
@@ -1067,7 +1067,7 @@ export const herramientas: Herramienta[] = [
         const f = await correr("ffmpeg", ["-y", "-loglevel", "error", "-i", ruta, "-vf", "scale='min(1280,iw)':-2", "-q:v", "4", chica], { timeoutMs: 30_000 });
         if (f.codigo === 0 && existsSync(chica)) {
           res.imagen = { base64: readFileSync(chica).toString("base64"), mime: "image/jpeg" };
-          res.texto += " La imagen va adjunta (escalada a 1280 de ancho; multiplicá las coordenadas por el ancho real / 1280).";
+          res.texto += " La imagen va adjunta (escalada a 1280 de ancho; multiplica las coordenadas por el ancho real / 1280).";
         }
       }
       return res;
@@ -1089,11 +1089,11 @@ export const herramientas: Herramienta[] = [
   },
   {
     nombre: "pedir_confirmacion",
-    descripcion: "Pregunta al usuario y espera su respuesta en el panel. Usala SOLO antes de lo que sale de la máquina o no tiene vuelta: mandar mensajes o correos, pagar, publicar, borrar sin respaldo.",
+    descripcion: "Pregunta al usuario y espera su respuesta en el panel. Úsala SOLO antes de lo que sale de la máquina o no tiene vuelta: mandar mensajes o correos, pagar, publicar, borrar sin respaldo.",
     parametros: { type: "object", properties: { accion: S, detalle: S }, required: ["accion"] },
     async ejecutar(a, ctx) {
       const ok = await ctx.confirmar(txt(a.accion), txt(a.detalle));
-      return { ok: true, texto: ok ? "El usuario PERMITIÓ la acción. Podés hacerla." : "El usuario CANCELÓ. No hagas esa acción; avisale que quedó cancelada." };
+      return { ok: true, texto: ok ? "El usuario PERMITIÓ la acción. Puedes hacerla." : "El usuario CANCELÓ. No hagas esa acción; avísale que quedó cancelada." };
     },
   },
 ];

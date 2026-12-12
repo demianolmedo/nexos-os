@@ -123,7 +123,7 @@ export function nombresArchivos(): boolean { return leerCompartido("vigia-ajuste
  *  en "Este equipo". `lugar`: dónde se procesa ese motor (selector, lugarDe). */
 export function textoAlMotor(lugar: { texto: string; fuera: boolean }, nombres: boolean): string {
   if (!lugar.fuera) return "Nexo usa un motor de este equipo: lo que anota del equipo no sale de acá.";
-  const que = `las apps que abrís, lo que se instala, los errores, la red y los aparatos${nombres ? ", y los nombres de los archivos nuevos" : "; de los archivos nuevos, la carpeta, el tipo y el tamaño, sin el nombre"}`;
+  const que = `las apps que abres, lo que se instala, los errores, la red y los aparatos${nombres ? ", y los nombres de los archivos nuevos" : "; de los archivos nuevos, la carpeta, el tipo y el tamaño, sin el nombre"}`;
   return `Con cada pedido a Nexo, un resumen de lo que pasó en el equipo (${que}) sale del equipo: ${lugar.texto.charAt(0).toLowerCase()}${lugar.texto.slice(1)}. La bitácora completa queda en este equipo.`;
 }
 
@@ -401,7 +401,7 @@ export function quePaso(a: ArgsQuePaso, ahora = Date.now(), dir = DIR): { ok: bo
   const TOPE = 60;
   const mostrar = evs.slice(-TOPE);
   const cabeza = `HECHO: lo que pasó en el equipo ${rango} (${evs.length} ${evs.length === 1 ? "evento" : "eventos"}: bitácora del vigía, historial de la isla y registro del equipo; sin títulos de ventanas ni contenido de archivos).`;
-  const antes = evs.length > TOPE ? [`(y ${evs.length - TOPE} anteriores: acotá con desde, tipo o texto)`] : [];
+  const antes = evs.length > TOPE ? [`(y ${evs.length - TOPE} anteriores: acota con desde, tipo o texto)`] : [];
   return { ok: true, texto: [cabeza, ...antes, ...mostrar.map((e) => lineaDe(e, conDia)), ...notas, ...ahoraTxt].join("\n") };
 }
 

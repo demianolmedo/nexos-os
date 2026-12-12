@@ -59,7 +59,7 @@ AVISO_VOLUMEN = os.path.join(HOME, ".local", "state", "nexos", "oido-aviso-volum
 TOKEN = os.path.join(RUNTIME, "nexos", "token")
 ESTADO = os.path.join(RUNTIME, "nexos", "oido-estado")     # para el panel si se reinicia (tmpfs)
 HABLANDO = os.path.join(RUNTIME, "nexos", "hablando")      # lo escribe el panel mientras suena la voz de NexOS
-# Lo que se pausó al oír "Nexo": si la orden es "pausá", el panel lo da por pausado y pide no reanudarlo (control.ts).
+# Lo que se pausó al oír "Nexo": si la orden es "pausa", el panel lo da por pausado y pide no reanudarlo (control.ts).
 PAUSADOS = os.path.join(RUNTIME, "nexos", "oido-pausados.json")
 # Lo que la toma dejó en pausa y todavía no devolvió: si este proceso muere (kill -9), el siguiente lo devuelve.
 EN_PAUSA = os.path.join(RUNTIME, "nexos", "oido-en-pausa.json")
@@ -1069,7 +1069,7 @@ class Servicio:
         if r.get("reanudar", True) is not False:
             self._devolver_audio(toma)
         elif toma:
-            # "Hola Nexo, pausá" o "poné otra cosa": la pausa de la escucha ya es lo que se pidió (control total, 6).
+            # "Hola Nexo, pausa" o "pon otra cosa": la pausa de la escucha ya es lo que se pidió (control total, 6).
             toma["devuelto"] = True
             self.S.borrar_pausado()
         if toma in self.en_vuelo:

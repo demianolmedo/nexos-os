@@ -500,7 +500,7 @@ class PanelYAvisos(unittest.TestCase):
         self.assertEqual(len(eventos(sim, "tono ocupado")), 1)
         self.assertTrue(sim.sonando)
 
-    def test_pausa_por_voz_queda_en_pausa(self):   # "Hola Nexo, pausá" (control total): no se reanuda
+    def test_pausa_por_voz_queda_en_pausa(self):   # "Hola Nexo, pausa" (control total): no se reanuda
         sim, srv = correr(audio(PREVIO, ("voz", 2.0), ("ruido", 4.0)), respuesta={"accion": "pedido", "reanudar": False})
         self.assertEqual(len(sim.ordenes), 1)
         self.assertFalse(sim.sonando)

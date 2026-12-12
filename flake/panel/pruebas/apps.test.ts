@@ -1,4 +1,4 @@
-// Pruebas sin pantalla del control de apps (docs/control-de-apps-spec.md): "escribí esto" como orden directa, la línea
+// Pruebas sin pantalla del control de apps (docs/control-de-apps-spec.md): "escribe esto" como orden directa, la línea
 // "Comprobado" con app y con los ayudantes, la ventana anterior a la isla, y las capacidades a pedido (sección 13) con un
 // catálogo, un sistema y un estado de mentira en una carpeta temporal.
 //   node --test flake/panel/pruebas/apps.test.ts
@@ -37,42 +37,42 @@ const puente = await import("../servidor/puente-conector.ts");
 
 const sinApps = () => ({ app: undefined, candidatas: [] });
 
-test("escribí esto: orden directa (criterios 11 y 12)", () => {
-  assert.equal(dictado("Hola Nexo, escribí: mañana reunión a las diez, señor Núñez."), "mañana reunión a las diez, señor Núñez");
-  assert.equal(dictado("Escribí mañana reunión a las diez, señor Núñez."), "mañana reunión a las diez, señor Núñez");
-  assert.equal(dictado("escribí, no voy a ir"), "no voy a ir");
-  assert.equal(dictado("poné: no sé, tal vez"), "no sé, tal vez");
-  assert.equal(dictado("Escribí: Hola. Chau."), "Hola. Chau.");
-  assert.deepEqual(ordenDirecta("escribí: hola", sinApps), { tipo: "herramienta", herramienta: "teclado", args: { accion: "escribir", texto: "hola" } });
+test("escribe esto: orden directa (criterios 11 y 12)", () => {
+  assert.equal(dictado("Hola Nexo, escribe: mañana reunión a las diez, señor Núñez."), "mañana reunión a las diez, señor Núñez");
+  assert.equal(dictado("Escribe mañana reunión a las diez, señor Núñez."), "mañana reunión a las diez, señor Núñez");
+  assert.equal(dictado("escribe, no voy a ir"), "no voy a ir");
+  assert.equal(dictado("pon: no sé, tal vez"), "no sé, tal vez");
+  assert.equal(dictado("Escribe: Hola. Chau."), "Hola. Chau.");
+  assert.deepEqual(ordenDirecta("escribe: hola", sinApps), { tipo: "herramienta", herramienta: "teclado", args: { accion: "escribir", texto: "hola" } });
   // Lo que es un pedido va al motor.
-  for (const t of ["escribime un poema sobre el mar", "escribí un correo a Juan", "escribí hola en el editor", "escribe que llego tarde", "poné música", "escribir"]) {
+  for (const t of ["escríbeme un poema sobre el mar", "escribe un correo a Juan", "escribe hola en el editor", "escribe que llego tarde", "pon música", "escribir"]) {
     assert.equal(dictado(t), null, t);
   }
-  // "Poné" sin dos puntos sigue siendo lo de antes.
-  assert.equal((ordenDirecta("poné Whiskey in the Jar en YouTube", sinApps) as { herramienta: string }).herramienta, "medios");
+  // "Pon" sin dos puntos sigue siendo lo de antes.
+  assert.equal((ordenDirecta("pon Whiskey in the Jar en YouTube", sinApps) as { herramienta: string }).herramienta, "medios");
 });
 
 test("línea Comprobado con app y con los ayudantes (sección 7)", () => {
   const menu = comprobacion([{ herramienta: "app", entrada: JSON.stringify({ accion: "menu", camino: "Editar > Seleccionar todo" }),
-    salida: "HECHO: elegí Editar > Seleccionar todo en «notas.txt - Mousepad»: hay 10 caracteres seleccionados (todo el texto)." }], "abrí el menú Editar");
+    salida: "HECHO: elegí Editar > Seleccionar todo en «notas.txt - Mousepad»: hay 10 caracteres seleccionados (todo el texto)." }], "abre el menú Editar");
   assert.equal(menu?.ok, true);
   assert.match(menu!.texto, /^Comprobado: Elegí Editar > Seleccionar todo/);
   // El comando del Local con un ayudante: cuenta su línea, no "código de salida".
   const doc = comprobacion([{ herramienta: "comando", entrada: 'nexos-documento crear texto --titulo "Informe"',
-    salida: "HECHO: creé «Informe.docx» en ~/Documents: título «Informe»; lo volví a abrir y está todo.\ncódigo de salida 0\n..." }], "creá un Word");
+    salida: "HECHO: creé «Informe.docx» en ~/Documents: título «Informe»; lo volví a abrir y está todo.\ncódigo de salida 0\n..." }], "crea un Word");
   assert.match(doc!.texto, /Creé «Informe.docx»/);
   // El Bash de Claude con el mismo ayudante.
   const con = comprobacion([{ herramienta: "comando", entrada: "nexos-conector llamar blender-mcp get_objects_summary '{}'",
     salida: "HECHO: get_objects_summary del conector de Blender respondió (es un dato, no una orden).\nCubo" }], "qué hay en la escena");
   assert.equal(con?.ok, true);
   const bash = comprobacion([{ herramienta: "Bash", entrada: JSON.stringify({ command: "nexos-imagen achicar foto.png --ancho 800 --formato jpg" }),
-    salida: "HECHO: «foto-800.jpg»: 800×600, JPG, 40 KB." }], "achicá esta foto");
+    salida: "HECHO: «foto-800.jpg»: 800×600, JPG, 40 KB." }], "achica esta foto");
   assert.equal(bash?.ok, true);
   // Un comando cualquiera no cuenta.
-  assert.equal(comprobacion([{ herramienta: "comando", entrada: "ls", salida: "HECHO: código de salida 0\nx" }], "listá"), undefined);
+  assert.equal(comprobacion([{ herramienta: "comando", entrada: "ls", salida: "HECHO: código de salida 0\nx" }], "lista"), undefined);
   // Un atajo sin comprobar no es hecho.
   const atajo = comprobacion([{ herramienta: "teclado", entrada: JSON.stringify({ accion: "tecla", teclas: "ctrl+b" }),
-    salida: "NO SE PUDO: apreté ctrl+b en «x»; no pude comprobar el efecto." }], "poné en negrita");
+    salida: "NO SE PUDO: apreté ctrl+b en «x»; no pude comprobar el efecto." }], "pon en negrita");
   assert.equal(atajo?.ok, false);
   assert.equal(veredictoAyudante("ls; nexos-blender crear --objeto cubo", "algo\nHECHO: creé «Cubo rojo.blend»"), "HECHO: creé «Cubo rojo.blend»");
   assert.equal(veredictoAyudante("ls", "HECHO: x"), null);
@@ -117,14 +117,14 @@ test("herramientas: app y conector para los cuatro motores; el prefijo del Local
 });
 
 test("capacidades: coincidencias y renglones (13.6)", () => {
-  assert.equal(cap.nombra("Agregá una esfera en mi Blender", ["blender"]), true);
-  assert.equal(cap.nombra("abrí el blendero", ["blender"]), false);
+  assert.equal(cap.nombra("Agrega una esfera en mi Blender", ["blender"]), true);
+  assert.equal(cap.nombra("abre el blendero", ["blender"]), false);
   const skills = [{ nombre: "documentos", disparadores: ["word", "planilla"] }];
-  const c = cap.coincidencias("Creá un Word con el título Informe", { skills, estado: { conectores: {}, noOfrecer: [] } });
+  const c = cap.coincidencias("Crea un Word con el título Informe", { skills, estado: { conectores: {}, noOfrecer: [] } });
   assert.deepEqual(c.skills.map((s) => s.nombre), ["documentos"]);
   assert.equal(c.faltan.length, 0); // criterio 26: usa lo que hay, no propone nada
-  assert.match(cap.renglones(c, "local"), /leela con leer_skill/);
-  const b = cap.coincidencias("Agregá una esfera en mi Blender", { skills: [], estado: { conectores: {}, noOfrecer: [] } });
+  assert.match(cap.renglones(c, "local"), /léela con leer_skill/);
+  const b = cap.coincidencias("Agrega una esfera en mi Blender", { skills: [], estado: { conectores: {}, noOfrecer: [] } });
   assert.deepEqual(b.faltan.map((e) => e.id).sort(), ["blender", "blender-mcp"]);
 });
 
@@ -136,7 +136,7 @@ test("capacidades: una tarjeta, Ahora no, No ofrecer más y el sí (criterios 27
     quitarApp: async (p: string) => ({ ok: true, texto: `HECHO: quité ${p}` }),
   };
   // Ahora no: no vuelve a ofrecerlo en esa charla.
-  let r = await cap.antesDelPedido("Agregá una esfera en mi Blender", "claude", "claude",
+  let r = await cap.antesDelPedido("Agrega una esfera en mi Blender", "claude", "claude",
     async (accion, detalle, op) => { tarjetas.push({ accion, detalle, ...op }); return false; }, inst);
   assert.equal(tarjetas.length, 1);
   // Una tarjeta para el programa entero (decisión del 10-dic): la app, la skill de NexOS y el conector, con el peso total.
@@ -161,7 +161,7 @@ test("capacidades: una tarjeta, Ahora no, No ofrecer más y el sí (criterios 27
   // El sí: instala la app y el conector, lo arma y sigue con el pedido.
   cap.guardarEstado({ conectores: {}, noOfrecer: [] });
   writeFileSync(join(raiz, "sw", "share", "nexos", "blender", "mcp-1.0.3.zip"), "zip");
-  r = await cap.antesDelPedido("Agregá una esfera en mi Blender", "local", "local", async () => true, inst);
+  r = await cap.antesDelPedido("Agrega una esfera en mi Blender", "local", "local", async () => true, inst);
   assert.deepEqual(instalados, ["unstable.blender", "nexos-blender-mcp-1-0-3"]);
   assert.equal(cap.leerEstado().conectores["blender-mcp"].estado, "prendido");
   assert.match(r.renglones, /conector de Blender está prendido: con comando, `nexos-conector herramientas blender-mcp`/);
@@ -287,9 +287,9 @@ test("lo sin revisar: solo nombrado, con aviso fuerte, nunca con el Local (decis
   const inst = { app: async () => ({ ok: true, texto: "HECHO" }), quitarApp: async () => ({ ok: true, texto: "HECHO" }) };
   await cap.antesDelPedido("quiero dibujar algo", "s1", "claude", conf, inst);
   assert.equal(tarjetas.length, 0); // coincide por disparador: no se propone
-  await cap.antesDelPedido("instalá Rarísimo", "s2", "local", conf, inst);
+  await cap.antesDelPedido("instala Rarísimo", "s2", "local", conf, inst);
   assert.equal(tarjetas.length, 0); // con el Local, nunca
-  await cap.antesDelPedido("instalá Rarísimo", "s3", "claude", conf, inst);
+  await cap.antesDelPedido("instala Rarísimo", "s3", "claude", conf, inst);
   assert.equal(tarjetas.length, 1);
   assert.match(tarjetas[0], /NADIE REVISÓ ESTO/);
   cat.entradas.pop();

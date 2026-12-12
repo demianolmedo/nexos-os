@@ -9,7 +9,7 @@ disparadores: foto, fotos, imagen, imagenes, achicar, achica, redimensionar, jpg
 # Imágenes
 
 ## Cuándo sí y cuándo no
-- Sí: "achicá esta foto a 800 de ancho y pasala a JPG", "girala", "recortá…", "pasala a PNG".
+- Sí: "achica esta foto a 800 de ancho y pásala a JPG", "gírala", "recorta…", "pásala a PNG".
 - No: retoques artísticos (capas, pinceles): eso es GIMP, y su lienzo no se maneja por controles.
 
 ## Camino (escalera: por archivo primero)
@@ -17,9 +17,9 @@ disparadores: foto, fotos, imagen, imagenes, achicar, achica, redimensionar, jpg
 2. Si la persona quiere verla: `abrir_app` con `archivo` = la ruta nueva, una vez, al final.
 
 ## Cuál es "esta foto"
-- Si hay un visor de imágenes al frente: el título de la ventana (`ventanas` con accion listar) trae el nombre del archivo; buscalo con `find ~ -name '<nombre>' 2>/dev/null | head -3`.
+- Si hay un visor de imágenes al frente: el título de la ventana (`ventanas` con accion listar) trae el nombre del archivo; búscalo con `find ~ -name '<nombre>' 2>/dev/null | head -3`.
 - Si está el gestor de archivos al frente: `app` con accion leer y buscar el seleccionado.
-- Si no se sabe: preguntá cuál, con el nombre de las últimas de Descargas e Imágenes (`ls -t "$(xdg-user-dir DOWNLOAD)" | head`).
+- Si no se sabe: pregunta cuál, con el nombre de las últimas de Descargas e Imágenes (`ls -t "$(xdg-user-dir DOWNLOAD)" | head`).
 
 ## Órdenes que funcionan
 - `nexos-imagen achicar "<ruta>" --ancho 800 --formato jpg` (solo achica, nunca agranda)

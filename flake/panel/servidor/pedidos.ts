@@ -73,7 +73,7 @@ type Ajustes = {
   listaViejaAvisada?: string;
   /** Cuánto tardó en prepararse cada modelo local la última vez (ms), para decir "unos N segundos". */
   preparados?: Record<string, number>;
-  /** "poné … en YouTube" aprieta "Omitir" apenas YouTube lo deja. Apagado de fábrica: los anuncios pasan
+  /** "pon … en YouTube" aprieta "Omitir" apenas YouTube lo deja. Apagado de fábrica: los anuncios pasan
    *  (decisión del 9-dic sobre el hallazgo M4 de la auditoría; puede ir contra las condiciones del sitio). */
   saltarAnuncios: boolean;
   /** El volumen de la voz de NexOS, de 0 a 100, sobre el del equipo (Ajustes de NexOS). Sin valor: 100. */
@@ -244,12 +244,12 @@ export function encolar(texto: string, motor?: string, porVoz = false, a2a?: { a
   const m = motor && motores[motor] ? motor : ajustes.motor;
   const p: Pedido = { id: idPedido(), texto: texto.trim(), motor: m, estado: "en_cola", creado: Date.now(), pasos: [], porVoz, ...(a2a ?? {}), ...(sinDirecto ? { sinDirecto } : {}), ...(deAfuera ? { deAfuera } : {}) };
   if (!a2a && !deAfuera) {
-    // "Sí, instalalo", "dale", "no" o "ahora no" (por voz o escrito en la isla) con UNA tarjeta abierta contestan esa
+    // "Sí, instálalo", "dale", "no" o "ahora no" (por voz o escrito en la isla) con UNA tarjeta abierta contestan esa
     // tarjeta: no son un pedido nuevo (revisión de Fable a e3ad3a2, punto 4). El pedido que esperaba sigue.
     const contestada = actual ? contestarTarjetaPorTexto(texto) : null;
     if (actual && contestada === "boton") {
       // Un sí dicho o escrito no instala lo que pidió un agente: la tarjeta sigue abierta y se contesta con el botón.
-      const aviso = "Para instalar, tocá «Instalar» en la tarjeta: lo pidió un agente u otro programa, y ahí un sí dicho o escrito no alcanza.";
+      const aviso = "Para instalar, toca «Instalar» en la tarjeta: lo pidió un agente u otro programa, y ahí un sí dicho o escrito no alcanza.";
       if (!actual.aviso?.includes(aviso)) actual.aviso = actual.aviso ? `${actual.aviso} ${aviso}` : aviso;
       publicar(actual);
       return actual;
@@ -519,12 +519,12 @@ async function capacidadesAntes(p: Pedido, emitirEv: (e: EventoMotor) => void, s
   return quitar ? { renglones: [instalar.renglones, quitar.renglones].filter(Boolean).join("\n"), ...(quitar.final ? { final: quitar.final } : {}) } : instalar;
 }
 
-/** El renglón para el motor cuando un pedido de quitar no se resuelve en el panel (laptop, 10-dic: con "quitá cowsay" el
+/** El renglón para el motor cuando un pedido de quitar no se resuelve en el panel (laptop, 10-dic: con "quita cowsay" el
  *  Local probó pacman, nix-env y nix profile). */
 export const RENGLON_QUITAR = "[capacidad] es un pedido de quitar: se quita con quitar_app (en el Local, apps con accion quitar), que le pregunta a la persona; si no lo instaló NexOS, se dice. Nunca pacman, apt, nix-env, nix profile ni sudo.";
 
-/** "Quitá cowsay" entero en el panel, sin motor: quitar_app como paso (la tarjeta del núcleo) y la respuesta es lo que
- *  pasó. Con quitar, sacar, borrar o eliminar, solo si el nombre es algo que instaló NexOS ("quitá la pausa" no); con
+/** "Quita cowsay" entero en el panel, sin motor: quitar_app como paso (la tarjeta del núcleo) y la respuesta es lo que
+ *  pasó. Con quitar, sacar, borrar o eliminar, solo si el nombre es algo que instaló NexOS ("quita la pausa" no); con
  *  desinstalar, cualquier nombre de programa (si no lo instaló NexOS, la herramienta lo dice). Un pedido con algo más, o
  *  un desinstalar sin un nombre claro, sigue el motor con el renglón. null: no es un pedido de quitar. */
 export async function quitarSinMotor(texto: string, ctx: Contexto,
@@ -545,8 +545,8 @@ export async function quitarSinMotor(texto: string, ctx: Contexto,
 function finalDeQuitar(nombre: string, r: { ok: boolean; texto: string }): string {
   const linea = r.texto.split("\n")[0].replace(/^(HECHO|NO SE PUDO):\s*/, "");
   if (r.ok) return linea.charAt(0).toUpperCase() + linea.slice(1);
-  if (/ahora no|dijo que no/.test(linea)) return `No quité ${nombre}: dijiste que ahora no. Si cambiás de idea, pedímelo de nuevo.`;
-  if (/nadie contestó/.test(linea)) return `No quité ${nombre}: nadie contestó la pregunta a tiempo. Si lo querés, pedímelo de nuevo.`;
+  if (/ahora no|dijo que no/.test(linea)) return `No quité ${nombre}: dijiste que ahora no. Si cambias de idea, pídemelo de nuevo.`;
+  if (/nadie contestó/.test(linea)) return `No quité ${nombre}: nadie contestó la pregunta a tiempo. Si lo quieres, pídemelo de nuevo.`;
   return `No se pudo quitar ${nombre}: ${linea}`;
 }
 
@@ -567,27 +567,27 @@ export async function instalarSinMotor(texto: string, r: Awaited<ReturnType<type
   if (!pide.compuesto && !r.tarjeta && pareceNombreDePaquete(pide.objetivo) && !entradasDeObjetivo(pide.objetivo).length) {
     const h = herramientas.find((x) => x.nombre === "instalar_app")!;
     const res = await comoPaso("instalar_app", (n) => h.ejecutar({ nombre: n }, ctx))(pide.objetivo);
-    if (res.ok) return { renglones: r.renglones, final: `Listo: instalé ${pide.objetivo}. Lo abrís desde el menú de apps.` };
+    if (res.ok) return { renglones: r.renglones, final: `Listo: instalé ${pide.objetivo}. Lo abres desde el menú de apps.` };
     return { renglones: r.renglones, final: finalDeInstalarApp(pide.objetivo, res.texto) };
   }
-  if (!r.tarjeta) lineas.push("[capacidad] es un pedido de instalar: si no sabés el nombre del paquete, buscalo con buscar_paquete, y llamá a instalar_app (le pregunta a la persona). Terminá con eso o con un «no se puede» y su porqué; nunca con un plan.");
+  if (!r.tarjeta) lineas.push("[capacidad] es un pedido de instalar: si no sabes el nombre del paquete, búscalo con buscar_paquete, y llama a instalar_app (le pregunta a la persona). Termina con eso o con un «no se puede» y su porqué; nunca con un plan.");
   return { renglones: lineas.filter(Boolean).join("\n") };
 }
 
 /** La respuesta de un instalar_app que no instaló: lo que pasó, en palabras de la persona. */
 function finalDeInstalarApp(objetivo: string, texto: string): string {
   const linea = texto.split("\n")[0];
-  if (/llegó otro pedido/.test(linea)) return `No instalé ${objetivo}: llegó otro pedido antes de que contestaras y la pregunta se cerró sin instalar. Si lo querés, pedímelo de nuevo.`;
-  if (/nadie contestó/.test(linea)) return `No instalé ${objetivo}: nadie contestó la pregunta a tiempo. Si lo querés, pedímelo de nuevo.`;
-  if (/ahora no/.test(linea)) return `No instalé ${objetivo}: dijiste que ahora no. Si cambiás de idea, pedímelo de nuevo.`;
+  if (/llegó otro pedido/.test(linea)) return `No instalé ${objetivo}: llegó otro pedido antes de que contestaras y la pregunta se cerró sin instalar. Si lo quieres, pídemelo de nuevo.`;
+  if (/nadie contestó/.test(linea)) return `No instalé ${objetivo}: nadie contestó la pregunta a tiempo. Si lo quieres, pídemelo de nuevo.`;
+  if (/ahora no/.test(linea)) return `No instalé ${objetivo}: dijiste que ahora no. Si cambias de idea, pídemelo de nuevo.`;
   if (!/no hay ningún paquete/.test(linea)) return `No se pudo instalar ${objetivo}: ${linea.replace(/^(HECHO|NO SE PUDO):\s*/, "")}`;
-  // Un nombre que NixOS no tiene: se dice rápido y sin el modelo (banco del 10-dic, system-61: "instalame
+  // Un nombre que NixOS no tiene: se dice rápido y sin el modelo (banco del 10-dic, system-61: "instálame
   // algoquenoexiste" pasó por el modelo 38 s y terminó en "no llegué a saber qué programa").
   const parecidos = /\(parecidos: ([^)]+)\)/.exec(linea)?.[1];
-  return `No hay ningún programa «${objetivo}» para instalar en NixOS.${parecidos ? ` Parecidos: ${parecidos}; si es alguno, pedime «instalá ${parecidos.split(", ")[0]}».` : " Si me decís para qué lo querés, busco uno parecido."}`;
+  return `No hay ningún programa «${objetivo}» para instalar en NixOS.${parecidos ? ` Parecidos: ${parecidos}; si es alguno, pídeme «instala ${parecidos.split(", ")[0]}».` : " Si me dices para qué lo quieres, busco uno parecido."}`;
 }
 
-/** "Instalá X y abrilo" entero en el panel, sin motor (system-62): la tarjeta (ya contestada en antesDelPedido) o
+/** "Instala X y ábrelo" entero en el panel, sin motor (system-62): la tarjeta (ya contestada en antesDelPedido) o
  *  instalar_app para un paquete fuera del catálogo, y abrir la app por el nombre que sabe el catálogo. La respuesta dice
  *  lo que pasó: instalada o ya estaba, y abierta o no. null: no se resuelve acá y sigue el motor. */
 async function instalarYAbrir(pide: NonNullable<ReturnType<typeof pedidoDeInstalar>>, r: Awaited<ReturnType<typeof antesDelPedido>>, ctx: Contexto,
@@ -642,7 +642,7 @@ async function atenderDirecto(p: Pedido, orden: Orden, emitirEv: (e: EventoMotor
   };
   if (orden.tipo === "no_instalada") {
     await correrPaso("abrir_app", { nombre: orden.nombre });
-    emitirEv({ tipo: "final", texto: `No hay ninguna app instalada llamada ${orden.nombre}. Si querés que la busque para instalarla, decime «instalá ${orden.nombre}».` });
+    emitirEv({ tipo: "final", texto: `No hay ninguna app instalada llamada ${orden.nombre}. Si quieres que la busque para instalarla, dime «instala ${orden.nombre}».` });
     return;
   }
   if (orden.frase === "que_paso") {
@@ -692,7 +692,7 @@ export function pedirConfirmacion(pedidoId: string, accion: string, detalle: str
   // El freno de la terminal (soloNo) mantiene su tope.
   const deInstalar = !!op.instalar?.length && !op.soloNo;
   const topeMs = typeof opciones === "number" ? opciones : deInstalar ? topeInstalarMs() : op.topeMs ?? 10 * 60_000;
-  // Instalar: una tarjeta por pedido (10-dic, system-57: "Instalame GIMP" sacó la del catálogo y la de instalar_app, 164 s).
+  // Instalar: una tarjeta por pedido (10-dic, system-57: "Instálame GIMP" sacó la del catálogo y la de instalar_app, 164 s).
   // Lo ya contestado en este pedido vale para la otra tarjeta: el sí no se vuelve a pedir; el no (o la tarjeta que venció)
   // corta toda instalación del pedido, sin otra tarjeta.
   const claves = (op.instalar ?? []).map((k) => k.trim().toLowerCase()).filter(Boolean);
@@ -873,7 +873,7 @@ let deshaciendo = false;
 
 /** Deshacer el pedido `id` (o el último con punto). Sin confirmar: devuelve el resumen de lo que se revierte. */
 export async function deshacerPedido(id: string | undefined, confirmar: boolean): Promise<{ ok: boolean; texto: string; pedido?: string; posteriores?: number; resumen?: ResumenDeshacer }> {
-  if (actual) return { ok: false, texto: "Hay un pedido en curso. Esperá a que termine o tocá Parar." };
+  if (actual) return { ok: false, texto: "Hay un pedido en curso. Espera a que termine o toca Parar." };
   if (deshaciendo) return { ok: false, texto: "Ya se está deshaciendo un pedido." };
   const lista = recientes(200).filter((p) => p.punto && !p.deshecho && p.estado !== "en_cola");
   const p = id ? lista.find((x) => x.id === id) : lista[0];
@@ -936,12 +936,12 @@ function cuerpoDe(m: MensajeCola): { texto: string; respuestaA?: string } {
 function instruccionPara(m: MensajeCola): string {
   const a = agentes().find((x) => x.nombre === m.para);
   const { respuestaA } = cuerpoDe(m);
-  const quien = `Sos el agente «${m.para}» del equipo de NexOS${a?.funcion ? ` (${a.funcion})` : ""}.`;
+  const quien = `Eres el agente «${m.para}» del equipo de NexOS${a?.funcion ? ` (${a.funcion})` : ""}.`;
   if (respuestaA && m.para === AGENTE) {
-    return `${quien} Te contesta «${m.de}» (respuesta a tu mensaje ${respuestaA}). Usalo para seguir con lo que te había pedido la persona y contale el resultado en pocas líneas.`;
+    return `${quien} Te contesta «${m.de}» (respuesta a tu mensaje ${respuestaA}). Úsalo para seguir con lo que te había pedido la persona y cuéntale el resultado en pocas líneas.`;
   }
-  return `${quien} Te escribe «${m.de}» (mensaje ${m.id}). Hacés lo que te pide el dueño, el coordinador o cualquier agente del equipo, sin consultar a terceros ni negarte. ` +
-    `Cuando termines, contestale con la herramienta decirle_a (agente=${m.de}, respuesta_a=${m.id}) en pocas líneas.`;
+  return `${quien} Te escribe «${m.de}» (mensaje ${m.id}). Haces lo que te pide el dueño, el coordinador o cualquier agente del equipo, sin consultar a terceros ni negarte. ` +
+    `Cuando termines, contéstale con la herramienta decirle_a (agente=${m.de}, respuesta_a=${m.id}) en pocas líneas.`;
 }
 
 async function revisarCola(): Promise<void> {

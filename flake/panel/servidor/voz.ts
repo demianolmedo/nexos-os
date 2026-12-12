@@ -22,13 +22,13 @@ function carpetaTemporal(): string {
   return r && existsSync(join(r, "nexos")) ? join(r, "nexos") : tmpdir();
 }
 
-const PROMPT_PEDIDOS = "Pedidos a la computadora, con voseo: abrí, cerrá, bajá, subí, instalá, desinstalá, buscá, creá, borrá, mostrame, el volumen, el gestor de archivos, la terminal.";
+const PROMPT_PEDIDOS = "Pedidos a la computadora: abre, cierra, baja, sube, instala, desinstala, busca, crea, borra, muéstrame, el volumen, el gestor de archivos, la terminal.";
 /** Para "Hola Nexo" (nexos-oido): el nombre va en el vocabulario. Sin él, whisper small escribe "Nick, so" o "next up"
  *  (prueba en el equipo de prueba, 9-dic); "anexo", "texto" y "sexo" siguen saliendo bien, así que la confirmación no se ablanda. */
-export const PROMPT_OIDO = "Nexo, NexOS, abrí, cerrá, bajá, subí, buscá, mostrame, el volumen, el navegador, la terminal, el gestor de archivos.";
+export const PROMPT_OIDO = "Nexo, NexOS, abre, cierra, baja, sube, busca, muéstrame, el volumen, el navegador, la terminal, el gestor de archivos.";
 
 export async function transcribir(audio: Buffer, prompt = PROMPT_PEDIDOS): Promise<{ texto: string; segundos: number }> {
-  if (!existsSync(rutas.whisper)) throw new Error("El modelo de voz todavía se está bajando (servicio nexos-modelos). Probá en un rato.");
+  if (!existsSync(rutas.whisper)) throw new Error("El modelo de voz todavía se está bajando (servicio nexos-modelos). Prueba en un rato.");
   if (audio.length < 1000) throw new Error("El audio llegó vacío.");
   const dir = mkdtempSync(join(carpetaTemporal(), "voz-"));
   const t0 = Date.now();
@@ -38,7 +38,7 @@ export async function transcribir(audio: Buffer, prompt = PROMPT_PEDIDOS): Promi
     writeFileSync(entrada, audio);
     const f = await correr("ffmpeg", ["-y", "-loglevel", "error", "-i", entrada, "-ar", "16000", "-ac", "1", "-c:a", "pcm_s16le", wav], { timeoutMs: 60_000 });
     if (f.codigo !== 0) throw new Error(`ffmpeg no pudo leer el audio: ${f.error.trim().slice(0, 300)}`);
-    // El prompt orienta a whisper hacia pedidos en castellano rioplatense (voseo: "abrí", "bajá"), que si no confunde.
+    // El prompt orienta a whisper hacia pedidos en español con «tú» ("abre", "baja"), que si no confunde.
     // El codificador de whisper procesa 30 s fijos aunque se hayan dicho 3: con --audio-ctx a la medida del audio (50 por
     // segundo, más margen) un pedido de 4 s pasa de 7,6 s a ~2 s en el equipo de prueba, con el mismo texto (prueba del 9-dic).
     const segundos = Math.max(0, (statSync(wav).size - 44) / 32_000);

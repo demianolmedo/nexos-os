@@ -68,8 +68,8 @@ class Claves:
         firma = os.environ.get(FIRMA, "").strip()
         if not firma:
             self.sin_modo = True
-            print(f"(sin modo de prueba: lo de la persona queda con 403; armalo en la isla, Más > Modo de prueba por 30 "
-                  f"minutos, o pasá un pedido firmado en {FIRMA})", file=sys.stderr, flush=True)
+            print(f"(sin modo de prueba: lo de la persona queda con 403; ármalo en la isla, Más > Modo de prueba por 30 "
+                  f"minutos, o pasa un pedido firmado en {FIRMA})", file=sys.stderr, flush=True)
             return None
         codigo, d = self._http("/api/interno/prueba/clave", {"firma": firma}, "POST", self.interna(), 30)
         if codigo != 200 or not d.get("ok"):

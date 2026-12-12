@@ -33,7 +33,7 @@ export function porcentaje(p: Pick<Preparacion, "completado" | "total">): number
 /** ¿Se baja? Con la memoria total del equipo, el disco libre y el peso del modelo. */
 export function decidir(ramTotal: number, libre: number, peso: number): { bajar: boolean; texto?: string } {
   if (ramTotal > 0 && ramTotal < RAM_MINIMA) {
-    return { bajar: false, texto: `El modelo local necesita un equipo de 8 GB de memoria y este tiene ${Math.max(1, Math.round(ramTotal / GIB))} GB: no lo bajé. Podés usar Claude, Codex o el servidor de tu empresa.` };
+    return { bajar: false, texto: `El modelo local necesita un equipo de 8 GB de memoria y este tiene ${Math.max(1, Math.round(ramTotal / GIB))} GB: no lo bajé. Puedes usar Claude, Codex o el servidor de tu empresa.` };
   }
   const falta = peso + LIBRE_DESPUES;
   if (libre > 0 && libre < falta) {

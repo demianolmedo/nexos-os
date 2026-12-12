@@ -70,7 +70,7 @@ def servicio_vivo():
 def main():
     ruta = sys.argv[sys.argv.index("--ruta") + 1] if "--ruta" in sys.argv else "/equipo"
     if not os.path.exists(os.path.join(RAIZ, "config.json")):
-        subprocess.run(["notify-send", "NexOS", "La memoria común todavía se está armando. Probá en un minuto."])
+        subprocess.run(["notify-send", "NexOS", "La memoria común todavía se está armando. Prueba en un minuto."])
         return 1
     asegurar_llave()
     if not servicio_vivo():

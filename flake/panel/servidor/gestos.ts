@@ -484,7 +484,7 @@ function bordeDe(a: Arrastre): Arrastre["borde"] {
 }
 
 const AVISO_BORDE: Record<string, string> = {
-  izquierda: "Soltá para media pantalla izquierda", derecha: "Soltá para media pantalla derecha", arriba: "Soltá para maximizar",
+  izquierda: "Suelta para media pantalla izquierda", derecha: "Suelta para media pantalla derecha", arriba: "Suelta para maximizar",
 };
 
 /** Mueve la ventana a lo último pedido. Un solo xdotool a la vez: si llegan pedidos mientras tanto, vale el último. */

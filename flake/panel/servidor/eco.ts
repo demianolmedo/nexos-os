@@ -256,8 +256,8 @@ export async function reiniciarServicio(o: Partial<DepsReinicio> = {}): Promise<
   if (r.codigo !== 0) return { ok: false, texto: `No se pudo reiniciar: ${(r.error || r.salida).replace(/\s+/g, " ").trim().slice(0, 160) || `systemctl terminó con ${r.codigo}`}.` };
   let ahora = d.vivo();
   for (let i = 0; i < d.vueltas && (!ahora || ahora.pid === antes); i++) { await new Promise((ok) => setTimeout(ok, d.esperaMs)); ahora = d.vivo(); }
-  if (!ahora || ahora.pid === antes) return { ok: false, texto: "Se pidió el reinicio pero el sistema de agentes no volvió a arrancar. Probá de nuevo en un minuto." };
-  try { await d.contesta(); } catch (e) { return { ok: false, texto: `Volvió a arrancar pero todavía no contesta (${String((e as Error)?.message ?? e).slice(0, 120)}). Probá de nuevo en un minuto.` }; }
+  if (!ahora || ahora.pid === antes) return { ok: false, texto: "Se pidió el reinicio pero el sistema de agentes no volvió a arrancar. Prueba de nuevo en un minuto." };
+  try { await d.contesta(); } catch (e) { return { ok: false, texto: `Volvió a arrancar pero todavía no contesta (${String((e as Error)?.message ?? e).slice(0, 120)}). Prueba de nuevo en un minuto.` }; }
   return { ok: true, texto: "Listo: el sistema de agentes se reinició y contesta." };
 }
 
@@ -331,7 +331,7 @@ export async function crearDesdeBorrador(propuesta: string): Promise<string> {
   }
   if (!plan?.aprobado) {
     const r = await api("POST", "/v1/plan/aprobar", { huella: String(plan?.huella ?? "") });
-    if (r.solicitud) return "Confirmalo en la tarjeta que aparece en la isla.";
+    if (r.solicitud) return "Confírmalo en la tarjeta que aparece en la isla.";
   }
   await api("POST", "/v1/plan/aplicar", {});
   return "Listo: aplicado.";
@@ -355,8 +355,8 @@ export function mcpEco(agente = AGENTE): { command: string; args: string[]; env:
 
 /** Una línea para las instrucciones de los motores de la nube (la del local va en su prompt). */
 export const INSTRUCCION_ECO =
-  "Tenés memoria común con el servidor MCP eco, la misma con cualquier motor: antes de afirmar algo de antes, buscalo " +
-  "(buscar_en_el_cerebro); lo que se decide o aprende, anotalo (anotar); el estado de hoy está en estado. " +
+  "Tienes memoria común con el servidor MCP eco, la misma con cualquier motor: antes de afirmar algo de antes, búscalo " +
+  "(buscar_en_el_cerebro); lo que se decide o aprende, anótalo (anotar); el estado de hoy está en estado. " +
   "Los renglones [cerebro] y [máquina] y el bloque de relevo que pueden venir antes del pedido los puso el sistema.";
 
 /** Cliente MCP mínimo (stdio, JSON-RPC por líneas) para el motor local, que no habla MCP por sí mismo: un proceso
@@ -418,7 +418,7 @@ export class ClienteEco {
 export const CREAR_AGENTE_LOCAL = { type: "function", function: { name: "crear_agente", description: "Crea un agente nuevo en el equipo: nombre corto en minúsculas (por ejemplo finanzas) y su función en una frase.",
   parameters: { type: "object", properties: { nombre: { type: "string" }, funcion: { type: "string" } }, required: ["nombre", "funcion"] } } };
 
-/** a2a para el Local (criterio 10). Probado en la laptop: sin esta herramienta, "preguntale al agente investigador…" terminó
+/** a2a para el Local (criterio 10). Probado en la laptop: sin esta herramienta, "pregúntale al agente investigador…" terminó
  *  en buscar_paquete y "el agente no está instalado". La respuesta vuelve por la cola como un pedido nuevo. */
 export const DECIRLE_A_LOCAL = { type: "function", function: { name: "decirle_a", description: "Le escribe a otro agente del equipo. Su respuesta llega sola más tarde: no la esperes.",
   parameters: { type: "object", properties: { agente: { type: "string" }, mensaje: { type: "string" }, respuesta_a: { type: "string" } }, required: ["agente", "mensaje"] } } };

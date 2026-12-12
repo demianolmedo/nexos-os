@@ -490,7 +490,7 @@ def instalar(nombres):
         decir(f"Buscando el paquete {nombre} en nixpkgs...")
         ok, info = existe_paquete(nombre)
         if not ok:
-            decir(f"ERROR: no existe el paquete '{nombre}' en nixpkgs. Probá con buscar_paquete. ({info})")
+            decir(f"ERROR: no existe el paquete '{nombre}' en nixpkgs. Prueba con buscar_paquete. ({info})")
             return 1
         decir(f"Paquete encontrado: {info}")
     return cambiar(apps + nuevos, "instalado", ", ".join(nuevos))
