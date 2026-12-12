@@ -114,8 +114,10 @@
           python3 -m unittest discover -s r/panel/pruebas -p test_limpieza.py -v && touch $out
         '';
         instalador = pkgs.runCommand "nexos-instalador-pruebas" { nativeBuildInputs = [ pkgs.python3 ]; } ''
-          # Con nexos.nix al lado: una prueba revisa que cada idioma del instalador esté en la base.
-          mkdir -p r/instalador && cp -r ${./instalador/grafico} r/instalador/grafico && cp ${./nexos.nix} r/nexos.nix && chmod -R u+w r
+          # Con nexos.nix al lado: una prueba revisa que cada idioma del instalador esté en la base. Con panel.nix y
+          # nexos-modelos.py: los modelos de fábrica de la ISO son el del panel y los mismos archivos de la voz.
+          mkdir -p r/instalador r/panel/scripts && cp -r ${./instalador/grafico} r/instalador/grafico && cp ${./nexos.nix} r/nexos.nix
+          cp ${./panel.nix} r/panel.nix && cp ${./panel/scripts/nexos-modelos.py} r/panel/scripts/nexos-modelos.py && chmod -R u+w r
           python3 -m unittest discover -s r/instalador/grafico/pruebas -v && touch $out
         '';
         # El núcleo viaja dentro de la ISO: el mismo control de lo público.
