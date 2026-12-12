@@ -13,8 +13,14 @@
   <a href="https://sourceforge.net/projects/nexos-os/files/preview/"><img alt="Download the ISO" src="https://img.shields.io/badge/Download-F97316?style=for-the-badge&labelColor=0B1320"></a>
   <a href="https://nexos.agentesnexo.com"><img alt="Website" src="https://img.shields.io/badge/Website-1E3350?style=for-the-badge&labelColor=0B1320"></a>
   <a href="LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/Apache_2.0-1E3350?style=for-the-badge&labelColor=0B1320"></a>
+  <a href="https://github.com/demianolmedo/nexos-os/releases/tag/v0.1.0-preview"><img alt="Version 0.1.0-preview" src="https://img.shields.io/badge/v0.1.0--preview-1E3350?style=for-the-badge&labelColor=0B1320"></a>
   <a href="README.es.md"><img alt="Leer en español" src="https://img.shields.io/badge/Espa%C3%B1ol-1E3350?style=for-the-badge&labelColor=0B1320"></a>
 </p>
+
+> [!WARNING]
+> **First public preview (v0.1.0-preview), still in testing.** Try it in a virtual machine or on a spare computer first, and back up your data before installing next to another system. What is tested and what is not: [SECURITY.md](SECURITY.md#known-limitations).
+
+<p align="center"><a href="SECURITY.md">Security</a> · <a href="ARCHITECTURE.md">Architecture</a> · <a href="TESTING.md">How to verify</a> · <a href="CONTRIBUTING.md">Contributing</a> · <a href="CHANGELOG.md">Changelog</a></p>
 
 <p align="center">
   <img alt="The NexOS desktop with the island open: Nexo sorts the Downloads folder, writes to the operator and the researcher, and checks the result" src="docs/assets/portada.webp" width="820">
@@ -231,6 +237,7 @@ Management lives in the **Agentes app**; the **island** is the quick part, one t
 - **Undo:** every request saves a restore point (btrfs) of the system, your home and the memory. The weekly cleanup
   keeps the ones Undo needs.
 - The system flake belongs to root; development changes only get in signed.
+- **Known limits** and the evidence (code and tests) behind each of these claims: [SECURITY.md](SECURITY.md).
 
 #### Desktop
 - XFCE, matte black background with the mark, a 32 px top bar and a dock at the bottom. Optional glass (picom) and a
@@ -248,6 +255,8 @@ sudo nixos-rebuild switch --flake ./flake#ejemplo-vm    # on a NixOS machine, st
 For your own system, import `nixosModules.default` from the flake.
 
 `nix flake check` runs the public-content control (`publicar/control.py`): it fails if it finds keys, addresses, personal paths, emails or SSH keys. Exceptions go in `publicar/excepciones.txt`, each with its reason.
+
+Every push runs the panel tests, the Python tests and the secrets scan in CI. The NixOS VM tests (engine jail and watcher), checking the ISO's SHA-256 and rebuilding it: [TESTING.md](TESTING.md). How the pieces fit: [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## License
 

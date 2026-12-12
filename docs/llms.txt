@@ -1,0 +1,39 @@
+# NexOS
+
+> NexOS is an open-source, AI-native Linux distribution based on NixOS (Apache-2.0). A team of AI agents runs the computer when the owner asks by text, voice or hand gestures: local AI through Ollama works offline, and Claude Code or Codex can be chosen as cloud engines. First public preview (v0.1.0-preview), still in testing. Made by AgentesNexo.
+
+Key facts:
+
+- Every agent engine runs inside a bubblewrap sandbox with Landlock; system changes need the owner's click on an approval card; only two root helpers run without a password and they validate every argument.
+- Every change takes an Undo point (btrfs snapshot of /home, the shared memory and the NixOS generation).
+- A machine watcher records system events (never keystrokes, passwords, screen or file contents) so the coordinator agent knows what happened.
+- The installer ISO (7.1 GB) installs without internet. SHA-256 of nexos-instalador-4bb0c99.iso: 5f7bc9802e7baa6ee7781318151ae198eb0157708555653ee0a938d1fb813673.
+- The interface and voice are in Spanish today; the installer also offers English (US) as the system language.
+- Known limitations are listed in SECURITY.md; there has been no independent security audit yet.
+
+## Docs
+
+- [README](https://raw.githubusercontent.com/demianolmedo/nexos-os/main/README.md): what NexOS is, every feature, requirements and install steps
+- [README (Spanish)](https://raw.githubusercontent.com/demianolmedo/nexos-os/main/README.es.md): the same in Spanish
+- [Security policy](https://raw.githubusercontent.com/demianolmedo/nexos-os/main/SECURITY.md): threat model, how to report, and seven security questions answered with file:line evidence, tests and status
+- [Architecture](https://raw.githubusercontent.com/demianolmedo/nexos-os/main/ARCHITECTURE.md): components, the path of one request, where data lives, systemd services
+- [How to verify](https://raw.githubusercontent.com/demianolmedo/nexos-os/main/TESTING.md): ISO checksum, what CI runs, running the tests and the NixOS VM tests, rebuilding the ISO
+- [Changelog](https://raw.githubusercontent.com/demianolmedo/nexos-os/main/CHANGELOG.md): versions
+
+## Specifications
+
+- [Full desktop control (Spanish)](https://raw.githubusercontent.com/demianolmedo/nexos-os/main/especificaciones/control-total-spec.md): tools, direct orders, verified results, web pages as data
+- [System flake (Spanish)](https://raw.githubusercontent.com/demianolmedo/nexos-os/main/especificaciones/flake-del-sistema.md): why the system flake belongs to root and how signed updates enter
+
+## Code
+
+- [Flake](https://raw.githubusercontent.com/demianolmedo/nexos-os/main/flake/flake.nix): inputs, the NixOS module, the ISO and the checks
+- [Engine jail](https://raw.githubusercontent.com/demianolmedo/nexos-os/main/flake/panel/servidor/jaula.ts): the bubblewrap arguments, commented
+- [Engine jail VM test](https://raw.githubusercontent.com/demianolmedo/nexos-os/main/flake/jaula-vm.nix): real escape attempts in a NixOS VM
+
+## Optional
+
+- [Contributing](https://raw.githubusercontent.com/demianolmedo/nexos-os/main/CONTRIBUTING.md)
+- [Website](https://nexos.agentesnexo.com)
+- [Download (SourceForge)](https://sourceforge.net/projects/nexos-os/files/preview/)
+- [Repository](https://github.com/demianolmedo/nexos-os)

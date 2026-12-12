@@ -1,0 +1,74 @@
+name: Bug report / Reporte de fallo
+description: Something in NexOS does not work as expected. / Algo de NexOS no funciona como se espera.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for testing NexOS (first preview, still in testing). **Security problems go to a private report, not here:** see SECURITY.md.
+        Gracias por probar NexOS (primera versión, todavía en pruebas). **Los problemas de seguridad van por un aviso privado, no acá:** ver SECURITY.es.md.
+        Do not paste keys, passwords or personal data. / No pegues claves, contraseñas ni datos personales.
+  - type: input
+    id: version
+    attributes:
+      label: NexOS version or ISO / Versión o ISO de NexOS
+      description: ISO file name (for example nexos-instalador-4bb0c99.iso) or commit. / Nombre de la ISO o commit.
+    validations:
+      required: true
+  - type: input
+    id: equipo
+    attributes:
+      label: Computer / Equipo
+      description: Brand and model, CPU. A VM counts too (which one). / Marca y modelo, procesador. Una VM también vale (cuál).
+    validations:
+      required: true
+  - type: dropdown
+    id: ram
+    attributes:
+      label: RAM
+      options: ["4 GB", "8 GB", "16 GB", "32 GB or more / o más", "Other / Otra"]
+    validations:
+      required: true
+  - type: dropdown
+    id: arranque
+    attributes:
+      label: Boot mode / Modo de arranque
+      options: ["UEFI", "Legacy BIOS", "I don't know / No sé"]
+    validations:
+      required: true
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU
+      description: For example Intel UHD 620, NVIDIA RTX 3060, none. / Por ejemplo Intel UHD 620, NVIDIA RTX 3060, ninguna.
+  - type: dropdown
+    id: motor
+    attributes:
+      label: AI engine in use / Motor de IA en uso
+      options: ["Local (Ollama)", "Claude Code", "Codex", "Not related / No aplica"]
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Steps to reproduce / Pasos para reproducirlo
+      placeholder: "1. ...\n2. ...\n3. ..."
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: What you expected / Qué esperabas
+    validations:
+      required: true
+  - type: textarea
+    id: visto
+    attributes:
+      label: What you saw / Qué viste
+      description: Screenshots help. Remove anything personal first. / Las capturas ayudan. Quita antes lo personal.
+    validations:
+      required: true
+  - type: textarea
+    id: registro
+    attributes:
+      label: Logs (optional) / Registros (opcional)
+      description: For example `journalctl --user -u nexos-panel -n 100`. Check them for personal data first. / Revísalos antes por datos personales.
+      render: text

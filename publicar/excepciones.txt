@@ -12,3 +12,4 @@ en flake-sistema-vm.nix: /home/persona\b  # la persona de ejemplo de la VM de pr
 en flake.nix: github:demianolmedo/eco-nucleo/[0-9a-f]{40}  # el repo público del núcleo (Apache-2.0) vive en esa cuenta de GitHub: es de donde se baja, fijado por commit; no es un dato de ningún equipo
 en test_instalador.py: /home/ana\b  # la usuaria de ejemplo de las pruebas del instalador ("ana", uid 1000 en un passwd de mentira), no una cuenta real
 en index.html: href="https://github\.com/demianolmedo/nexos-os"  # el enlace de la página al código de este mismo repo público: es la dirección donde vive, no un dato de ningún equipo
+(github\.com|raw\.githubusercontent\.com)/demianolmedo/(nexos-os|eco-nucleo)\b  # las direcciones de este repo público y del núcleo (Apache-2.0) en los documentos, llms.txt y las plantillas: es donde viven, no un dato de ningún equipo

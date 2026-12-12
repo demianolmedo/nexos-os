@@ -79,6 +79,33 @@
           ''));
         gestos = self.packages.${system}.nexos-gestos.pruebas;
         oido = (import ./oido-paquetes.nix { inherit pkgs; lib = nixpkgs.lib; }).pruebas;
+        # Pruebas sin pantalla del panel: frenos, aprobaciones, la puerta única, la jaula (argumentos), el vigía, conectores,
+        # capacidades, órdenes, modelos, voz y gestos (con un X de mentira). Las mismas corren en el CI del repo público.
+        panel = pkgs.runCommand "nexos-panel-pruebas" { nativeBuildInputs = [ pkgs.nodejs_24 pkgs.python3 pkgs.openssl ]; } ''
+          cp -r ${./.} flake && chmod -R u+w flake && cd flake/panel
+          export HOME=$TMPDIR
+          node --test pruebas/*.test.ts
+          touch $out
+        '';
+        # Los ayudantes de apps en Python (documentos de verdad) y el vigía de la máquina.
+        apps = pkgs.runCommand "nexos-apps-pruebas" {
+          nativeBuildInputs = [ (pkgs.python3.withPackages (ps: with ps; [ python-docx openpyxl python-pptx ])) ];
+        } ''
+          cp -r ${./panel} panel && chmod -R u+w panel && cd panel
+          HOME=$TMPDIR python3 -m unittest discover -s pruebas -p 'test_nexos_*.py' -v
+          touch $out
+        '';
+        # El flake del sistema es de root: nexos-apply no construye nada que la persona pueda cambiar.
+        flake-sistema-pruebas = pkgs.runCommand "nexos-flake-sistema-pruebas" { nativeBuildInputs = [ pkgs.python3 pkgs.git pkgs.openssh ]; } ''
+          cp -r ${./panel} panel && chmod -R u+w panel
+          HOME=$TMPDIR python3 -m unittest discover -s panel/pruebas -p 'test_flake_sistema.py' -v
+          touch $out
+        '';
+        # Pruebas en una VM de NixOS (piden KVM; corren sin sudo). Lo que hace cada una está al comienzo de su archivo.
+        # flake-sistema-vm.nix también va en el repo para leerla, pero todavía no evalúa (las comillas de la línea 83 cierran
+        # el texto de Nix): no se suma a los checks hasta arreglarla.
+        vigia-vm = import ./vigia-vm.nix { inherit pkgs; ecoNucleo = eco-nucleo; };
+        jaula-vm = import ./jaula-vm.nix { inherit pkgs; ecoNucleo = eco-nucleo; };
         # La limpieza semanal no borra las generaciones con punto de Deshacer (auditoría A1 y M1).
         limpieza = pkgs.runCommand "nexos-limpieza-pruebas" { nativeBuildInputs = [ pkgs.python3 ]; } ''
           mkdir -p r/panel && cp ${./nexos.nix} r/nexos.nix

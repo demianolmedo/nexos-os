@@ -1,0 +1,20 @@
+name: Idea / Propuesta
+description: Suggest something new or a better way to do it. / Propón algo nuevo o una mejor forma de hacerlo.
+labels: ["idea"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: What problem does it solve? / ¿Qué problema resuelve?
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: What do you propose? / ¿Qué propones?
+    validations:
+      required: true
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: Alternatives you considered / Alternativas que pensaste
