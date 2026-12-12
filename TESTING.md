@@ -35,6 +35,8 @@ Every push and pull request runs [`.github/workflows/ci.yml`](.github/workflows/
 
 [OpenSSF Scorecard](https://scorecard.dev/viewer/?uri=github.com/demianolmedo/nexos-os) runs weekly and on every push to `main` ([`scorecard.yml`](.github/workflows/scorecard.yml)).
 
+One panel test is skipped in CI and in the `panel` check: [`motores-sesiones.test.ts:124`](flake/panel/pruebas/motores-sesiones.test.ts#L124) looks for a check (`imagen-config`) that exists only in the private development flake. In the first CI run it was the only failure: 286 panel tests, 284 passed, 1 skipped by the test itself.
+
 **Not in CI** (too heavy, or needs hardware): the NixOS VM tests (need KVM), building the ISO, the gesture tests with a real camera, voice with a real microphone, and anything that needs a model. They are described below.
 
 ## 3. Run the tests on your computer
@@ -44,7 +46,7 @@ From a clone of this repository:
 ```sh
 # Panel tests (Node.js 24 or newer; no npm install needed, there are no dependencies)
 cd flake/panel
-node --test pruebas/*.test.ts
+node --test pruebas/*.test.ts      # motores-sesiones.test.ts:124 fails outside the private repo (see section 2)
 
 # Python tests
 python3 -m pip install python-docx==1.1.2 openpyxl==3.1.5 python-pptx==1.0.2

@@ -35,6 +35,8 @@ Cada push y cada pull request corren [`.github/workflows/ci.yml`](.github/workfl
 
 [OpenSSF Scorecard](https://scorecard.dev/viewer/?uri=github.com/demianolmedo/nexos-os) corre cada semana y en cada push a `main` ([`scorecard.yml`](.github/workflows/scorecard.yml)).
 
+Una prueba del panel queda fuera del CI y del check `panel`: [`motores-sesiones.test.ts:124`](flake/panel/pruebas/motores-sesiones.test.ts#L124) busca un check (`imagen-config`) que existe solo en el flake privado de desarrollo. En la primera corrida del CI fue la única falla: 286 pruebas del panel, 284 pasaron y 1 la salta la propia prueba.
+
 **Fuera del CI** (muy pesado o pide hardware): las pruebas en VM de NixOS (piden KVM), armar la ISO, los gestos con una cámara de verdad, la voz con un micrófono de verdad y todo lo que necesita un modelo. Están abajo.
 
 ## 3. Corre las pruebas en tu equipo
@@ -44,7 +46,7 @@ Desde un clon de este repositorio:
 ```sh
 # Pruebas del panel (Node.js 24 o más nuevo; no hace falta npm install, no hay dependencias)
 cd flake/panel
-node --test pruebas/*.test.ts
+node --test pruebas/*.test.ts      # motores-sesiones.test.ts:124 falla fuera del repo privado (ver la sección 2)
 
 # Pruebas de Python
 python3 -m pip install python-docx==1.1.2 openpyxl==3.1.5 python-pptx==1.0.2

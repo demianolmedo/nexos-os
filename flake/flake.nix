@@ -84,7 +84,8 @@
         panel = pkgs.runCommand "nexos-panel-pruebas" { nativeBuildInputs = [ pkgs.nodejs_24 pkgs.python3 pkgs.openssl ]; } ''
           cp -r ${./.} flake && chmod -R u+w flake && cd flake/panel
           export HOME=$TMPDIR
-          node --test pruebas/*.test.ts
+          # Sin la de motores-sesiones.test.ts:124: revisa un check del flake privado de desarrollo (imagen-config) que este no tiene.
+          node --test --test-skip-pattern="la base no los trae y el instalador ya no baja Claude Code" pruebas/*.test.ts
           touch $out
         '';
         # Los ayudantes de apps en Python (documentos de verdad) y el vigía de la máquina.
