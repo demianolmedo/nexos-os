@@ -21,6 +21,7 @@
 > **First public preview (v0.1.0-preview), still in testing.** Try it in a virtual machine or on a spare computer first, and back up your data before installing next to another system. What is tested and what is not: [SECURITY.md](SECURITY.md#known-limitations).
 
 <p align="center"><a href="SECURITY.md">Security</a> · <a href="ARCHITECTURE.md">Architecture</a> · <a href="TESTING.md">How to verify</a> · <a href="CONTRIBUTING.md">Contributing</a> · <a href="CHANGELOG.md">Changelog</a></p>
+<p align="center"><a href="https://github.com/demianolmedo/nexos-os/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/demianolmedo/nexos-os/actions/workflows/ci.yml/badge.svg?branch=main"></a> <a href="https://scorecard.dev/viewer/?uri=github.com/demianolmedo/nexos-os"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/demianolmedo/nexos-os/badge"></a></p>
 
 <p align="center">
   <img alt="The NexOS desktop with the island open: Nexo sorts the Downloads folder, writes to the operator and the researcher, and checks the result" src="docs/assets/portada.webp" width="820">

@@ -21,6 +21,7 @@
 > **Primera versión pública (v0.1.0-preview), todavía en pruebas.** Pruébala primero en una máquina virtual o en un equipo de repuesto, y respalda tus datos antes de instalarla junto a otro sistema. Qué está probado y qué no: [SECURITY.es.md](SECURITY.es.md#limitaciones-conocidas).
 
 <p align="center"><a href="SECURITY.es.md">Seguridad</a> · <a href="ARQUITECTURA.es.md">Arquitectura</a> · <a href="TESTING.es.md">Cómo verificar</a> · <a href="CONTRIBUTING.es.md">Cómo contribuir</a> · <a href="CHANGELOG.md">Cambios</a></p>
+<p align="center"><a href="https://github.com/demianolmedo/nexos-os/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/demianolmedo/nexos-os/actions/workflows/ci.yml/badge.svg?branch=main"></a> <a href="https://scorecard.dev/viewer/?uri=github.com/demianolmedo/nexos-os"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/demianolmedo/nexos-os/badge"></a></p>
 
 <p align="center">
   <img alt="El escritorio de NexOS con la isla abierta: Nexo ordena Descargas, les escribe al operador y al investigador y comprueba el resultado" src="docs/assets/portada.webp" width="820">
